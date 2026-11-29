@@ -239,7 +239,12 @@ class MeetingActivity : Activity() {
 
     /** the PC's meetings list -> LocalStore (at most every 20 s), then the list again */
     private fun refreshList() {
-        if (System.currentTimeMillis() - listAt < 20_000 || !Prefs.paired(this)) { if (!Prefs.paired(this)) listFresh = false; return }
+        if (!Prefs.paired(this)) {
+            // no PC: say so (QC 2026-11-29: it stayed on "loading the meetings…" forever, the list was never redrawn)
+            if (listFresh != false) { listFresh = false; ui.post { if (alive && !Meeting.active(this) && resultId.isEmpty() && !form && !picker.on) showList() } }
+            return
+        }
+        if (System.currentTimeMillis() - listAt < 20_000) return
         listAt = System.currentTimeMillis()
         thread {
             val r = Net.call(this, "GET", "/home/api/meetings", timeoutMs = 15000)

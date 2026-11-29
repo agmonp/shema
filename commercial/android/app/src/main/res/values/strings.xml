@@ -5,7 +5,7 @@
     <string name="share_label">שלח לשמע Pro</string>
     <string name="tile_mark">סמן רגע</string>
     <string name="tile_private">פרטי עכשיו</string>
-    <string name="subscription_yearly_id">shema_pro_yearly</string>
+    <string name="subscription_yearly_id" translatable="false">shema_pro_yearly</string>
     <!-- the landing page: the one place that links to the PC installer (ShemaSetup.exe) and the privacy policy -->
     <string name="desktop_download_url" translatable="false">https://shema.agmonp.com/</string>
 </resources>

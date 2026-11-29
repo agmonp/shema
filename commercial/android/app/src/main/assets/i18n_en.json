@@ -140,6 +140,42 @@
 "To do"
 ],
 [
+"שפת המסך",
+"Screen language"
+],
+[
+"השפה שמדברים בבית",
+"Language spoken at home"
+],
+[
+"קובעת באיזה מודל מתמללים ובאיזו שפה נכתבים הסיכומים והמשימות. שיחות שכבר נותחו נשארות כמו שהן.",
+"Decides which speech model transcribes and which language summaries and tasks are written in. Conversations already analysed stay as they are."
+],
+[
+"מוריד את מודל התמלול:",
+"Downloading the speech model:"
+],
+[
+"יורד בפעם הראשונה שבוחרים את השפה.",
+"is downloaded the first time this language is chosen."
+],
+[
+"מודל התמלול",
+"The speech model"
+],
+[
+"השפה נשמרה. מוריד את מודל התמלול שלה ברקע.",
+"Language saved. Downloading its speech model in the background."
+],
+[
+"השפה נשמרה. ההקלטות הבאות יתומללו בה.",
+"Language saved. The next recordings will be transcribed in it."
+],
+[
+"שפה לא מוכרת",
+"Unknown language"
+],
+[
 "פגישות",
 "Meetings"
 ],
@@ -2137,7 +2173,7 @@
 ],
 [
 "דלג",
-"skip"
+"Skip"
 ],
 [
 "רווח",

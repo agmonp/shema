@@ -17,15 +17,16 @@
 :root{
   --bg:#f6f3ee; --surface:#ffffff; --surface2:#f3efe9; --surface3:#e9e3da; --line:rgba(60,40,20,.10);
   --line2:rgba(60,40,20,.17); --ink:#1e1a16; --dim:#4f473e; --faint:#6b6157; --accent:#e39a50; --accent-tx:#a35410;
-  --accent-ink:#2a1a08; --sage:#3b8062; --rose:#b9524a; --sky:#3d6fa8; --gold:#9a6b00; --r:16px; color-scheme:light;
-  --p0:#b56a1f; --p1:#3b8062; --p2:#3d6fa8; --p3:#b9524a; --p4:#8a5fb8; --p5:#857015; --unk:#8a8076;
+  --accent-ink:#2a1a08; --sage:#2c6a4f; --rose:#9b3f38; --sky:#2e5a8c; --gold:#8a5f00; --r:16px; color-scheme:light;
+  /* speaker colours are also text (names): each is >= 4.5:1 even on the darkest chip (--surface3), QC 2026-11-29 */
+  --p0:#8f4f12; --p1:#2c6a4f; --p2:#2e5a8c; --p3:#9b3f38; --p4:#6e4a99; --p5:#6b5a10; --unk:#6b6157;
   --shadow:0 1px 2px rgba(60,40,20,.05); --side:236px;
 }
 html[data-theme=dark]{
   --bg:#1d1a17; --surface:#262220; --surface2:#2e2926; --surface3:#38322e; --line:rgba(255,236,214,.10);
   --line2:rgba(255,236,214,.16); --ink:#f1eae2; --dim:#c2b6a8; --faint:#a99d90; --accent:#eaa45e; --accent-tx:#efb47a;
   --accent-ink:#1b130b; --sage:#86bba8; --rose:#e48a7f; --sky:#8fb3e0; --gold:#ffd36b; color-scheme:dark;
-  --p0:#eaa45e; --p1:#86bba8; --p2:#8fb3e0; --p3:#e48a7f; --p4:#c9a3e6; --p5:#d8c37a; --unk:#7d7369; --shadow:none;
+  --p0:#eaa45e; --p1:#86bba8; --p2:#8fb3e0; --p3:#e48a7f; --p4:#c9a3e6; --p5:#d8c37a; --unk:#9a9085; --shadow:none;
 }
 *{box-sizing:border-box} html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Heebo,Arial,sans-serif}
@@ -2436,7 +2437,7 @@ async function showSearch(){
   const grp = (title, f) => { const a = T.filter(f); return a.length ? `<h3>${title} · ${a.length}</h3>${a.map(row).join("")}` : ""; };
   const tasks = T.length ? `<div class="items">${grp("החלטות", t => t.kind === "decision")}${grp("התחייבויות ומשימות", t => !t.kind || t.kind === "promise" || t.kind === "agreed")}${grp("בקשות", t => t.kind === "request")}</div>` : "";
   $("#main").innerHTML = `<div class="card"><h2>חיפוש בשיחות</h2>
-      <div class="new" style="margin:0"><input id="q" placeholder="מה חיפשת? למשל: חוזה, רופא, המחיר שדיברנו עליו"><button class="ok" id="dosearch">חפש</button><button class="ok" id="doask" style="background:var(--sage)">שאל</button></div>
+      <div class="new" style="margin:0"><input id="q" placeholder="מה חיפשת? למשל: חוזה, רופא, המחיר שדיברנו עליו"><button class="ok" id="dosearch">חפש</button><button class="ok" id="doask" style="background:var(--sage);color:var(--bg)">שאל</button></div>
       <div class="chips" id="rng" style="margin-top:8px">${[["today","היום"],["yesterday","אתמול"],["week","7 ימים"],["month","30 יום"],["all","הכל"]].map(([k, t]) =>
         `<button class="chip ${k === (window.SR || "today") ? "prov" : ""}" data-r="${k}" style="border:0;cursor:pointer;font-size:14px;padding:4px 12px">${t}</button>`).join("")}
         <button class="ok" id="dosum" style="margin-inline-start:auto">סכם את התקופה</button></div>

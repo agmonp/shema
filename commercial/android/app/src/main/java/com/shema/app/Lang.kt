@@ -46,6 +46,7 @@ object Lang {
         Regex("לפני (\\d+) דק׳") to "$1 min ago",
         Regex("לפני (\\d+) שעות") to "$1 h ago",
         Regex("לפני (\\d+) ימים") to "$1 days ago",
+        Regex("עוד (\\d+) ימים") to "$1 days left",            // the trial pill (QC: it read "left: 14 days")
         Regex("(\\d+) משפטים ללמד") to "$1 lines to teach",
         Regex("(\\d+) שיחות") to "$1 conversations",
         Regex("חלק (\\d+) מתוך (\\d+)") to "Part $1 of $2",
