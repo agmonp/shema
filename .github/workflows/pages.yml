@@ -7,6 +7,8 @@ on:
       - classic.html
       - assets/**
       - privacy.html
+      - en.html
+      - privacy-en.html
       - shema-icon.svg
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -33,6 +35,8 @@ jobs:
           cp classic.html _site/classic.html
           cp -r assets _site/assets
           cp privacy.html _site/privacy.html
+          cp en.html _site/en.html
+          cp privacy-en.html _site/privacy-en.html
           cp shema-icon.svg _site/shema-icon.svg
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v5
