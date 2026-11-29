@@ -48,8 +48,8 @@ def prefetch():
     except (OSError, ValueError):
         pass
     from huggingface_hub import snapshot_download
-    import home_analyze as HA
-    names = [cfg.get("whisper_model") or HA.WHISPER_MODEL]
+    import asr_models
+    names = [asr_models.models_for(cfg)[0]]            # the household's language: ivrit-ai (he) or OpenAI's turbo (en)
     if cfg.get("clap", paths.device() == "cuda"):
         import home_sounds
         names.append(home_sounds.CLAP_MODEL)

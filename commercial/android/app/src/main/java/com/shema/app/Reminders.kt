@@ -148,7 +148,7 @@ object Reminders {
         markFired(c, key(r))
         val id = r.optInt("id")
         val nm = nm(c)
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "תזכורות שביקשת", NotificationManager.IMPORTANCE_HIGH))
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, Lang.t("תזכורות שביקשת"), NotificationManager.IMPORTANCE_HIGH))
         val who = r.optString("who").takeIf { it.isNotBlank() && it != "null" }
         val quote = r.optString("quote").takeIf { it.isNotBlank() && it != "null" }
         val body = listOfNotNull(who, quote?.let { "״$it״" }).joinToString(": ").ifEmpty { "תזכורת שביקשת" }
@@ -158,8 +158,8 @@ object Reminders {
         fun act(a: String, rc: Int) = PendingIntent.getBroadcast(c, rc,
             Intent(c, ReminderReceiver::class.java).setAction(a).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         nm.notify(notifId(id), Notification.Builder(c, CHANNEL).setSmallIcon(R.drawable.ic_stat).setColor(0xFFEAA45E.toInt())
-            .setContentTitle("🔔 " + r.optString("text")).setContentText(body)
-            .setStyle(Notification.BigTextStyle().bigText(body))
+            .setContentTitle(Lang.t("🔔 " + r.optString("text"))).setContentText(Lang.t(body))
+            .setStyle(Notification.BigTextStyle().bigText(Lang.t(body)))
             .setCategory(Notification.CATEGORY_REMINDER).setContentIntent(conv).setAutoCancel(true)
             .addAction(Notification.Action.Builder(null, "✓ בוצע", act(ACT_DONE, 3 * id + 1)).build())
             .addAction(Notification.Action.Builder(null, "הזכר מחר", act(ACT_TOMORROW, 3 * id + 2)).build())
@@ -209,6 +209,7 @@ object Reminders {
 
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
+        Lang.init(c)
         if (i.action == BootReceiver.REARM) { Reminders.rearm(c); return }     // a minute after a restart / update
         val done = goAsync()                                // the buttons talk to the PC: off the main thread
         thread { try { Reminders.onReceive(c, i) } finally { done.finish() } }

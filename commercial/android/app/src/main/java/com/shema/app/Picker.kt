@@ -31,7 +31,7 @@ class Picker(private val a: Activity, private val host: FrameLayout, private val
     var on = false; private set
     private val dp = a.resources.displayMetrics.density
     private fun px(v: Int) = (v * dp).toInt()
-    private val accent = Color.parseColor("#EAA45E")
+    private val accent = Pal.accent
 
     /** a new list is being drawn */
     fun clear() { rows.clear(); chosen.clear(); on = false; bar?.let { host.removeView(it) }; bar = null }
@@ -67,15 +67,15 @@ class Picker(private val a: Activity, private val host: FrameLayout, private val
     private fun paint(r: Row, sel: Boolean) {
         r.mark.text = if (sel) "✓" else ""
         r.mark.background = GradientDrawable().apply { cornerRadius = px(6).toFloat()
-            if (sel) setColor(accent) else { setColor(Color.parseColor("#25201C")); setStroke(px(2), Color.parseColor("#55FFECD6")) } }
-        r.mark.setTextColor(Color.parseColor("#1B130B"))
-        r.v.background = if (sel) GradientDrawable().apply { setColor(Color.parseColor("#1C1815")); cornerRadius = px(14).toFloat(); setStroke(px(2), accent) } else r.bg
+            if (sel) setColor(accent) else { setColor(Pal.surface2); setStroke(px(2), Pal.line3) } }
+        r.mark.setTextColor(Pal.accentInk)
+        r.v.background = if (sel) GradientDrawable().apply { setColor(Pal.surface); cornerRadius = px(14).toFloat(); setStroke(px(2), accent) } else r.bg
         r.v.contentDescription = if (sel) "נבחר" else null
     }
 
     private fun barView(): LinearLayout = bar ?: LinearLayout(a).apply {
-        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
-        background = GradientDrawable().apply { setColor(Color.parseColor("#3A322B")); cornerRadius = px(14).toFloat(); setStroke(px(1), Color.parseColor("#33FFECD6")) }
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; layoutDirection = Lang.dir
+        background = GradientDrawable().apply { setColor(Pal.surface3); cornerRadius = px(14).toFloat(); setStroke(px(1), Pal.line2) }
         setPadding(px(14), px(10), px(10), px(10)); elevation = px(8).toFloat()
         host.addView(this, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM)
             .apply { setMargins(px(14), 0, px(14), px(18)) })
@@ -91,10 +91,10 @@ class Picker(private val a: Activity, private val host: FrameLayout, private val
     private fun showBar() {
         val b = barView(); b.removeAllViews()
         b.addView(TextView(a).apply { text = if (chosen.isEmpty()) "בחר $many למחיקה" else "${chosen.size} נבחרו"; textSize = 15f
-            setTextColor(Color.parseColor("#F4EDE5")) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            setTextColor(Pal.ink) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         b.addView(btn("🗑 מחק", if (chosen.isEmpty()) Color.parseColor("#55E5484D") else Color.parseColor("#E5484D"), Color.WHITE) { if (chosen.isNotEmpty()) delete() })
         b.addView(View(a), LinearLayout.LayoutParams(px(6), 1))
-        b.addView(btn("ביטול", null, Color.parseColor("#F4EDE5")) { stop() })
+        b.addView(btn("ביטול", null, Pal.ink) { stop() })
     }
 
     private fun delete() {
@@ -104,14 +104,14 @@ class Picker(private val a: Activity, private val host: FrameLayout, private val
         stop()
         val b = barView(); b.removeAllViews()
         b.addView(TextView(a).apply { text = if (ids.size == 1) "ה$one נמחקה" else "${ids.size} $many נמחקו"; textSize = 15f
-            setTextColor(Color.parseColor("#F4EDE5")) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            setTextColor(Pal.ink) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val send = Runnable {
             pending = null
             bar?.let { host.removeView(it) }; bar = null
             thread {
                 val ok = commit(ids)
                 ui.post { if (!a.isDestroyed) {
-                    if (!ok) android.widget.Toast.makeText(a, "המחשב לא זמין: המחיקה לא בוצעה", android.widget.Toast.LENGTH_LONG).show()
+                    if (!ok) Lang.toast(a, "המחשב לא זמין: המחיקה לא בוצעה", android.widget.Toast.LENGTH_LONG).show()
                     redraw() } }
             }
         }

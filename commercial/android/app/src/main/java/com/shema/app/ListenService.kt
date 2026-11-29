@@ -184,6 +184,7 @@ class ListenService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        Lang.init(this)                                       // notifications follow the app's language
         val act = intent?.action
         if (!running && (act == ACTION_MEETING_START || act == ACTION_ENROLL || act == ACTION_MEETING_END))
             Meeting.setTemp(this, true)                       // the service was off: on only for this, off again once it was sent
@@ -296,12 +297,12 @@ class ListenService : Service() {
         Meeting.setNotified(this, id)
         if (MeetingActivity.showing == id) return
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel("meeting", "סיכומי פגישות", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel("meeting", Lang.t("סיכומי פגישות"), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(this, 100 + (id.hashCode() and 0xffff),
             Intent(this, MeetingActivity::class.java).putExtra("id", id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         nm.notify(7, Notification.Builder(this, "meeting").setSmallIcon(R.drawable.ic_stat).setColor(0xFFEAA45E.toInt())
-            .setContentTitle("סיכום הפגישה מוכן")
-            .setContentText(m.optString("title").ifEmpty { "פגישה" } + " · תמלול, סיכום ומשימות")
+            .setContentTitle(Lang.t("סיכום הפגישה מוכן"))
+            .setContentText(Lang.t(m.optString("title").ifEmpty { "פגישה" } + " · תמלול, סיכום ומשימות"))
             .setContentIntent(open).setAutoCancel(true).build())
     }
 
@@ -498,15 +499,15 @@ class ListenService : Service() {
         if (hour < 20 || Prefs.digestDay(this) == today || !d.optBoolean("ready")) return
         Prefs.setDigestDay(this, today)
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel("digest", "סיכום יום", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel("digest", Lang.t("סיכום יום"), NotificationManager.IMPORTANCE_DEFAULT))
         val teach = d.optInt("teach")
         val target = if (teach > 0) Intent(this, TeachActivity::class.java) else Intent(this, MainActivity::class.java)
         val open = PendingIntent.getActivity(this, 5, target, PendingIntent.FLAG_IMMUTABLE)
         nm.notify(3, Notification.Builder(this, "digest").setSmallIcon(R.drawable.ic_stat)
-            .setColor(0xFFEAA45E.toInt()).setContentTitle("סיכום היום מוכן")
-            .setContentText("${d.optInt("conversations")} שיחות · ${d.optInt("tasks_open")} משימות פתוחות" +
-                (if (teach > 0) " · $teach קולות ללמד" else ""))
-            .setStyle(Notification.BigTextStyle().bigText(d.optString("summary") + (if (d.optString("notice").isNotBlank() && d.optString("notice") != "null") "\n\n" + d.optString("notice") else "")))
+            .setColor(0xFFEAA45E.toInt()).setContentTitle(Lang.t("סיכום היום מוכן"))
+            .setContentText(Lang.t("${d.optInt("conversations")} שיחות · ${d.optInt("tasks_open")} משימות פתוחות" +
+                (if (teach > 0) " · $teach קולות ללמד" else "")))
+            .setStyle(Notification.BigTextStyle().bigText(Lang.t(d.optString("summary") + (if (d.optString("notice").isNotBlank() && d.optString("notice") != "null") "\n\n" + d.optString("notice") else ""))))
             .setContentIntent(open).setAutoCancel(true).build())
     }
 
@@ -551,10 +552,10 @@ class ListenService : Service() {
             recRef = null
             lastFrameAt = System.currentTimeMillis()
             val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-            nm.createNotificationChannel(NotificationChannel("warn", "תקלות והתראות", NotificationManager.IMPORTANCE_DEFAULT))
+            nm.createNotificationChannel(NotificationChannel("warn", Lang.t("תקלות והתראות"), NotificationManager.IMPORTANCE_DEFAULT))
             nm.notify(4, Notification.Builder(this, "warn").setSmallIcon(R.drawable.ic_stat).setColor(0xFFEAA45E.toInt())
-                .setContentTitle("שמע: המיקרופון נתקע")
-                .setContentText("לא הגיע שמע שתי דקות. פותח את ההקלטה מחדש.").setAutoCancel(true).build())
+                .setContentTitle(Lang.t("שמע: המיקרופון נתקע"))
+                .setContentText(Lang.t("לא הגיע שמע שתי דקות. פותח את ההקלטה מחדש.")).setAutoCancel(true).build())
         }
     }
 
@@ -852,10 +853,10 @@ class ListenService : Service() {
         if (now - p.getLong("stale_warn", 0L) < 12 * 3600_000L) return
         p.edit().putLong("stale_warn", now).apply()
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel("warn", "תקלות והתראות", NotificationManager.IMPORTANCE_DEFAULT))
+        nm.createNotificationChannel(NotificationChannel("warn", Lang.t("תקלות והתראות"), NotificationManager.IMPORTANCE_DEFAULT))
         nm.notify(6, Notification.Builder(this, "warn").setSmallIcon(R.drawable.ic_stat).setColor(0xFFEAA45E.toInt())
-            .setContentTitle("המחשב לא זמין כבר ${(now - oldestMs) / 3600_000L} שעות")
-            .setContentText("$queued קטעים (${"%.0f".format(Locale.US, queuedBytes / 1e6)} MB) ממתינים בטלפון. הם יישלחו כשהמחשב יענה.")
+            .setContentTitle(Lang.t("המחשב לא זמין כבר ${(now - oldestMs) / 3600_000L} שעות"))
+            .setContentText(Lang.t("$queued קטעים (${"%.0f".format(Locale.US, queuedBytes / 1e6)} MB) ממתינים בטלפון. הם יישלחו כשהמחשב יענה."))
             .setAutoCancel(true).build())
     }
 
@@ -964,12 +965,12 @@ class ListenService : Service() {
 
     private fun notification(): Notification {
         val nm = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "שמע", NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, Lang.t("שמע"), NotificationManager.IMPORTANCE_LOW))
         fun act(a: String, code: Int) = PendingIntent.getService(this, code,
             Intent(this, ListenService::class.java).setAction(a), PendingIntent.FLAG_IMMUTABLE)
         if (meetId.isNotEmpty()) {                            // a meeting: its own screen, a running clock and "end"
             return Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_stat).setColor(0xFFE5484D.toInt())
-                .setContentTitle(state).setContentText("הקש כדי לראות · הסיכום יגיע אחרי שתסיים")
+                .setContentTitle(Lang.t(state)).setContentText(Lang.t("הקש כדי לראות · הסיכום יגיע אחרי שתסיים"))
                 .setUsesChronometer(true).setWhen(meetStart).setShowWhen(true).setOngoing(true)
                 .setContentIntent(PendingIntent.getActivity(this, 6, Intent(this, MeetingActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
                 .addAction(Notification.Action.Builder(null, "⏹ סיים פגישה", act(ACTION_MEETING_END, 4)).build())
@@ -980,11 +981,11 @@ class ListenService : Service() {
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat)
             .setColor(0xFFEAA45E.toInt())
-            .setContentTitle(state)
-            .setContentText(if (System.currentTimeMillis() - lastMarkAt < 180_000L)
+            .setContentTitle(Lang.t(state))
+            .setContentText(Lang.t(if (System.currentTimeMillis() - lastMarkAt < 180_000L)
                 "⭐ סומן ${SimpleDateFormat("HH:mm", Locale.US).format(Date(lastMarkAt))} · נשמרות $lastMarkMin דקות לפני ואחרי · " +
                     (if (lastMarkSent) "נשלח למחשב ✓" else "ממתין לשליחה")
-            else if (queued > 0 && !pcOnline) queueText() else "היום נשלחו למחשב ${sentToday(this)} קטעי דיבור" + if (queued > 0) " · $queued ממתינים" else "")
+            else if (queued > 0 && !pcOnline) queueText() else "היום נשלחו למחשב ${sentToday(this)} קטעי דיבור" + if (queued > 0) " · $queued ממתינים" else ""))
             .setOngoing(true)
             .setContentIntent(open)
             .addAction(Notification.Action.Builder(null, if (paused) "▶ המשך להקשיב" else "⏸ השהה", act(ACTION_TOGGLE, 1)).build())

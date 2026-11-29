@@ -44,7 +44,7 @@ object AudioShare {
                 btn.text = was; btn.isEnabled = true
                 if (a.isFinishing || a.isDestroyed) return@post
                 val file = f
-                if (file == null || err != null) { Toast.makeText(a, err ?: "ההורדה נכשלה", Toast.LENGTH_LONG).show(); return@post }
+                if (file == null || err != null) { Lang.toast(a, err ?: "ההורדה נכשלה", Toast.LENGTH_LONG).show(); return@post }
                 val uri = FileProvider.getUriForFile(a, "${a.packageName}.share", file)
                 a.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                     type = "audio/mp4"; putExtra(Intent.EXTRA_STREAM, uri); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

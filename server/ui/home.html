@@ -4,14 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שמע</title>
+<script src="/home/i18n.js?v=20261129b"></script>
+<script>/* the look (Settings → General): light by default, "dark" = soft dark, "auto" = follow the system */
+(function(){ var t = "light"; try { t = localStorage.getItem("shema.theme") || "light"; } catch (e) {}
+  if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t); })();</script>
 <link rel="icon" href="/home/icon.svg" type="image/svg+xml">
 <script src="/home/qrcode.js"></script>
 <style>
+/* 2026-11-29 redesign: light warm paper by default; "soft dark" (lifted, not black) by choice: Settings → Look.
+   --accent is the FILL (buttons, bars; dark ink on it), --accent-tx the same hue dark enough for text (5:1 on white). */
 :root{
-  --bg:#13100e; --surface:#1c1815; --surface2:#25201c; --surface3:#2f2924; --line:rgba(255,236,214,.11);
-  --line2:rgba(255,236,214,.16); --ink:#f4ede5; --dim:#b1a597; --faint:#958a7d; --accent:#eaa45e;
-  --accent-ink:#1b130b; --sage:#86bba8; --rose:#e48a7f; --sky:#8fb3e0; --gold:#ffd36b; --r:14px; color-scheme:dark;
-  --p0:#eaa45e; --p1:#86bba8; --p2:#8fb3e0; --p3:#e48a7f; --p4:#c9a3e6; --p5:#d8c37a; --unk:#6f665c;
+  --bg:#f6f3ee; --surface:#ffffff; --surface2:#f3efe9; --surface3:#e9e3da; --line:rgba(60,40,20,.10);
+  --line2:rgba(60,40,20,.17); --ink:#1e1a16; --dim:#4f473e; --faint:#6b6157; --accent:#e39a50; --accent-tx:#a35410;
+  --accent-ink:#2a1a08; --sage:#3b8062; --rose:#b9524a; --sky:#3d6fa8; --gold:#9a6b00; --r:16px; color-scheme:light;
+  --p0:#b56a1f; --p1:#3b8062; --p2:#3d6fa8; --p3:#b9524a; --p4:#8a5fb8; --p5:#857015; --unk:#8a8076;
+  --shadow:0 1px 2px rgba(60,40,20,.05); --side:236px;
+}
+html[data-theme=dark]{
+  --bg:#1d1a17; --surface:#262220; --surface2:#2e2926; --surface3:#38322e; --line:rgba(255,236,214,.10);
+  --line2:rgba(255,236,214,.16); --ink:#f1eae2; --dim:#c2b6a8; --faint:#a99d90; --accent:#eaa45e; --accent-tx:#efb47a;
+  --accent-ink:#1b130b; --sage:#86bba8; --rose:#e48a7f; --sky:#8fb3e0; --gold:#ffd36b; color-scheme:dark;
+  --p0:#eaa45e; --p1:#86bba8; --p2:#8fb3e0; --p3:#e48a7f; --p4:#c9a3e6; --p5:#d8c37a; --unk:#7d7369; --shadow:none;
 }
 *{box-sizing:border-box} html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Heebo,Arial,sans-serif}
@@ -22,11 +36,11 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Heebo,Arial
 .pair .qr.small img{width:120px;height:120px}
 .pair ol{margin:0;padding-inline-start:20px;flex:1;min-width:220px}
 .pair ol li{margin:4px 0}
-.pair a.play{color:var(--accent);text-decoration:underline;font-weight:700;white-space:nowrap}
+.pair a.play{color:var(--accent-tx);text-decoration:underline;font-weight:700;white-space:nowrap}
 .pair a.qrlink{display:block;color:inherit;text-decoration:none;border-radius:12px}
-.pair a.qrlink:hover .legend{color:var(--accent)}
+.pair a.qrlink:hover .legend{color:var(--accent-tx)}
 .pair .copylink{font-size:12px;color:var(--dim);border:1px solid var(--line2);border-radius:10px;padding:0 8px;margin-inline-start:6px}
-.pair .copylink:hover{color:var(--accent);border-color:var(--accent)}
+.pair .copylink:hover{color:var(--accent-tx);border-color:var(--accent)}
 .pair code{direction:ltr;display:inline-block;background:var(--surface2);border-radius:6px;padding:1px 6px;font-size:13px;user-select:all}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
@@ -53,7 +67,7 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .tcard .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tcard .opts button{background:var(--surface2);border:1px solid var(--line2);border-radius:18px;padding:5px 12px;font-size:14px}
 .tcard .opts button:hover{border-color:var(--accent)}
-.tcard .opts .guess{background:rgba(234,164,94,.16);border-color:var(--accent);color:var(--accent);font-weight:700}
+.tcard .opts .guess{background:rgba(234,164,94,.16);border-color:var(--accent);color:var(--accent-tx);font-weight:700}
 .tcard .opts kbd{font:11px monospace;color:var(--faint);margin-inline-start:5px}
 .progress{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .sgroups{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -64,11 +78,11 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .srow .nm{font-weight:700;min-width:120px}
 .srow .src{color:var(--faint);font-size:12px}
 .srow audio{height:30px;flex:1 1 220px;min-width:0}
-.srow .fix{color:var(--accent);border:1px solid var(--line2);border-radius:14px;padding:2px 10px;font-size:13px}
+.srow .fix{color:var(--accent-tx);border:1px solid var(--line2);border-radius:14px;padding:2px 10px;font-size:13px}
 .srow input{background:var(--surface2);border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:4px 8px;font:inherit;width:170px}
 .store{background:var(--surface2);border:1px solid var(--line2);border-radius:16px;padding:3px 10px;font-size:13px;color:var(--dim)}
 .store:hover{border-color:var(--accent)}
-.updbtn{color:var(--accent);border-color:var(--accent);font-weight:700}
+.updbtn{color:var(--accent-tx);border-color:var(--accent);font-weight:700}
 .updnotes{white-space:pre-wrap;font-size:14px;color:var(--dim);background:var(--surface2);border-radius:10px;padding:10px 12px;max-height:40vh;overflow:auto;margin:8px 0}
 .meter{height:8px;border-radius:4px;background:var(--surface3);overflow:hidden;margin:6px 0}
 .meter i{display:block;height:100%;background:var(--accent)}
@@ -126,12 +140,12 @@ button.gold:hover{color:var(--gold);border-color:var(--gold)}
 .days button.on small{color:var(--accent-ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:12px 0}
 .card h2{font-size:16px;margin:0 0 8px;font-weight:700;display:flex;align-items:center;gap:8px}
-.card h2 .act{margin-inline-start:auto;font-size:13px;font-weight:500;color:var(--accent);border:1px solid var(--line2);border-radius:16px;padding:2px 10px}
+.card h2 .act{margin-inline-start:auto;font-size:13px;font-weight:500;color:var(--accent-tx);border:1px solid var(--line2);border-radius:16px;padding:2px 10px}
 .convrec{margin-top:10px}
 .convrec button{border:1px solid var(--line2);border-radius:16px;padding:4px 12px;font-size:14px;background:var(--surface2);color:var(--ink);min-height:34px;cursor:pointer}
 .convrec button:hover{border-color:var(--accent)} .convrec button:disabled{opacity:.6;cursor:wait}
 .live{border-color:rgba(229,72,77,.35)}
-.live .proc{font-size:12px;color:var(--accent);font-weight:500}
+.live .proc{font-size:12px;color:var(--accent-tx);font-weight:500}
 .live .empty{padding:14px 0;text-align:start}
 .ribbon{position:relative;height:46px;background:var(--surface2);border-radius:10px;overflow:hidden;direction:ltr}
 .ribbon .blk{position:absolute;top:6px;bottom:14px;border-radius:4px;min-width:3px;cursor:pointer}
@@ -146,7 +160,7 @@ button.gold:hover{color:var(--gold);border-color:var(--gold)}
 .phchip .dot{width:9px;height:9px;border-radius:50%;background:var(--unk);flex:none}
 .phchip.live .dot{background:var(--sage)} .phchip.on .dot{background:#e5484d;animation:pulse 1.8s infinite}
 .phchip .w{color:var(--rose);font-weight:600}
-.phmore{margin-inline-start:auto;color:var(--accent);font-size:12px;white-space:nowrap}
+.phmore{margin-inline-start:auto;color:var(--accent-tx);font-size:12px;white-space:nowrap}
 .tlhead{display:flex;align-items:center;gap:8px;margin-top:4px}
 .tlhead b{margin-inline-end:auto;color:var(--dim);font-size:14px}
 .card.tlsel{border-color:var(--accent);box-shadow:0 0 0 1px rgba(234,164,94,.35)}
@@ -163,7 +177,7 @@ button.gold:hover{color:var(--gold);border-color:var(--gold)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .chip{font-size:12px;padding:2px 9px;border-radius:12px;background:var(--surface3);color:var(--dim)}
 .chip.sig{background:rgba(134,187,168,.15);color:var(--sage)}
-.chip.prov{background:rgba(234,164,94,.15);color:var(--accent)}
+.chip.prov{background:rgba(234,164,94,.15);color:var(--accent-tx)}
 .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:8px;background:var(--surface3)}
 .bar span{display:block;height:100%}
 .empty{color:var(--faint);text-align:center;padding:40px 10px}
@@ -176,7 +190,7 @@ button.gold:hover{color:var(--gold);border-color:var(--gold)}
 .utt .t{color:var(--faint);font-size:11px;direction:ltr;display:inline-block}
 .utt .feel{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
 .utt .feel span{font-size:11px;padding:1px 7px;border-radius:10px;background:var(--surface3);color:var(--dim)}
-.utt .feel .hi{background:rgba(234,164,94,.18);color:var(--accent)}
+.utt .feel .hi{background:rgba(234,164,94,.18);color:var(--accent-tx)}
 .utt .feel .lo{background:rgba(143,179,224,.16);color:var(--sky)}
 .legend{color:var(--faint);font-size:12px;margin-top:8px}
 svg.tone{width:100%;height:90px;display:block}
@@ -218,7 +232,7 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .mini .tm{font-size:11px;color:var(--faint);min-width:34px;text-align:end;font-variant-numeric:tabular-nums}
 .who2 .said{font-size:16px;line-height:1.5;margin:2px 0}
 .who2 .ctxbtn{font-size:12px;color:var(--faint);padding:2px 0}
-.who2 .ctxbtn:hover{color:var(--accent)}
+.who2 .ctxbtn:hover{color:var(--accent-tx)}
 .who2 .ctx{border-inline-start:2px solid var(--line2);padding-inline-start:8px;margin:4px 0;font-size:13px;color:var(--dim)}
 .who2 .ctx div{margin:2px 0} .who2 .ctx b{color:var(--faint);font-weight:600}
 .who2 .lbl{color:var(--faint);font-size:12px;margin:12px 0 6px}
@@ -234,7 +248,7 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .who2 .sugg{margin-top:4px;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;overflow:hidden;z-index:2;max-height:220px;overflow-y:auto}
 .who2 .sugg button{display:block;width:100%;text-align:start;padding:8px 12px;font-size:14px}
 .who2 .sugg button.on,.who2 .sugg button:hover{background:var(--surface3)}
-.who2 .sugg button.add{color:var(--accent);font-weight:700}
+.who2 .sugg button.add{color:var(--accent-tx);font-weight:700}
 .who2 .foot{display:flex;align-items:center;gap:8px;margin-top:12px}
 .who2 .more{position:relative}
 .who2 .more>button{font-size:13px;color:var(--dim);border:1px solid var(--line2);border-radius:14px;padding:4px 12px}
@@ -246,8 +260,8 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .splitw{line-height:2.1;font-size:16px;margin:8px 0;user-select:none}
 .splitw .w{padding:2px 3px;border-radius:5px;border-bottom:3px solid var(--pc,var(--unk))}
 .splitw .cut{display:inline-block;width:14px;text-align:center;color:var(--faint);cursor:pointer;border-radius:4px;font-size:13px}
-.splitw .cut:hover,.splitw .cut:focus-visible{background:var(--surface3);color:var(--accent);outline:none}
-.splitw .cut.on{color:var(--accent);font-weight:800}
+.splitw .cut:hover,.splitw .cut:focus-visible{background:var(--surface3);color:var(--accent-tx);outline:none}
+.splitw .cut.on{color:var(--accent-tx);font-weight:800}
 .splitbar{position:relative;height:10px;border-radius:5px;background:var(--surface3);margin:6px 0 10px;direction:ltr;overflow:hidden}
 .splitbar i{position:absolute;top:0;bottom:0}
 .sparts{display:grid;gap:8px}
@@ -263,7 +277,7 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .topconn:hover{border-color:var(--accent)}
 .phacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .phacts button{font-size:12px;color:var(--dim);border:1px solid var(--line2);border-radius:14px;padding:3px 10px}
-.phacts button:hover{color:var(--accent);border-color:var(--accent)}
+.phacts button:hover{color:var(--accent-tx);border-color:var(--accent)}
 .paired{display:flex;align-items:center;gap:12px;padding:18px 4px}
 .paired .ok2{width:44px;height:44px;border-radius:50%;background:rgba(134,187,168,.18);color:var(--sage);display:grid;place-items:center;font-size:24px;flex:none}
 .asr .tbl{overflow-x:auto;margin:6px 0}
@@ -273,11 +287,11 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .asr .num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .asr .tag{font-size:11px;padding:1px 8px;border-radius:10px;background:var(--surface3);color:var(--dim)}
 .asr .tag.m{background:rgba(134,187,168,.15);color:var(--sage)}
-.asr .tag.h{background:rgba(234,164,94,.15);color:var(--accent)}
+.asr .tag.h{background:rgba(234,164,94,.15);color:var(--accent-tx)}
 .asr .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
 .asr .row label{display:flex;gap:6px;align-items:center;font-size:14px}
 .asr select{flex:0 1 auto}
-.asr .btn{border:1px solid var(--line2);border-radius:14px;padding:3px 12px;font-size:13px;color:var(--accent)}
+.asr .btn{border:1px solid var(--line2);border-radius:14px;padding:3px 12px;font-size:13px;color:var(--accent-tx)}
 .asr .btn:disabled{color:var(--faint);cursor:default}
 .asr .line{border-top:1px solid var(--line);padding:10px 0}
 .asr .line .meta{color:var(--faint);font-size:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -333,18 +347,18 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .brief .it{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:10px;cursor:pointer;text-align:start;width:100%}
 .brief .it:hover,.brief .it:focus-visible{background:var(--surface2);outline:none}
 .brief .k{flex:none;font-size:11px;font-weight:700;letter-spacing:.02em;padding:1px 8px;border-radius:10px;min-width:62px;text-align:center}
-.brief .k.decision{background:rgba(134,187,168,.16);color:var(--sage)} .brief .k.task{background:rgba(234,164,94,.16);color:var(--accent)}
+.brief .k.decision{background:rgba(134,187,168,.16);color:var(--sage)} .brief .k.task{background:rgba(234,164,94,.16);color:var(--accent-tx)}
 .brief .k.open{background:rgba(143,179,224,.16);color:var(--sky)} .brief .k.marked,.brief .k.highlight{background:var(--surface3);color:var(--dim)}
 .brief .k.teach{background:rgba(228,138,127,.14);color:var(--rose)}
 .brief .k.cand,.items .k.cand{background:none;border:1px dashed currentColor}
 .items .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .items .row:first-of-type{border-top:0}
 .items .k{flex:none;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;min-width:58px;text-align:center;margin-top:2px}
-.items .k.decision{background:rgba(134,187,168,.16);color:var(--sage)} .items .k.promise,.items .k.agreed{background:rgba(234,164,94,.16);color:var(--accent)}
+.items .k.decision{background:rgba(134,187,168,.16);color:var(--sage)} .items .k.promise,.items .k.agreed{background:rgba(234,164,94,.16);color:var(--accent-tx)}
 .items .k.request{background:rgba(143,179,224,.16);color:var(--sky)}
 .items .bd{flex:1;min-width:0}
 .items .q{display:flex;gap:8px;align-items:baseline;margin-top:4px;font-size:13px;color:var(--dim)}
-.items .q .pl{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);color:var(--accent);font-size:10px;line-height:22px;text-align:center}
+.items .q .pl{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);color:var(--accent-tx);font-size:10px;line-height:22px;text-align:center}
 .items .q a{color:inherit;text-decoration:none} .items .q a:hover{text-decoration:underline dotted}
 .items .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .items .acts button{font-size:12px;border:1px solid var(--line2);border-radius:14px;padding:2px 10px;color:var(--dim)}
@@ -354,12 +368,12 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .brief .tx{flex:1;min-width:0;color:var(--ink)}
 .brief .tx small{display:block;color:var(--faint);font-size:12px}
 .brief .src{flex:none;font-size:12px;color:var(--faint);white-space:nowrap}
-.brief .it:hover .src{color:var(--accent)}
+.brief .it:hover .src{color:var(--accent-tx)}
 .brief .acts{flex:none;display:flex;gap:6px;align-self:center}
 .brief .acts button{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--dim);cursor:pointer}
 .brief .acts button:hover{color:var(--ink);border-color:var(--accent)}
 .brief .acts button[data-a="done"]:hover{color:var(--sage);border-color:var(--sage)}
-.brief .acts button.on{color:var(--accent);border-color:var(--accent)}
+.brief .acts button.on{color:var(--accent-tx);border-color:var(--accent)}
 .brief .it{flex-wrap:wrap} .brief .rmd{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 0 2px;padding-inline-start:72px;cursor:default}
 .brief .rmd button{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface2);color:var(--ink);cursor:pointer;min-height:32px}
 .brief .rmd button:hover{border-color:var(--accent)} .brief .rmd button.off{color:var(--rose);background:none}
@@ -378,9 +392,9 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .srcs{margin-top:8px;display:grid;gap:6px}
 .srcs .s{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .srcs .s .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:var(--faint)}
-.srcs .s .hd a{color:var(--accent);text-decoration:none;margin-inline-start:auto}
+.srcs .s .hd a{color:var(--accent-tx);text-decoration:none;margin-inline-start:auto}
 .srcs .ln{display:flex;gap:8px;align-items:baseline;margin-top:4px;font-size:14px}
-.srcs .ln .pl{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);color:var(--accent);font-size:11px;line-height:24px;text-align:center}
+.srcs .ln .pl{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);color:var(--accent-tx);font-size:11px;line-height:24px;text-align:center}
 .srcs .ln .pl:hover{border-color:var(--accent)}
 .srcs .ln .nm{flex:none;font-weight:700;font-size:13px}
 .srcs .ln .nm.maybe{opacity:.7;font-weight:500}
@@ -389,7 +403,7 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .dsum h3{font-size:12px;color:var(--faint);font-weight:700;margin:12px 0 2px;letter-spacing:.02em}
 .dsum .li{display:flex;gap:8px;align-items:baseline;padding:3px 0}
 .dsum .li span{flex:1;min-width:0}
-.dsum .li a{flex:none;font-size:12px;color:var(--faint);text-decoration:none} .dsum .li a:hover{color:var(--accent)}
+.dsum .li a{flex:none;font-size:12px;color:var(--faint);text-decoration:none} .dsum .li a:hover{color:var(--accent-tx)}
 .dsum .tps{display:flex;gap:6px;flex-wrap:wrap}
 .dsum .tps a{font-size:13px;padding:2px 10px;border-radius:12px;background:var(--surface3);color:var(--dim);text-decoration:none}
 .dsum .tps a:hover{color:var(--ink)}
@@ -400,7 +414,8 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .stats>summary{cursor:pointer;color:var(--faint);font-size:13px;padding:8px 2px;list-style:none}
 .stats>summary::-webkit-details-marker{display:none}
 .stats>summary::before{content:"▸ ";} .stats[open]>summary::before{content:"▾ ";}
-.utt.focus{background:rgba(234,164,94,.09);border-radius:8px;box-shadow:inset 3px 0 0 var(--accent)}
+.utt.focus{background:rgba(234,164,94,.09);border-radius:8px;box-shadow:inset -3px 0 0 var(--accent);
+  padding-inline-start:9px;margin-inline-start:-9px}   /* the bar gets its own room: it never covers the name */
 @media (max-width:600px){ .brief .it{flex-wrap:wrap;gap:4px 8px} .brief .src{width:100%;padding-inline-start:70px} .brief .acts{width:100%;padding-inline-start:70px}
   .nowbar .tp{max-width:100%} .askbox .ok{padding:6px 10px} }
 @media (max-width:600px){ .asr .gl{grid-template-columns:1fr 1fr} .asr .gl .x2{grid-column:span 2}
@@ -431,7 +446,7 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .ml .who.maybe{opacity:.75}
 .ml .sd{flex:none;font-size:12px;opacity:.75}
 .ml .tx{flex:1;min-width:0;cursor:pointer;text-align:right}   /* dir=auto: English keeps its punctuation, the column stays aligned */
-.ml .pl{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);color:var(--accent);font-size:11px;line-height:24px;text-align:center}
+.ml .pl{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);color:var(--accent-tx);font-size:11px;line-height:24px;text-align:center}
 .ml .pl.on{background:var(--accent);color:var(--accent-ink)}
 .ml.focus{background:rgba(234,164,94,.10);border-radius:8px;box-shadow:inset -3px 0 0 var(--accent)}
 .ml.mk{color:var(--gold);font-size:13px;justify-content:center;border-bottom:1px dashed rgba(255,211,107,.35)}
@@ -458,7 +473,7 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .mit .meta{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--faint);margin-top:3px;align-items:center}
 .mit .meta b{color:var(--dim);font-weight:600}
 .mit .meta .unset{color:var(--faint);font-style:italic}
-.mit .src{color:var(--accent);text-decoration:none;cursor:pointer}
+.mit .src{color:var(--accent-tx);text-decoration:none;cursor:pointer}
 .mit .q{font-size:13px;color:var(--dim);margin-top:3px}
 .mit .x{flex:none;color:var(--faint);font-size:13px;border:1px solid var(--line);border-radius:12px;padding:1px 8px}
 .mit .x:hover{color:var(--rose);border-color:var(--rose)}
@@ -485,13 +500,13 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .mrow .chip{flex:none}
 .undo{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--surface3);border:1px solid var(--line2);border-radius:12px;
   padding:8px 14px;z-index:20;display:flex;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
-.undo button{color:var(--accent);font-weight:700}
+.undo button{color:var(--accent-tx);font-weight:700}
 @media (max-width:600px){ .mlive .acts .stop{margin-inline-start:0;flex:1} .mlive .acts .mark{flex:1}
   .ml .t{width:auto} .ml{flex-wrap:wrap;gap:2px 8px} .ml .tx{flex-basis:100%;order:5}
   .mws .mhd .acts button{flex:1 1 40%} .mflt select{flex:1} }
 /* "✂ בחר קטע" (2026-11-22): pick a first and a last line -> that part's audio and summary; ⋯ on every line */
 .lm{flex:none;color:var(--faint);font-size:15px;line-height:1;padding:0 6px;border-radius:8px;vertical-align:middle}
-.lm:hover,.lm:focus-visible{color:var(--accent);background:var(--surface3);outline:none}
+.lm:hover,.lm:focus-visible{color:var(--accent-tx);background:var(--surface3);outline:none}
 .lmenu{position:fixed;z-index:70;background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:4px;min-width:230px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .lmenu button{display:block;width:100%;text-align:start;padding:8px 10px;border-radius:8px;font-size:14px}
 .lmenu button:hover,.lmenu button:focus-visible{background:var(--surface3);outline:none}
@@ -515,33 +530,168 @@ mark{background:rgba(234,164,94,.3);color:inherit;border-radius:3px}
 .segsum .sum{white-space:pre-wrap} .segsum ul{margin:4px 0;padding-inline-start:18px}
 .segsum .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .segsum .acts button{border:1px solid var(--line2);background:var(--surface2);border-radius:10px;padding:6px 12px;font-weight:700}
+/* The focus bar sits on the line's start edge: right in Hebrew, left in English. */
+html[dir=ltr] .utt.focus,html[dir=ltr] .ml.focus{box-shadow:inset 3px 0 0 var(--accent)}
+html[dir=ltr] .seg-a,html[dir=ltr] .seg-b{box-shadow:inset 3px 0 0 var(--accent)}
+html[dir=ltr] .ml .tx{text-align:left}
+html[dir=ltr] .mtl .st{transform:translateX(-50%)}
+.langbtn{border:1px solid var(--line2);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--dim)}
+.langbtn:hover{color:var(--accent-tx);border-color:var(--accent)}
+
+/* ================================================================ 2026-11-29 redesign layer
+   One side menu (6 places + Settings) instead of 10 tabs; the device/connection line folded into one status
+   button; the day reads top-down: summary → to do → conversations, the per-person timeline on request; a
+   conversation is two panes (notes | who said what). On a phone the menu is a bottom bar. */
+body{font-family:Heebo,"Segoe UI",Arial,sans-serif}
+.alarm{background:rgba(229,72,77,.10);color:#8a1f1f} .alarm small{color:#9a3a35}
+html[data-theme=dark] .alarm{color:#ffd6d3} html[data-theme=dark] .alarm small{color:#f0b7b2}
+.tabs a .n{color:#fff}
+.app{display:flex;align-items:flex-start;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;flex:0 0 var(--side);display:flex;flex-direction:column;gap:4px;padding:20px 14px;
+  background:var(--surface);border-inline-end:1px solid var(--line);overflow-y:auto}
+.side .brand{display:flex;align-items:center;gap:10px;padding:0 8px 16px}
+.side .brand img{width:34px;height:34px;border-radius:10px} .side .brand b{font-size:20px;font-weight:700}
+.side .tabs{flex-direction:column;gap:2px;margin:0;border:0;overflow:visible}
+.side .tabs a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;border:0;color:var(--dim);font-weight:500}
+.side .tabs a svg{flex:none;width:20px;height:20px}
+.side .tabs a .lb{flex:1}
+.side .tabs a:hover{background:var(--surface2);color:var(--ink)}
+.side .tabs a.on{background:rgba(227,154,80,.18);color:var(--ink);font-weight:600;border:0}
+.side .tabs a .n{background:var(--surface3);color:var(--dim);font-weight:600}      /* a count, not an alarm */
+.side .grow{flex:1;min-height:16px}
+.side .sacts{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.side .sacts button{width:100%;min-height:40px;text-align:start;padding:0 12px;border-radius:10px}
+.side .sacts .meetbtn,.side .sacts .recbtn{display:flex;align-items:center;gap:8px}
+.side .sfoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 4px 0;border-top:1px solid var(--line);margin-top:6px}
+.side .status{margin:0;width:100%;font-size:12px}
+.phstat{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface2);text-align:start;color:var(--ink)}
+.phstat .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--unk)}
+.phstat.listen .dot{background:var(--sage);box-shadow:0 0 0 4px rgba(59,128,98,.16)}
+.phstat.speak .dot{background:#e5484d;animation:pulse 1.8s infinite}
+.phstat .t{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.phstat .t b{font-size:14px} .phstat .t small{font-size:12px;color:var(--faint)}
+.phstat .t small.w{color:var(--rose)}
+.phstat[aria-expanded=true]{border-color:var(--accent)}
+.wrap{flex:1;min-width:0;max-width:1180px;margin:0 auto;padding:28px 36px 80px}
+#phones .phhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+#phones .phhead h2{margin:0;font-size:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card h2{font-size:17px}
+.subnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px} .subnav[hidden]{display:none}
+.side .sacts .recbtn,.side .sacts .meetbtn{background:var(--surface);color:var(--ink);border:1px solid var(--line2);font-weight:600}
+.side .sacts .recbtn:hover,.side .sacts .meetbtn:hover{border-color:var(--accent)}
+.subnav a{min-height:40px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:99px;border:1px solid var(--line2);
+  background:var(--surface);color:var(--dim);text-decoration:none;font-size:14px}
+.subnav a.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.subnav a .n{background:var(--rose);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;font-weight:700}
+/* the day: a date heading with ‹ › and a picker (was a strip of 60 day buttons) */
+.days.daynav{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 20px;overflow:visible}
+.daynav h1{margin:0;font-size:28px;font-weight:700;line-height:1.2}
+.daynav .sub{color:var(--faint);font-size:14px;margin-top:2px}
+.daynav .ctl{display:flex;gap:8px;align-items:center}
+.daynav .ctl button,.daynav .ctl select{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);
+  color:var(--ink);font:inherit;font-size:14px;padding:0 10px}
+.daynav .ctl button:disabled{opacity:.4;cursor:default}
+.daygrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+.daygrid .rail{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
+.daygrid .rail .card{margin:0}
+.dsum{border-color:rgba(227,154,80,.45)}
+.dsum h2{color:var(--accent-tx)}
+.dsum .lead{font-size:17px;line-height:1.65}
+.sech{font-size:18px;font-weight:700;color:var(--ink)}
+.conv.card{padding:14px 18px}
+.conv .chips .chip.sig,.conv .chips .chip.snd{display:none}
+.conv .bar{height:4px}
+details.tlbox{margin:14px 0}
+details.tlbox>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--line);font-weight:600;list-style:none}
+details.tlbox>summary::-webkit-details-marker{display:none}
+details.tlbox>summary::after{content:"▾";margin-inline-start:auto;color:var(--faint)}
+details.tlbox[open]>summary::after{content:"▴"}
+details.tlbox>.card{margin-top:8px}
+/* a conversation: notes | transcript */
+.convgrid{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:20px;align-items:start}
+.convgrid .notes{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto}
+.convgrid .notes .card,.convgrid .talkpane .card{margin-top:0}
+.convgrid .talkpane{min-width:0}
+/* settings hub */
+.shub{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.shub a{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
+  color:var(--ink);text-decoration:none;min-height:96px}
+.shub a:hover{border-color:var(--accent)}
+.shub a b{font-size:16px} .shub a span{color:var(--faint);font-size:14px}
+.seg{display:inline-flex;background:var(--surface3);border-radius:12px;padding:4px;gap:2px}
+.seg button{min-height:40px;padding:0 16px;border-radius:9px;color:var(--dim);font-size:14px}
+.seg button[aria-checked=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.setrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0}
+.setrow>span{flex:0 0 130px;font-weight:500}
+@media (max-width:1100px){ .daygrid{grid-template-columns:minmax(0,1fr)} .daygrid .rail{position:static} }
+@media (max-width:900px){
+  .convgrid{grid-template-columns:minmax(0,1fr)} .convgrid .notes{position:static;max-height:none}
+}
+/* phone: a slim header, the menu as a bottom bar */
+@media (max-width:760px){
+  .app{display:block}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border:0;border-bottom:1px solid var(--line)}
+  .side .brand{padding:0;margin-inline-end:auto} .side .brand b{font-size:18px}
+  .side .grow{display:none}
+  .side .sacts{flex-direction:row;margin:0;order:3;width:100%;overflow-x:auto}
+  .side .sacts button{width:auto;white-space:nowrap}
+  .phstat{width:auto;min-height:40px;padding:4px 12px;order:2} .phstat .t small{display:none}
+  .side .sfoot{display:none}
+  .side .tabs{position:fixed;bottom:0;left:0;right:0;z-index:40;flex-direction:row;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    background:var(--surface);border-top:1px solid var(--line)}
+  .side .tabs a{flex:1;flex-direction:column;gap:2px;min-height:52px;padding:4px 2px;justify-content:center;font-size:11px;text-align:center;position:relative}
+  .side .tabs a .lb{flex:none} .side .tabs a .n{position:absolute;top:2px;inset-inline-end:16%;padding:0 5px;font-size:10px}
+  .side .tabs a.on{background:none;color:var(--accent-tx)}
+  .wrap{padding:16px 14px 96px}
+  .daynav h1{font-size:22px}
+}
 </style>
 </head>
 <body>
+<div class="app">
+<aside class="side" aria-label="שמע">
+  <div class="brand"><img src="/home/icon.svg" alt=""><b>שמע</b></div>
+  <nav class="tabs" id="tabs" aria-label="ניווט ראשי">
+    <a href="#" data-t="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span class="lb">היום</span></a>
+    <a href="#meetings" data-t="meetings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="lb">פגישות</span></a>
+    <a href="#people" data-t="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><span class="lb">אנשים</span></a>
+    <a href="#search" data-t="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.5l3 3 5-6"/></svg><span class="lb">משימות וחיפוש</span><span class="n" id="taskn" hidden></span></a>
+    <a href="#me" data-t="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="lb">אני</span></a>
+    <a href="#settings" data-t="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="lb">הגדרות</span><span class="n" id="setn" hidden></span></a>
+  </nav>
+  <div class="grow"></div>
+  <div class="sacts"><button class="meetbtn" id="meetbtn" hidden title="להקליט פגישה במחשב (שיחת וידאו או פגישה בחדר): תמלול תוך כדי, ובסוף סיכום, החלטות ומשימות">📋 הקלט פגישה</button><button class="recbtn" id="recbtn" hidden title="להקליט ישירות במחשב: מיקרופון, שמע המחשב או שניהם">🎙 הקלטה חדשה</button><button class="pairbtn" id="pairbtn">📱 חבר טלפון</button></div>
+  <div id="phstat" style="display:contents"></div>
+  <div class="sfoot"><button class="store" id="store" title="מקום בדיסק">📦 …</button><button class="store updbtn" id="updbtn" hidden></button><button class="langbtn" id="langbtn" data-noi18n lang="en">English</button><span class="status" id="status"></span></div>
+</aside>
 <div class="wrap">
-  <div class="top"><img class="logo" src="/home/icon.svg" alt=""><h1>שמע</h1><button class="meetbtn" id="meetbtn" hidden title="להקליט פגישה במחשב (שיחת וידאו או פגישה בחדר): תמלול תוך כדי, ובסוף סיכום, החלטות ומשימות">📋 הקלט פגישה</button><button class="recbtn" id="recbtn" hidden title="להקליט ישירות במחשב: מיקרופון, שמע המחשב או שניהם">🎙 הקלטה חדשה</button><button class="pairbtn" id="pairbtn">📱 חבר טלפון</button><button class="store" id="store" title="מקום בדיסק">📦 …</button><button class="store updbtn" id="updbtn" hidden></button><span class="status" id="status"></span></div>
   <div id="alarm"></div>
   <div id="recbar"></div>
   <div id="phones"></div>
-  <nav class="tabs" id="tabs">
-    <a href="#" data-t="day">היום ושיחות</a>
-    <a href="#meetings" data-t="meetings">פגישות</a>
-    <a href="#teach" data-t="teach">ללמד קולות<span class="n" id="teachn" hidden></span></a>
-    <a href="#sounds" data-t="sounds">צלילים</a>
-    <a href="#people" data-t="people">אנשים</a>
-    <a href="#search" data-t="search">חיפוש ומשימות<span class="n" id="taskn" hidden></span></a>
-    <a href="#me" data-t="me">אני</a>
-    <a href="#privacy" data-t="privacy">פרטיות</a>
-    <a href="#system" data-t="system">מערכת</a>
-    <a href="#asr" data-t="asr">איכות התמלול<span class="n" id="asrn" hidden></span></a>
+  <nav class="subnav" id="subnav" hidden aria-label="הגדרות">
+    <a href="#settings" data-s="settings">כללי</a>
+    <a href="#teach" data-s="teach">ללמד קולות<span class="n" id="teachn" hidden></span></a>
+    <a href="#sounds" data-s="sounds">צלילים</a>
+    <a href="#privacy" data-s="privacy">פרטיות</a>
+    <a href="#system" data-s="system">מערכת ומכשירים</a>
+    <a href="#asr" data-s="asr">איכות התמלול<span class="n" id="asrn" hidden></span></a>
   </nav>
   <div class="days" id="days"></div>
   <div id="main"></div>
 </div>
-<script src="/home/daytl.js?v=20261011d"></script>
+</div>
+<script src="/home/daytl.js?v=20261129"></script>
 <script>
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// עברית / English (ui/i18n.js): the button names the other language
+{ const lb = document.getElementById("langbtn"), en = window.SHEMA_LANG === "en";
+  lb.textContent = en ? "עברית" : "English"; lb.lang = en ? "he" : "en";
+  lb.title = en ? "להציג את המסך בעברית" : "Show this screen in English";
+  lb.onclick = () => window.setShemaLang(en ? "he" : "en"); }
+const esc =s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const J = async u => (await fetch(u)).json();
 const POST = async (u, b) => (await fetch(u, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)})).json();
 const COLORS = ["--p0","--p1","--p2","--p3","--p4","--p5"];
@@ -571,7 +721,7 @@ function toast(t){ const e = document.createElement("div"); e.className = "toast
 function toastUndo(t, onUndo){
   if (!onUndo) return toast(t);
   const e = document.createElement("div"); e.className = "toast";
-  e.innerHTML = `${esc(t)} <button style="color:var(--accent);margin-inline-start:10px;font-weight:700">בטל</button>`;
+  e.innerHTML = `${esc(t)} <button style="color:var(--accent-tx);margin-inline-start:10px;font-weight:700">בטל</button>`;
   e.querySelector("button").onclick = () => { e.remove(); onUndo(); };
   document.body.appendChild(e); setTimeout(() => e.remove(), 8000);
 }
@@ -647,15 +797,15 @@ function drawBar(){
   const warns = ph.flatMap(p => phoneWarn(p).map(w => `${ph.length > 1 ? first(p.device) + ": " : ""}${w}`));
   const proc = L && (L.queue || L.worker_busy) ? `⏳ מנתח${L.queue ? " " + L.queue : ""}` : "";
   const c = L && L.conversation, U = L ? L.utterances.slice(-8) : [], open = PH_OPEN;
-  const html = `<button class="nowbar ${speaking ? "speak" : listening ? "listen" : ""}" id="phtoggle" aria-expanded="${open}"
-      title="${open ? "סגור" : "פרטי הטלפונים והמשפטים האחרונים"}"><span class="dot"></span><b>${state}</b>
-      ${on.length ? `<span class="sep">·</span><span class="tp">${on.map(p => esc(p.device)).join(", ")}</span>` : ""}
-      ${lastTxt ? `<span class="sep">·</span><span>${lastTxt}</span>` : ""}
-      ${c && c.status === "open" && c.topic ? `<span class="sep">·</span><span class="tp">${esc(c.topic)}</span>` : ""}
-      ${proc ? `<span class="sep">·</span><span>${proc}</span>` : ""}
-      ${warns.length ? `<span class="sep">·</span><span class="w">⚠ ${esc(warns.join(" · "))}</span>` : ""}
-      <span class="more">${open ? "סגור ▴" : "פרטים ▾"}</span></button>
-    ${open ? `<div class="pcards">${ph.map(phoneCard).join("")}</div>
+  // 2026-11-29: the closed line is one status button in the side menu (state + one short line); the phone cards
+  // and the latest lines open in the page only when asked
+  const sub = warns.length ? `<small class="w">⚠ ${warns.length === 1 ? esc(warns[0]) : `${warns.length} דברים לבדוק`}</small>`
+    : `<small>${esc([on.map(p => p.device).join(", "), lastTxt, proc].filter(Boolean).join(" · ") || "פרטי המכשירים")}</small>`;
+  const pill = `<button class="phstat ${speaking ? "speak" : listening ? "listen" : ""}" id="phtoggle" aria-expanded="${open}"
+      title="${esc([state, ...warns].join(" · "))}"><span class="dot"></span><span class="t"><b>${state}</b>${sub}</span></button>`;
+  const html = pill + `${open ? `<div class="phhead"><h2>מכשירים ומה נשמע עכשיו</h2><button class="back" id="phclose">סגור ✕</button></div>
+      ${c && c.status === "open" && c.topic ? `<div class="legend" style="margin:0">עכשיו: ${esc(c.topic)}</div>` : ""}
+      <div class="pcards">${ph.map(phoneCard).join("")}</div>
       <div class="legend2">${LEG.map(([k, cl, t]) => `<span><b style="background:${cl}"></b>${t}</span>`).join("")}<span style="margin-inline-start:auto">🖥 ${s.pc_has_mic ? "המחשב מנתח, ואפשר להקליט גם בו" : "המחשב מנתח · מקליט בו רק את שמע המחשב (אין מיקרופון)"}</span></div>
       <div class="phacts"><button id="phnew">📱 חבר טלפון נוסף או מחליף</button><button id="phshare">💌 שתף את שמע עם חבר</button></div>
       ${L ? `<div class="card live nowopen">${c ? `<h2>${esc(c.topic || "השיחה עכשיו")}<button class="act" onclick="location.hash='c${c.id}'">לשיחה המלאה</button></h2>` : ""}
@@ -665,9 +815,13 @@ function drawBar(){
   if (html === BAR_HTML) return;                         // a redraw every 4 s swallowed clicks: only when something changed
   BAR_HTML = html;
   const box = $("#phones");
-  box.innerHTML = html;
-  $("#phtoggle").onclick = () => { PH_OPEN = !PH_OPEN; try { localStorage.setItem("shema_ph_open", PH_OPEN ? "1" : ""); } catch (e) {} drawBar(); };
+  $("#phstat").innerHTML = pill;
+  box.innerHTML = html.slice(pill.length);
+  const tog = () => { PH_OPEN = !PH_OPEN; try { localStorage.setItem("shema_ph_open", PH_OPEN ? "1" : ""); } catch (e) {} drawBar();
+    if (PH_OPEN) box.scrollIntoView({behavior: "smooth", block: "start"}); };
+  $("#phtoggle").onclick = tog;
   if (open) {
+    $("#phclose").onclick = tog;
     $("#phnew").onclick = showPair; $("#phshare").onclick = shareApp;
     box.querySelectorAll("[data-forget]").forEach(b => b.onclick = async () => {
       if (!confirm(`להסיר את ${b.dataset.name} מהרשימה? (אם הטלפון עדיין מחובר, הוא יופיע שוב בפעם הבאה שהוא שולח)`)) return;
@@ -676,11 +830,12 @@ function drawBar(){
   }
 }
 function oldSource(s){                                   // no phone yet: how to connect one
+  $("#phstat").innerHTML = `<button class="phstat" onclick="showPair()"><span class="dot"></span><span class="t"><b>אין טלפון מחובר</b><small>לחץ כדי לחבר</small></span></button>`;
   $("#phones").innerHTML = `<div class="pcards"><div class="pcard"><h3><span class="dot"></span>אין טלפון מחובר</h3><div class="legend">הטלפון (אפליקציית "שמע") מקליט כל היום. אפשר גם להקליט ישירות במחשב: שיחה בחדר, שיחת וידאו או סרטון.</div>
     <div style="margin-top:8px"><button class="pairbtn" onclick="showPair()">📱 חבר טלפון</button></div></div></div>`;
 }
 // the closed phones line: one chip per phone (state, battery, hours recorded today) + any warning
-let PH_OPEN = (() => { try { return !!localStorage.getItem("shema_ph_open"); } catch (e) { return false; } })();
+let PH_OPEN = false;                                     // 2026-11-29: always starts closed (it was remembered open)
 function phoneChip(p){
   const speaking = p.online && /שומע דיבור/.test(p.state || "");
   const c = COV && COV.phones.find(x => x.code === p.code);
@@ -726,7 +881,7 @@ async function showBrief(d){
   const el = $("#brief"); if (!el) return;
   let B; try { B = await J("/home/api/brief?d=" + d); } catch (e) { return; }
   if (d !== day || !B.items.length) { el.innerHTML = ""; return; }
-  el.innerHTML = `<div class="card"><h2>${d === todayLocal() ? "חשוב היום" : "חשוב ביום הזה"}</h2><div class="brief">${B.items.map((i, k) =>
+  el.innerHTML = `<div class="card"><h2>לטיפול</h2><div class="brief">${B.items.map((i, k) =>
     `<div class="it" role="button" tabindex="0" data-k="${k}"><span class="k ${i.kind}${i.sure === false ? " cand" : ""}" title="${i.sure === false ? "הצעה של המחשב: לאשר או לדחות ברשימה" : ""}">${ITEM_K[i.item_kind] || BRIEF_K[i.kind]}${i.sure === false ? "?" : ""}</span>
       <span class="tx">${i.who ? `<b>${esc(i.who)}${i.who_sure === false ? "?" : ""}</b>: ` : ""}${esc(i.text)}${i.due ? ` <span class="chip">${esc(i.due)}</span>` : ""}
         ${i.t0 ? `<small>${hm(i.t0)}${i.quote ? ` · ״${esc(i.quote)}״` : ""}</small>` : i.kind === "teach" ? "<small>לזהות אותם משפר את הסיכומים והחיפוש</small>" : ""}</span>
@@ -826,7 +981,7 @@ function dailyCard(dl){
     : det ? `<div class="lead">${esc(dl.summary || "")}</div>
         ${det.topics && det.topics.length ? `<h3>נושאים</h3><div class="tps">${det.topics.map(x => `<a href="#c${x.conv_id}">${esc(x.text)}</a>`).join("")}</div>` : ""}
         ${list("רגעים בולטים", det.highlights)}`
-    : `<div>${esc(dl.summary)}</div>${dl.mood ? `<div class="mood">${esc(dl.mood)}</div>` : ""}${J0(dl.highlights, []).map(h => `<div class="moment">${esc(h)}</div>`).join("")}`;
+    : `<div>${esc(dl.summary)}</div>${dl.mood ? `<div class="mood">${esc(dl.mood)}</div>` : ""}${J0(dl.highlights, []).map(h => `<div class="moment">${esc(h && typeof h === "object" ? h.text : h)}</div>`).join("")}`;
   return `<div class="card dsum"><h2>סיכום היום <button class="act" id="sumday">${dl ? "רענן" : "סכם את היום"}</button></h2>${body}
     ${dl ? `<div class="legend">נכתב ${hm(dl.updated)} מתוך ${dl.conversations} סיכומי שיחות · כל פריט מקושר לשיחה שלו, כדאי לבדוק שם לפני שסומכים עליו</div>` : ""}</div>`;
 }
@@ -882,7 +1037,7 @@ function miniPlayer(box, src){
   const sync = () => { pp.textContent = a.paused ? "▶" : "⏸"; };
   a.ontimeupdate = () => { if (a.duration) bar.style.width = (a.currentTime / a.duration * 100) + "%"; tm.textContent = mmss(a.currentTime); };
   a.onplay = a.onpause = a.onended = sync;
-  a.onerror = () => { tm.textContent = ""; box.innerHTML = `<span class="legend" style="margin:0;direction:rtl">ההקלטה של המשפט הזה כבר לא שמורה (הזיהוי נשאר אפשרי).</span>`; };
+  a.onerror = () => { tm.textContent = ""; box.innerHTML = `<span class="legend" style="margin:0">ההקלטה של המשפט הזה כבר לא שמורה (הזיהוי נשאר אפשרי).</span>`; };
   pp.onclick = () => a.paused ? a.play().catch(() => {}) : a.pause();
   box.querySelector(".rp").onclick = () => { a.currentTime = 0; a.play().catch(() => {}); };
   box.querySelector(".track").onclick = e => { const r = e.currentTarget.getBoundingClientRect(); if (a.duration) a.currentTime = (e.clientX - r.left) / r.width * a.duration; };
@@ -1061,18 +1216,30 @@ function dayName(d){
   const t = todayLocal(), y = new Date(Date.now() - 864e5);
   if (d === t) return "היום";
   if (d === `${y.getFullYear()}-${p2(y.getMonth() + 1)}-${p2(y.getDate())}`) return "אתמול";
-  return ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"][new Date(d + "T12:00:00").getDay()];
+  return (window.SHEMA_LANG === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    : ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"])[new Date(d + "T12:00:00").getDay()];
 }
 async function days(){
   const d = await J("/home/api/days");
   if (!day) day = d.length ? d[0].day : new Date().toISOString().slice(0, 10);
-  // 2026-11-01: the weekday and the date, no counts in the chip (the count is in the tooltip)
-  $("#days").innerHTML = d.map(x => `<button data-d="${x.day}" class="${x.day === day ? "on" : ""}" title="${x.conversations} שיחות"
-    aria-label="${esc(dayName(x.day))} ${+x.day.slice(8)}/${+x.day.slice(5, 7)}${x.day === day ? " (נבחר)" : ""}"><small>${esc(dayName(x.day))}</small>${+x.day.slice(8)}/${+x.day.slice(5, 7)}</button>`).join("");
-  document.querySelectorAll("#days button").forEach(b => b.onclick = () => { day = b.dataset.d;
-    if (location.hash.startsWith("#sounds")) showSounds(); else { location.hash = ""; route(); } });
+  // 2026-11-29: one date heading with ‹ (older) › (newer) and a picker of the days that have recordings
+  // (it was a strip of every day as a button)
+  const i = Math.max(0, d.findIndex(x => x.day === day)), cur = d[i];
+  const en = window.SHEMA_LANG === "en";
+  const W = en ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+  const dt = new Date(day + "T12:00:00"), dn = dayName(day);
+  const head = (dn === "היום" || dn === "אתמול" ? dn + " · " : "") + (en ? W[dt.getDay()] : "יום " + W[dt.getDay()]) + ` ${dt.getDate()}/${dt.getMonth() + 1}`;
+  const box = $("#days"); box.className = "days daynav";
+  box.innerHTML = `<div><h1>${esc(head)}</h1><div class="sub">${cur ? `${cur.conversations} שיחות` : ""}</div></div>
+    <div class="ctl"><button id="dprev" aria-label="היום הקודם" ${i >= d.length - 1 ? "disabled" : ""}>${en ? "‹" : "›"}</button>
+      <select id="dpick" aria-label="בחר יום">${d.map(x => `<option value="${x.day}"${x.day === day ? " selected" : ""}>${esc(dayName(x.day))} ${+x.day.slice(8)}/${+x.day.slice(5, 7)}</option>`).join("")}</select>
+      <button id="dnext" aria-label="היום הבא" ${i <= 0 ? "disabled" : ""}>${en ? "›" : "‹"}</button></div>`;
+  const go = v => { if (!v) return; day = v; if (location.hash.startsWith("#sounds")) showSounds(); else { location.hash = ""; route(); } };
+  $("#dprev").onclick = () => go(d[i + 1] && d[i + 1].day);
+  $("#dnext").onclick = () => go(d[i - 1] && d[i - 1].day);
+  $("#dpick").onchange = e => go(e.target.value);
 }
-let SHOW_SHORT = false, STATS_OPEN = false;
+let SHOW_SHORT = false, STATS_OPEN = false, TLBOX_OPEN = false;
 async function showDay(){
   await days();
   const D = await J("/home/api/day?d=" + day);
@@ -1098,23 +1265,26 @@ async function showDay(){
       <div class="when">${hm(c.start)}–${hm(c.end)} · ${mins(c.seconds || 0)}${c.status === "open" ? ' · <span class="chip prov">ממשיכה עכשיו</span>' : ""}</div>
       <div class="topic">${esc(c.topic || "שיחה")}</div>
       ${c.summary ? `<div class="sum cl">${esc(c.summary)}</div>` : ""}
-      <div class="chips">${c.marked ? '<span class="chip prov">⭐ סימנת</span>' : ""}${c.away ? '<span class="chip">בחוץ</span>' : ""}${c.place ? `<span class="chip">📍 ${esc(c.place)}</span>` : ""}${c.cal ? `<span class="chip">🗓 ${esc(c.cal)}</span>` : ""}${ppl}${c.media_note ? `<span class="chip media">📺 ${esc(c.media_note)}</span>` : ""}${sig}${sounds}${intr ? `<span class="chip">${intr} קטיעות</span>` : ""}</div>
+      <div class="chips">${c.marked ? '<span class="chip prov">⭐ סימנת</span>' : ""}${c.away ? '<span class="chip">בחוץ</span>' : ""}${c.place ? `<span class="chip">📍 ${esc(c.place)}</span>` : ""}${c.cal ? `<span class="chip">🗓 ${esc(c.cal)}</span>` : ""}${ppl}</div>
       <div class="bar">${bar}</div></div>`;
   }).join("");
   const talkMin = D.talk.reduce((a, p) => a + (+p.minutes || 0), 0);
   const askVal = $("#askq") ? $("#askq").value : "", askRes = $("#askres") ? $("#askres").innerHTML : "";
-  $("#main").innerHTML = `<div id="livebox"></div>
-    <div id="brief"></div>
-    ${askCard()}
-    <div class="card"><h2>היום על ציר הזמן</h2><div id="daytl"></div></div>
-    <div id="tlconv"></div>
+  // 2026-11-29 redesign: read top-down — what the day was (summary), what is left to do (brief), the conversations;
+  // the per-person timeline and the numbers open on request; asking sits beside it (below it on a phone)
+  $("#main").innerHTML = `<div class="daygrid"><div class="dmain"><div id="livebox"></div>
     ${daily}
+    <div id="brief"></div>
     <div class="sech">שיחות · ${D.conversations.length}<button class="selbtn" id="csel">בחר</button></div>
     ${convs}
     ${nShort ? `<button class="shortc" id="shortc">${SHOW_SHORT ? "הסתר" : "הצג"} ${nShort} שיחות קצרות (פחות מדקה, בלי סיכום)</button>` : ""}
+    <details class="tlbox" id="tlbox"${TLBOX_OPEN ? " open" : ""}><summary>ציר הזמן לפי אנשים</summary><div class="card"><div id="daytl"></div></div></details>
+    <div id="tlconv"></div>
     <details class="stats" id="stats"${STATS_OPEN ? " open" : ""}><summary>נתוני היום · ${Math.round(talkMin)} דק׳ דיבור · ${D.conversations.length} שיחות</summary>
       <div class="card" style="margin-top:4px"><h2>מי דיבר היום</h2><div class="talk">${talk}${(D.media || []).map(m => `<div class="p"><b style="color:var(--sky)">${MEDIA_ICON[m.media] || "📺"} ${esc(m.media)}</b><small>${m.minutes} דקות ברקע (לא תומלל)</small></div>`).join("")}</div>
-      <div class="legend">כאן "שיחה" = רצף דיבור בלי הפסקה ארוכה. כמה שיחות קצרות יכולות להיות חלק מאותו עניין.</div></div></details>`;
+      <div class="legend">כאן "שיחה" = רצף דיבור בלי הפסקה ארוכה. כמה שיחות קצרות יכולות להיות חלק מאותו עניין.</div></div></details>
+    </div><div class="rail">${askCard()}</div></div>`;
+  $("#tlbox").ontoggle = e => { TLBOX_OPEN = e.target.open; if (TLBOX_OPEN && !$("#daytl").childElementCount) DayTL.mount($("#daytl"), D, tlOpts); };
   document.querySelectorAll("#main .conv[data-id]").forEach(e => e.onclick = () => location.hash = "c" + e.dataset.id);
   $("#csel").onclick = () => selectMode([...document.querySelectorAll("#main .conv[data-sel]")], "convs", showDay);
   if ($("#shortc")) $("#shortc").onclick = () => { SHOW_SHORT = !SHOW_SHORT; showDay(); };
@@ -1124,7 +1294,8 @@ async function showDay(){
   showBrief(day);
   live.key = null; live();
   const openInline = id => { TL_OPEN = id; showConv(id, $("#tlconv")); };
-  const tl = DayTL.mount($("#daytl"), D, {color: n => colorOf(n), mood: moodColor, snd: SND, media: MEDIA_ICON, onOpen: openInline});
+  var tlOpts = {color: n => colorOf(n), mood: moodColor, snd: SND, media: MEDIA_ICON, onOpen: openInline};
+  const tl = TLBOX_OPEN ? DayTL.mount($("#daytl"), D, tlOpts) : null;
   if (TL_OPEN && D.conversations.some(c => c.id === TL_OPEN)) showConv(TL_OPEN, $("#tlconv"), true);
   else if (tl) { TL_OPEN = null; tl.select(null); }
   $("#sumday").onclick = async e => { e.target.textContent = "מסכם…"; const r = await POST("/home/api/summarize_day", {day}); if (!r.ok) toast(r.msg || "לא הצליח"); showDay(); };
@@ -1138,7 +1309,7 @@ function toneChart(U){
   const line = (k, col) => `<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(u => `${X(u)},${(80 - u[k] * 70).toFixed(1)}`).join(" ")}"/>`;
   const dots = pts.map(u => `<circle cx="${X(u)}" cy="${(80 - u.arousal * 70).toFixed(1)}" r="3.5" fill="${colorOf(u.name)}"/>`).join("");
   return `<svg class="tone" viewBox="0 0 1000 90" preserveAspectRatio="none" style="direction:ltr">${line("valence", "var(--sage)")}${line("arousal", "var(--accent)")}${dots}</svg>
-    <div class="legend"><span style="color:var(--accent)">━ עוררות (כמה אנרגטי/נסער)</span> · <span style="color:var(--sage)">━ חיוביות</span> · נקודה בצבע הדובר</div>`;
+    <div class="legend"><span style="color:var(--accent-tx)">━ עוררות (כמה אנרגטי/נסער)</span> · <span style="color:var(--sage)">━ חיוביות</span> · נקודה בצבע הדובר</div>`;
 }
 const EMO = {angry:"כעס",happy:"שמחה",sad:"עצב",fearful:"פחד",surprised:"הפתעה",disgusted:"גועל",neutral:"ניטרלי"};
 function feel(u){
@@ -1155,7 +1326,7 @@ function feel(u){
 function meetBlock(m){
   const li = a => a.map(x => `<div class="moment">${esc(x)}</div>`).join("");
   const tasks = (m.tasks || []).map(t => `<div class="moment">${t.who && t.who !== "?" ? `<b>${esc(t.who)}</b>: ` : ""}${esc(t.what)}${t.due ? ` <span class="chip">${esc(t.due)}</span>` : ""}</div>`).join("");
-  return `<div class="chips"><span class="chip prov">📋 פגישה${m.title ? ": " + esc(m.title) : ""}</span><a class="chip" href="${meetHref(m.id)}" style="color:var(--accent);text-decoration:none">פתח את סביבת הפגישה ›</a></div>`
+  return `<div class="chips"><span class="chip prov">📋 פגישה${m.title ? ": " + esc(m.title) : ""}</span><a class="chip" href="${meetHref(m.id)}" style="color:var(--accent-tx);text-decoration:none">פתח את סביבת הפגישה ›</a></div>`
     + (m.decisions.length ? `<h3>החלטות</h3>${li(m.decisions)}` : "")
     + (tasks ? `<h3>משימות</h3>${tasks}` : "")
     + (m.next_steps.length ? `<h3>הצעדים הבאים</h3>${li(m.next_steps)}` : "");
@@ -1175,6 +1346,7 @@ async function showConv(id, box, quiet, focusUtt){
   box.innerHTML = `
     ${inline ? `<div class="tlhead"><b>השיחה שנבחרה בציר</b><button class="back" id="tlfull">פתח בעמוד מלא</button><button class="back" id="tlclose" title="סגור">✕ סגור</button></div>`
              : `<button class="back" onclick="location.hash=''">→ חזרה ליום</button>`}
+    ${inline ? "" : `<div class="convgrid"><div class="notes">`}
     <div class="card${inline ? " tlsel" : ""}"><div class="when">${c.start.slice(0, 10)} · ${hm(c.start)}–${hm(c.end)} · ${mins(c.seconds || 0)}${c.status === "open" ? ' · <span class="chip prov">ממשיכה עכשיו · סיכום ביניים</span>' : ""}</div>
       <h2 style="font-size:20px">${esc(c.topic || "שיחה")} <button class="act" id="resum">סכם מחדש</button></h2>
       ${c.summary ? `<div class="sum">${esc(c.summary)}</div>` : ""}${c.mood_text ? `<div class="mood">${esc(c.mood_text)}</div>` : ""}
@@ -1185,10 +1357,12 @@ async function showConv(id, box, quiet, focusUtt){
       ${D.has_audio ? `<div class="legend">ההקלטה כוללת קולות של אנשים נוספים. לפני ששולחים אותה הלאה, ודא שהם מסכימים.</div>` : ""}</div>
     <div class="card" id="ctxcard" hidden></div>
     ${toneChart(U) ? `<div class="card"><h2>טון השיחה</h2>${toneChart(U)}</div>` : ""}
+    ${inline ? "" : `</div><div class="talkpane">`}
     <div class="card"><h2>מי אמר מה</h2>
       ${unknown ? `<div class="legend" style="margin:0 0 6px">${unknown} משפטים לא זוהו. לחץ על "מי זה? ✎" ליד משפט, הקשב ובחר מי מדבר: המחשב לומד את הקול ומזהה מחדש את השאר.</div>` : ""}
       <div id="utts">${U.map(uttRow).join("")}</div>
-      <div class="legend">"מהרגיל" = לעומת הקול הרגיל של אותו אדם ב-30 הימים האחרונים (מופיע אחרי שנאספו מספיק משפטים שלו/ה).</div></div>`;
+      <div class="legend">"מהרגיל" = לעומת הקול הרגיל של אותו אדם ב-30 הימים האחרונים (מופיע אחרי שנאספו מספיק משפטים שלו/ה).</div></div>
+    ${inline ? "" : `</div></div>`}`;
   segContext("conv", c.id, U, $("#utts"), c.topic, D.has_audio);
   bindWho($("#utts"), U);
   const cs = $("#cseg"); if (cs) cs.onclick = () => segStart();
@@ -1291,7 +1465,7 @@ async function teachOne(u, body){
       : `למדתי: ${r.name}.${r.renamed ? ` זיהיתי מחדש עוד ${r.renamed} משפטים.` : ""}`);
   showTeach();
 }
-function teachCount(n){ const e = $("#teachn"); if (n) { e.hidden = false; e.textContent = n > 99 ? "99+" : n; } else e.hidden = true; }
+function teachCount(n){ const e = $("#teachn"), s = $("#setn"); for (const x of [e, s]) { if (n) { x.hidden = false; x.textContent = n > 99 ? "99+" : n; } else x.hidden = true; } }
 document.addEventListener("keydown", e => {
   if (!location.hash.startsWith("#teach") || !T || !T.items.length || document.querySelector(".sheet") || e.target.closest("input,textarea")) return;
   const u = T.items[tcur];
@@ -1753,9 +1927,10 @@ function timelineHtml(v){
   const e0 = [L[L.length - 1].t1 || L[L.length - 1].t0, v.meeting.ended || ""].sort().pop();
   const a = new Date(s0).getTime(), span = Math.max(1000, new Date(e0).getTime() - a);
   const pct = t => Math.max(0, Math.min(100, (new Date(t).getTime() - a) / span * 100));
+  const side = document.documentElement.dir === "ltr" ? "left" : "right";     // time runs from the reading start
   return `<div class="mtl" aria-label="ציר הזמן: מי דיבר מתי. לחיצה קופצת לשורה">${L.map(u => `<i data-j="${u.id}" title="${esc(u.name ? first(u.name) : "לא מזוהה")} ${hms(u.t0)}"
-      style="right:${pct(u.t0).toFixed(2)}%;width:${Math.max(.35, pct(u.t1 || u.t0) - pct(u.t0)).toFixed(2)}%;background:${colorOf(u.name)}"></i>`).join("")}
-    ${(v.marks || []).map(m => `<span class="st" style="right:${pct(m.t).toFixed(2)}%" title="רגע חשוב ${hms(m.t)}">⭐</span>`).join("")}</div>
+      style="${side}:${pct(u.t0).toFixed(2)}%;width:${Math.max(.35, pct(u.t1 || u.t0) - pct(u.t0)).toFixed(2)}%;background:${colorOf(u.name)}"></i>`).join("")}
+    ${(v.marks || []).map(m => `<span class="st" style="${side}:${pct(m.t).toFixed(2)}%" title="רגע חשוב ${hms(m.t)}">⭐</span>`).join("")}</div>
     <div class="mtlx"><span>${hm(s0)}</span><span>${hm(e0)}</span></div>`;
 }
 function meetResults(v, box){
@@ -2140,8 +2315,8 @@ async function showSystem(){
         <span>שגיאות מילים (WER)</span><span>${A.wer != null ? (A.wer * 100).toFixed(1) + "%" : "לא נמדד (אין סט זהב)"}</span>
         <span>סט זהב</span><span>${A.gold_items} משפטים ${A.gold_items < 20 ? "· מומלץ לפחות 20 (כפתור ⭐ ליד משפט בשיחה)" : ""}</span>
         <span>בדיקה כל 3 חודשים</span><span>${A.enabled ? "פעילה" : "כבויה"} ${A.enabled ? "" : '<button class="ok" id="asron">הפעל מחדש</button>'}</span></div>
-      ${A.note ? `<div class="legend" style="color:var(--accent)">${esc(A.note)}</div>` : ""}
-      <div class="legend">מודל חדש מאומץ רק אם הוא טוב ב-10% או יותר על הסט הזהב שלך, בלי הרעה באף סוג הקלטה. <a href="#asr" style="color:var(--accent)">איכות התמלול ←</a></div></div>`;
+      ${A.note ? `<div class="legend" style="color:var(--accent-tx)">${esc(A.note)}</div>` : ""}
+      <div class="legend">מודל חדש מאומץ רק אם הוא טוב ב-10% או יותר על הסט הזהב שלך, בלי הרעה באף סוג הקלטה. <a href="#asr" style="color:var(--accent-tx)">איכות התמלול ←</a></div></div>`;
   const on = $("#asron");
   if (on) on.onclick = async () => { await POST("/home/api/asr_check", {enabled: true}); showSystem(); };
 }
@@ -2165,7 +2340,7 @@ async function showAsr(){
   const line = u => `<div class="line" data-id="${u.id}">
       <div class="meta"><span class="num">${esc(u.t0.slice(5, 16).replace("T", " "))}</span><b>${esc(u.name || "לא מזוהה")}</b>
         <span class="tag">${esc(COND_HE[u.condition] || u.condition)}</span>
-        <a href="#c${u.conv_id}" style="color:var(--accent);margin-inline-start:auto">לשיחה</a></div>
+        <a href="#c${u.conv_id}" style="color:var(--accent-tx);margin-inline-start:auto">לשיחה</a></div>
       <audio controls preload="none" src="/home/audio/utt/${u.id}"></audio>
       <textarea rows="2">${esc(u.text)}</textarea>
       <div class="row"><button class="ok" data-gold="${u.id}" data-cond="${esc(u.condition)}">שמור</button>
@@ -2181,7 +2356,7 @@ async function showAsr(){
       <div>${left ? `כשיהיו ${goal} משפטים, המחשב יבדוק לבד אם השיפור שמצאתי בבדיקות (חיתוך הקלטה שמזהה גם דיבור שקט) מתמלל את ההקלטות <b>שלך</b> טוב יותר. אם כן, הוא יעבור אליו. אם לא, הכל נשאר כמו שהוא.`
         : SE ? `נבדק: ${Object.entries(SE).map(([k, v]) => `${k === "legacy" ? "חיתוך רגיל" : "חיתוך משופר"} ${pct(v.wer)} שגיאות`).join(" · ")}`
         : "הבדיקה תרוץ בדקות הקרובות, כשהמחשב פנוי."}</div>
-      ${A.note && !left ? `<div class="legend" style="color:var(--accent)">${esc(A.note)}</div>` : ""}
+      ${A.note && !left ? `<div class="legend" style="color:var(--accent-tx)">${esc(A.note)}</div>` : ""}
       <div class="legend">עכשיו: ${esc(segNow)}, מודל ${esc(shortModel(A.model))}. לא צריך לבחור כלום.</div>
       ${A.can_undo ? `<div class="row"><button class="btn" id="asrback">חזור למה שהיה לפני</button></div>` : ""}</div>
 
@@ -2360,6 +2535,46 @@ async function showPrivacy(){
   $("#savedirs").onclick = async () => { await POST("/home/api/import_dirs", {dirs: $("#dirs").value.split("\n").map(x => x.trim()).filter(Boolean)}); toast("נשמר"); };
 }
 
+// ---------------------------------------------------------------- Settings (2026-11-29): a hub + the look and the language
+function showSettings(){
+  let th = "light"; try { th = localStorage.getItem("shema.theme") || "light"; } catch (e) {}
+  const en = window.SHEMA_LANG === "en";
+  const opt = (v, t, cur, attr) => `<button role="radio" aria-checked="${v === cur}" data-${attr}="${v}">${t}</button>`;
+  $("#main").innerHTML = `<h1 style="margin:0 0 16px;font-size:28px">הגדרות</h1>
+    <div class="card"><h2>תצוגה ושפה</h2>
+      <div class="setrow"><span>ערכת צבעים</span><div class="seg" role="radiogroup" aria-label="ערכת צבעים">${opt("light", "בהיר", th, "th")}${opt("dark", "כהה רך", th, "th")}${opt("auto", "לפי המערכת", th, "th")}</div></div>
+      <div class="setrow"><span>שפת המסך</span><div class="seg" role="radiogroup" aria-label="שפת המסך" data-noi18n><button role="radio" aria-checked="${!en}" data-lg="he" lang="he">עברית</button><button role="radio" aria-checked="${en}" data-lg="en" lang="en">English</button></div></div>
+      <div class="setrow"><span>השפה שמדברים בבית</span><div class="seg" role="radiogroup" aria-label="השפה שמדברים בבית" id="hlang" data-noi18n><button role="radio" aria-checked="false" data-hl="he" lang="he">עברית</button><button role="radio" aria-checked="false" data-hl="en" lang="en">English</button></div></div>
+      <div class="legend" id="hlangst">קובעת באיזה מודל מתמללים ובאיזו שפה נכתבים הסיכומים והמשימות. שיחות שכבר נותחו נשארות כמו שהן.</div></div>
+    <div class="shub">
+      <a href="#teach"><b>ללמד קולות</b><span>לאשר מי מדבר, כדי ששמע יזהה אנשים לבד</span></a>
+      <a href="#sounds"><b>צלילים</b><span>מה נשמע ברקע, ומה לזהות או להתעלם ממנו</span></a>
+      <a href="#privacy"><b>פרטיות</b><span>מקומות שלא מקליטים בהם, השהיות ומחיקה</span></a>
+      <a href="#system"><b>מערכת ומכשירים</b><span>טלפונים מחוברים, עיבוד, אחסון ועדכונים</span></a>
+      <a href="#asr"><b>איכות התמלול</b><span>מדידה ותיקון של התמלול</span></a>
+    </div>`;
+  document.querySelectorAll("[data-th]").forEach(b => b.onclick = () => {
+    try { localStorage.setItem("shema.theme", b.dataset.th); } catch (e) {}
+    let t = b.dataset.th; if (t === "auto") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t); showSettings(); });
+  document.querySelectorAll("[data-lg]").forEach(b => b.onclick = () => { if ((b.dataset.lg === "en") !== en) window.setShemaLang(b.dataset.lg); });
+  // the household's language (server): which speech model, and the language of summaries and tasks
+  const hst = $("#hlangst"), base = hst.textContent;
+  const draw = L => {
+    document.querySelectorAll("[data-hl]").forEach(b => b.setAttribute("aria-checked", String(b.dataset.hl === L.language)));
+    const inst = L.install || {};
+    hst.textContent = base + (L.ready ? "" : inst.state && inst.state !== "idle" && inst.state !== "done"
+      ? ` · מוריד את מודל התמלול: ${inst.msg || ""}` : ` · מודל התמלול (${L.gb || "?"} GB) יורד בפעם הראשונה שבוחרים את השפה.`);
+    if (!L.ready && inst.state && !["idle", "done", "failed"].includes(inst.state)) setTimeout(() => location.hash === "#settings" && J("/home/api/language").then(draw).catch(() => {}), 3000);
+  };
+  J("/home/api/language").then(draw).catch(() => { hst.textContent = base; });
+  document.querySelectorAll("[data-hl]").forEach(b => b.onclick = async () => {
+    const r = await POST("/home/api/language", {language: b.dataset.hl}).catch(() => null);
+    if (!r || !r.ok) { toast((r && r.msg) || "לא הצליח"); return; }
+    toast(r.downloading ? "השפה נשמרה. מוריד את מודל התמלול שלה ברקע." : "השפה נשמרה. ההקלטות הבאות יתומללו בה.");
+    J("/home/api/language").then(draw).catch(() => {});
+  });
+}
 function route(soft){
   status();
   live();
@@ -2367,14 +2582,21 @@ function route(soft){
   const h = location.hash;
   const tab = h.startsWith("#meeting") ? "meetings" : h.startsWith("#teach") ? "teach" : h.startsWith("#people") ? "people" : h.startsWith("#sounds") ? "sounds"
     : h.startsWith("#search") ? "search" : h.startsWith("#me") ? "me" : h.startsWith("#privacy") ? "privacy" : h.startsWith("#system") ? "system"
-    : h.startsWith("#asr") ? "asr" : "day";
-  document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", a.dataset.t === tab));
+    : h.startsWith("#asr") ? "asr" : h.startsWith("#settings") ? "settings" : "day";
+  // 2026-11-29: voices, sounds, privacy, system and transcription quality live under Settings (one menu item + a row of links)
+  const inSet = ["settings", "teach", "sounds", "privacy", "system", "asr"].includes(tab);
+  document.querySelectorAll("#tabs a").forEach(a => { const on = a.dataset.t === (inSet ? "settings" : tab);
+    a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  $("#subnav").hidden = !inSet;
+  document.querySelectorAll("#subnav a").forEach(a => { const on = a.dataset.s === tab; a.classList.toggle("on", on);
+    if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if ((tab !== "day" && tab !== "sounds") || /^#c\d/.test(h)) { $("#days").innerHTML = ""; $("#days").className = "days"; }
   const m = h.match(/^#c(\d+)(?:u(\d+))?/);          // #c<conversation>u<line>: open at that line (a source link)
   const mt = h.match(/^#meeting=(.+)/);              // #meeting=<id>: one meeting (live while it records, then its workspace)
   if (mt) showMeeting(decodeURIComponent(mt[1])); else if (tab === "meetings") showMeetings();
   else if (m) showConv(+m[1], null, false, m[2] ? +m[2] : null); else if (tab === "teach") showTeach(); else if (tab === "people") showPeople();
   else if (tab === "search") showSearch(); else if (tab === "me") showMe(); else if (tab === "privacy") showPrivacy(); else if (tab === "system") showSystem();
-  else if (tab === "sounds") showSounds(); else if (tab === "asr") showAsr(); else showDay();
+  else if (tab === "sounds") showSounds(); else if (tab === "asr") showAsr(); else if (tab === "settings") showSettings(); else showDay();
   J("/home/api/teach").then(t => teachCount(t.left)).catch(() => {});
   J("/home/api/tasks").then(t => { const n = t.filter(x => x.state === "open").length, e = $("#taskn");     // proposals waiting for a yes/no
     e.hidden = !n; e.textContent = n; }).catch(() => {});

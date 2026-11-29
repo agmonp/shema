@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy policy: Shema Pro</title>
+    <link rel="alternate" hreflang="he" href="https://shema.agmonp.com/privacy.html">
+    <link rel="alternate" hreflang="en" href="https://shema.agmonp.com/privacy-en.html">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; background: #fafafa; }
+        h1, h2, h3 { color: #111; }
+        .card { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); overflow-wrap: anywhere; }
+        .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+        .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+        .lang { font-size: 14px; color: #0369a1; }
+        code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="top">
+        <div class="badge">Private by design · No cloud</div>
+        <a class="lang" href="privacy.html" lang="he" dir="rtl" hreflang="he">עברית</a>
+    </div>
+    <h1>Privacy policy: Shema Pro</h1>
+    <p><strong>Last updated:</strong> October 11, 2026<br>
+    <strong>App:</strong> Shema Pro<br>
+    <strong>Package name:</strong> <code>app.shema.listener</code><br>
+    <strong>Project:</strong> <a href="https://github.com/agmonp/shema">https://github.com/agmonp/shema</a><br>
+    <strong>Website:</strong> <a href="en.html">shema.agmonp.com</a></p>
+
+    <h2>1. The core principle: zero cloud (Zero Cloud Architecture)</h2>
+    <p>The <strong>Shema Pro</strong> app was built from the ground up on the principle of privacy by design.<br>
+    <strong>No Shema cloud servers:</strong> Shema Pro does not run any cloud servers that receive recordings, transcripts or profiles.<br>
+    <strong>Local processing only:</strong> speech clips are recorded on the phone, filtered for noise, and sent directly to your own computer (Windows) over your home network (or through a secure Tailscale connection).<br>
+    <strong>Your data stays with you:</strong> transcription, speaker recognition, background sound detection and summaries are carried out and stored only on your own computer.<br>
+    <strong>No mood inference:</strong> Shema Pro does not analyze your voice to guess your mood, feelings or personal traits.<br>
+    <strong>Voice signatures:</strong> when you teach Shema a person's voice, a voice signature is saved on your computer (a set of numbers from which the voice cannot be rebuilt) so it can recognize that person in later conversations. You can delete any person's signature at any time.</p>
+
+    <h2>2. Permissions and data processing</h2>
+    <p><strong>Microphone and foreground service (RECORD_AUDIO, FOREGROUND_SERVICE_MICROPHONE):</strong><br>
+    The app listens in the background to detect parts of speech (Silero VAD, running on the phone). Clips with no speech are deleted right away. While it is active, a permanent notification is shown in the notification shade, so you can stop or pause it at any moment.<br>
+    <strong>Your responsibility:</strong> you must tell the people around you that you are recording and get their consent. You may not use Shema to record conversations you are not part of. Shema is a tool fully under your control, and it does not check who is being recorded: the responsibility for using it in line with all applicable laws, including laws on wiretapping and on privacy (in Israel, the Wiretapping Law and the Privacy Protection Law), lies with the user alone.</p>
+
+    <p><strong>Location and calendar (processed only on the device, never collected):</strong><br>
+    Location data and calendar event names are processed only in the phone's memory (to turn recording off in private places and during private events). This data <strong>never leaves the phone</strong>, and it is not sent anywhere or stored.</p>
+
+    <p><strong>Purchases and subscriptions (BILLING):</strong><br>
+    The yearly subscription is managed directly and securely through Google's Google Play Billing service.</p>
+
+    <hr style="margin: 25px 0; border: 0; border-top: 1px solid #eee;">
+
+    <a id="data-deletion"></a>
+    <h2>3. Deleting recordings and data (Data Deletion Policy)</h2>
+    <p>You have full control over deleting all data, recordings and transcripts at any moment:</p>
+    <ul>
+        <li><strong>Deleting from the phone:</strong> uninstalling the app from the phone immediately deletes all temporary queue files, the cache and the settings. You can also use "Clear data" in Android's app settings.</li>
+        <li><strong>Deleting from the computer:</strong> on the Shema screen on your computer, under the <strong>📦 Disk space</strong> tab, you can delete old recordings with one click, or delete specific conversations.</li>
+        <li><strong>Full manual deletion:</strong> all recordings and transcripts are saved in the folder <code>%LOCALAPPDATA%\Shema\data</code>. Deleting this folder permanently deletes all the data. Running <code>Uninstall.bat</code> also removes the software and lets you delete all the data.</li>
+    </ul>
+
+    <h2>4. No data sharing</h2>
+    <p>We <strong>never sell, share or transfer</strong> recordings or transcripts to third parties.<br>
+    All data is kept only with you.</p>
+
+    <h2>5. Contact</h2>
+    <p>For questions: through the project's GitHub page, <a href="https://github.com/agmonp/shema/issues">https://github.com/agmonp/shema/issues</a>, or at the developer address listed on Google Play.</p>
+</div>
+</body>
+</html>

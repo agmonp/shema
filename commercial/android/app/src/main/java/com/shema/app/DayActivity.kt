@@ -29,10 +29,10 @@ import kotlin.concurrent.thread
 class DayActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private val col = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B"); val rose = Color.parseColor("#E48A7F")
-        val sage = Color.parseColor("#86BBA8"); val sky = Color.parseColor("#8FB3E0"); val unk = Color.parseColor("#6F665C")
+        val bg = Pal.bg; val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val accentInk = Pal.accentInk; val rose = Pal.rose
+        val sage = Pal.sage; val sky = Pal.sky; val unk = Pal.unk
     }
     private val palette = listOf("#EAA45E", "#86BBA8", "#8FB3E0", "#E48A7F", "#C9A3E6", "#D8C37A").map { Color.parseColor(it) }
     private var dp = 1f
@@ -48,7 +48,7 @@ class DayActivity : Activity() {
         text = t; textSize = size; setTextColor(color); if (bold) typeface = Typeface.DEFAULT_BOLD }
     private fun chip(t: String, on: Boolean = false, onClick: () -> Unit) = TextView(this).apply {
         text = t; textSize = 13f; gravity = Gravity.CENTER; setTextColor(if (on) col.accentInk else col.ink)
-        background = if (on) round(col.accent, 14) else round(col.surface2, 14, Color.parseColor("#33FFECD6"))
+        background = if (on) round(col.accent, 14) else round(col.surface2, 14, Pal.line2)
         setPadding(px(12), px(7), px(12), px(7)); minHeight = px(36); isClickable = true; setOnClickListener { onClick() }
     }
     private fun sod(iso: String): Double = try {
@@ -58,14 +58,15 @@ class DayActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL; setPadding(px(14), px(16), px(14), px(96)) }
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir; setPadding(px(14), px(16), px(14), px(96)) }
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        top.addView(text("→", 24f, col.dim).apply { contentDescription = "חזרה"; setPadding(px(4), 0, px(12), 0); isClickable = true; setOnClickListener { finish() } })
+        top.addView(text(Lang.back, 24f, col.dim).apply { contentDescription = "חזרה"; setPadding(px(4), 0, px(12), 0); isClickable = true; setOnClickListener { finish() } })
         top.addView(text("ציר הזמן", 21f, bold = true))
         root.addView(top)
-        dayRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_RTL }
+        dayRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = Lang.dir }
         root.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; setPadding(0, px(10), 0, px(4)); addView(dayRow) })
         body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         root.addView(body)

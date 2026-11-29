@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#13100E</color>
-    <color name="surface">#1C1815</color>
-    <color name="surface2">#25201C</color>
-    <color name="ink">#F4EDE5</color>
-    <color name="dim">#B1A597</color>
-    <color name="faint">#958A7D</color>
-    <color name="accent">#EAA45E</color>
-    <color name="sage">#86BBA8</color>
-    <color name="rose">#E48A7F</color>
+    <!-- 2026-11-29 redesign: light warm paper (the code's Pal object switches to soft dark when chosen) -->
+    <color name="bg">#F6F3EE</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface2">#F3EFE9</color>
+    <color name="ink">#1E1A16</color>
+    <color name="dim">#4F473E</color>
+    <color name="faint">#6B6157</color>
+    <color name="accent">#E39A50</color>
+    <color name="accent_tx">#A35410</color>
+    <color name="sage">#3B8062</color>
+    <color name="rose">#B9524A</color>
     <color name="rec">#E5484D</color>
 </resources>

@@ -18,10 +18,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 PRIMARY = "ivrit-ai/whisper-large-v3-turbo-ct2"
 SECONDARY = "ivrit-ai/whisper-large-v3-ct2"
+# 2026-11-29: English. ivrit-ai's models are fine-tuned on Hebrew (their English is unmeasured and likely weaker), so an
+# English household uses OpenAI's own weights in the same CTranslate2 format: same engine, same size, same speed.
+# Both MIT (checked on Hugging Face 2026-11-29: model.bin present; mobiuslabs turbo = 3.4M downloads).
+EN_PRIMARY = "mobiuslabsgmbh/faster-whisper-large-v3-turbo"
+EN_SECONDARY = "Systran/faster-whisper-large-v3"
 KNOWN = {   # measured sizes on disk; VRAM is approximate for float16 weights (CTranslate2 adds working memory)
-    PRIMARY: {"gb": 1.62, "vram_gb": 1.7, "note": "turbo: 4 decoder layers, the production model"},
-    SECONDARY: {"gb": 3.09, "vram_gb": 3.2, "note": "large-v3: 32 decoder layers, slower, optional"},
+    PRIMARY: {"gb": 1.62, "vram_gb": 1.7, "lang": "he", "note": "turbo: 4 decoder layers, the production model"},
+    SECONDARY: {"gb": 3.09, "vram_gb": 3.2, "lang": "he", "note": "large-v3: 32 decoder layers, slower, optional"},
+    EN_PRIMARY: {"gb": 1.62, "vram_gb": 1.7, "lang": "en", "note": "OpenAI turbo (English households)"},
+    EN_SECONDARY: {"gb": 3.09, "vram_gb": 3.2, "lang": "en", "note": "OpenAI large-v3, slower, optional"},
 }
+LANGS = ("he", "en")
+
+
+def lang_of(cfg):
+    """The household's language ("he" / "en"): what is transcribed, what summaries are written in. config.json
+    "language" (the installer sets it from Windows' display language; Settings changes it)."""
+    v = (cfg or {}).get("language")
+    return v if v in LANGS else "he"
+
+
+def models_for(cfg):
+    """-> (primary, secondary) for the household's language. Hebrew keeps the user's choices (asr_update may have
+    switched "whisper_model"); English has its own keys so a switch back and forth loses nothing."""
+    a = (cfg or {}).get("asr") or {}
+    if lang_of(cfg) == "en":
+        return (cfg.get("whisper_model_en") or EN_PRIMARY, a.get("secondary_model_en") or EN_SECONDARY)
+    return (cfg.get("whisper_model") or PRIMARY, a.get("secondary_model") or SECONDARY)
 OPEN_LICENSES = ("apache-2.0", "mit", "bsd-3-clause")
 INSTALL = {"state": "idle"}            # the /home screen polls this while an install runs
 
@@ -220,8 +244,10 @@ def status():
     from home_analyze import home_config
     cfg = home_config()
     a = cfg.get("asr") or {}
+    pri, sec = models_for(cfg)
     return {"installed": installed(tuple(dict.fromkeys([cfg.get("whisper_model") or PRIMARY, PRIMARY, SECONDARY,
-                                                         a.get("secondary_model") or SECONDARY]))),
+                                                         a.get("secondary_model") or SECONDARY, EN_PRIMARY, EN_SECONDARY]))),
+            "language": lang_of(cfg), "primary": pri, "secondary": sec,
             "known": KNOWN, "install": {k: v for k, v in INSTALL.items() if k != "path"}}
 
 

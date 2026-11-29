@@ -14,8 +14,13 @@
 
 [Setup]
 AppId={{6B0E3C1D-5A7F-4C2E-9B1A-3F8D2E7C4A10}
-AppName=שמע
-AppVerName=שמע {#AppVersion}
+; 2026-11-29: bilingual. Windows' display language picks the wizard's language (Hebrew Windows -> Hebrew, any other ->
+; English, the first entry) with no question asked, and install.ps1 gets the same language (-Language he|en): its
+; messages, the speech model it fetches and config.json "language" follow.
+AppName=Shema
+AppVerName=Shema {#AppVersion}
+ShowLanguageDialog=no
+LanguageDetectionMethod=uilanguage
 AppVersion={#AppVersion}
 AppPublisher=Shema
 AppPublisherURL=https://shema.agmonp.com/
@@ -35,7 +40,7 @@ PrivilegesRequired=lowest
 OutputBaseFilename=ShemaSetup
 SetupIconFile=server\ui\shema.ico
 UninstallDisplayIcon={app}\server\ui\shema.ico
-UninstallDisplayName=שמע
+UninstallDisplayName=Shema
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
@@ -45,11 +50,26 @@ MinVersion=10.0.17763
 CloseApplications=no
 
 [Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "hebrew"; MessagesFile: "compiler:Languages\Hebrew.isl"
 
 [Messages]
+english.WelcomeLabel2=Setup will prepare Shema on this computer: the server program, Python and the speech models (a few GB the first time, so it takes a while).%n%nEverything stays on your computer, with no cloud.
+english.FinishedLabel=Shema is installed and running in the background. The "Shema" icon on the desktop and in the Start menu opens its screen.
 hebrew.WelcomeLabel2=ההתקנה תכין את שמע במחשב הזה: תוכנת השרת, Python והמודלים לתמלול בעברית (כמה GB בפעם הראשונה, ולכן זה לוקח זמן).%n%nהכל נשאר במחשב שלך, בלי ענן.
 hebrew.FinishedLabel=שמע מותקן ופועל ברקע. הסמל "שמע" בשולחן העבודה ובתפריט התחל פותח את המסך שלו.
+
+[CustomMessages]
+english.OpenShema=Open Shema
+hebrew.OpenShema=פתח את שמע
+english.Installing=Installing Python, ffmpeg and the models. The black window shows the progress; please don't close it.
+hebrew.Installing=מתקין את Python, ffmpeg והמודלים. החלון השחור מראה את ההתקדמות; אל תסגור אותו.
+english.FailTitle=Setup did not finish (code %1).
+hebrew.FailTitle=ההתקנה לא הושלמה (קוד %1).
+english.FailLog=The details are in the file %1
+hebrew.FailLog=הפרטים בקובץ %1
+english.FailAgain=You can run ShemaSetup.exe again: it continues from where it stopped.
+hebrew.FailAgain=אפשר להריץ שוב את ShemaSetup.exe: הוא ממשיך מאיפה שנעצר.
 
 [Files]
 Source: "server\*"; DestDir: "{app}\server"; Excludes: "__pycache__,*.pyc,.pytest_cache"; Flags: recursesubdirs ignoreversion
@@ -58,7 +78,7 @@ Source: "requirements.txt"; DestDir: "{app}"; Flags: ignoreversion
 Source: "LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Run]
-Filename: "{code:HomeUrl}"; Description: "פתח את שמע"; Flags: postinstall shellexec nowait skipifsilent; Check: InstallOk
+Filename: "{code:HomeUrl}"; Description: "{cm:OpenShema}"; Flags: postinstall shellexec nowait skipifsilent; Check: InstallOk
 
 [UninstallRun]
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install\uninstall.ps1"" -Confirmed"; Flags: waituntilterminated; RunOnceId: "ShemaUninstall"
@@ -88,17 +108,18 @@ end;
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Code: Integer;
-  Params: String;
+  Params, Lang: String;
 begin
   if CurStep <> ssPostInstall then exit;
-  WizardForm.StatusLabel.Caption := 'מתקין את Python, ffmpeg והמודלים. החלון השחור מראה את ההתקדמות; אל תסגור אותו.';
-  Params := '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{app}\install\install.ps1') + '" -NoLaunch ' +
-            ExpandConstant('{param:SHEMAARGS|}');
+  WizardForm.StatusLabel.Caption := CustomMessage('Installing');
+  if ActiveLanguage = 'hebrew' then Lang := 'he' else Lang := 'en';
+  Params := '-NoProfile -ExecutionPolicy Bypass -File "' + ExpandConstant('{app}\install\install.ps1') + '" -NoLaunch -Language ' +
+            Lang + ' ' + ExpandConstant('{param:SHEMAARGS|}');
   if not Exec('powershell.exe', Params, ExpandConstant('{app}'), SW_SHOW, ewWaitUntilTerminated, Code) then
     Code := -1;
   Ok := (Code = 0);
   if not Ok then
-    SuppressibleMsgBox('ההתקנה לא הושלמה (קוד ' + IntToStr(Code) + ').' + #13#10 +
-      'הפרטים בקובץ ' + ExpandConstant('{localappdata}\Shema\install.log') + #13#10 +
-      'אפשר להריץ שוב את ShemaSetup.exe: הוא ממשיך מאיפה שנעצר.', mbError, MB_OK, IDOK);
+    SuppressibleMsgBox(FmtMessage(CustomMessage('FailTitle'), [IntToStr(Code)]) + #13#10 +
+      FmtMessage(CustomMessage('FailLog'), [ExpandConstant('{localappdata}\Shema\install.log')]) + #13#10 +
+      CustomMessage('FailAgain'), mbError, MB_OK, IDOK);
 end;

@@ -47,12 +47,12 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
     }
     private val ui = Handler(Looper.getMainLooper())
     private val c = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815")
-        val surface2 = Color.parseColor("#25201C"); val ink = Color.parseColor("#F4EDE5")
-        val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B")
-        val sage = Color.parseColor("#86BBA8"); val rose = Color.parseColor("#E48A7F")
-        val rec = Color.parseColor("#E5484D"); val off = Color.parseColor("#6F665C")
+        val bg = Pal.bg; val surface = Pal.surface
+        val surface2 = Pal.surface2; val ink = Pal.ink
+        val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val accentInk = Pal.accentInk
+        val sage = Pal.sage; val rose = Pal.rose
+        val rec = Color.parseColor("#E5484D"); val off = Pal.unk
         val proGold = Color.parseColor("#FFD700"); val proGoldInk = Color.parseColor("#2A1E00")
     }
     private var dp = 1f
@@ -93,18 +93,27 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
     private fun button(t: String, primary: Boolean = false, onClick: () -> Unit) = TextView(this).apply {
         text = t; textSize = if (primary) 18f else 15f; gravity = Gravity.CENTER
         setTextColor(if (primary) c.accentInk else c.ink); typeface = Typeface.DEFAULT_BOLD
-        background = round(if (primary) c.accent else c.surface2, 16, if (primary) null else Color.parseColor("#33FFECD6"))
+        background = round(if (primary) c.accent else c.surface2, 16, if (primary) null else Pal.line2)
         setPadding(px(16), px(if (primary) 16 else 12), px(16), px(if (primary) 16 else 12))
         isClickable = true; setOnClickListener { onClick() }
     }
     private fun card() = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL; background = round(c.surface, 18, Color.parseColor("#1CFFECD6"))
+        orientation = LinearLayout.VERTICAL; background = round(c.surface, 18, Pal.line)
         setPadding(px(16), px(14), px(16), px(14))
     }
     private fun LinearLayout.gap(h: Int) = addView(View(this@MainActivity), LinearLayout.LayoutParams(1, px(h)))
+    // names the other language, in that language ("English" / "עברית", never translated); the screen rebuilds in it
+    private fun langButton() = button(if (Lang.en) "🌐 עברית" else "🌐 English") {
+        Lang.set(this, !Lang.en); recreate()                 // the listening notification follows on its next update
+    }.apply { textLocale = if (Lang.en) java.util.Locale("he") else java.util.Locale.ENGLISH }
+    // light paper (default) or soft dark; every screen built after this uses the new colours
+    private fun themeButton() = button(if (Pal.dark) "☀ ערכת צבעים בהירה" else "🌙 ערכת צבעים כהה רכה") {
+        Pal.set(this, !Pal.dark); recreate()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
 
         // Initialize Google Play In-App Billing
@@ -145,7 +154,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
 
     private fun page(build: LinearLayout.() -> Unit): ScrollView {
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setPadding(px(18), px(22), px(18), px(28))
         }
         root.build()
@@ -204,7 +213,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             // the screen is about what was said today.
             val statusRow = LinearLayout(this@MainActivity).apply {
                 orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-                background = round(c.surface, 18, Color.parseColor("#1CFFECD6")); setPadding(px(14), px(12), px(12), px(12))
+                background = round(c.surface, 18, Pal.line); setPadding(px(14), px(12), px(12), px(12))
             }
             val orbBox = FrameLayout(this@MainActivity)
             orbRing = View(this@MainActivity).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(c.rec) }; alpha = 0f }
@@ -314,7 +323,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         for ((k, t) in listOf("day" to "היום", "week" to "השבוע")) {
             head.addView(View(this), LinearLayout.LayoutParams(px(6), 1))
             head.addView(smallBtn(t) { if (meKind != k) { meKind = k; thread { loadMe() } } }.apply {
-                if (k == meKind) { setTextColor(c.accent); background = round(c.surface2, 12, c.accent) } })
+                if (k == meKind) { setTextColor(Pal.accentTx); background = round(c.surface2, 12, c.accent) } })
         }
         card.addView(head)
         fun line(t: String, color: Int = c.ink, size: Float = 15f) { card.gap(6); card.addView(text(t, size, color)) }
@@ -353,7 +362,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             }
         }
         card.gap(10)
-        card.addView(text("לניתוח המלא ›", 14f, c.accent, bold = true).apply {
+        card.addView(text("לניתוח המלא ›", 14f, Pal.accentTx, bold = true).apply {
             isClickable = true; setPadding(0, px(4), 0, px(2))
             setOnClickListener { startActivity(Intent(this@MainActivity, MeActivity::class.java).putExtra("kind", meKind)) }
         })
@@ -392,7 +401,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
                     val at = it.optString("remind_at").takeIf { r -> it.has("remind_at") && !it.isNull("remind_at") && r.isNotBlank() }
                     btns.addView(View(this), LinearLayout.LayoutParams(px(6), 1))
                     btns.addView(smallBtn(if (at != null) "🔔 " + Reminders.label(at) else "🔔 הזכר לי") { remindPick(it, at) }.apply {
-                        if (at != null) { setTextColor(c.accent); background = round(c.surface2, 12, c.accent) } })
+                        if (at != null) { setTextColor(Pal.accentTx); background = round(c.surface2, 12, c.accent) } })
                 }
                 card.addView(btns)
             }
@@ -420,14 +429,14 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
                 card.addView(item)
             }
             card.gap(10)
-            card.addView(text("כל היום וציר הזמן ›", 14f, c.accent, bold = true).apply {
+            card.addView(text("כל היום וציר הזמן ›", 14f, Pal.accentTx, bold = true).apply {
                 isClickable = true; setOnClickListener { startActivity(Intent(this@MainActivity, DayActivity::class.java)) } })
         }
         todayBox.addView(card)
     }
 
     private fun smallBtn(t: String, onClick: () -> Unit) = TextView(this).apply {
-        text = t; textSize = 13f; setTextColor(c.dim); background = round(c.surface2, 12, Color.parseColor("#33FFECD6"))
+        text = t; textSize = 13f; setTextColor(c.dim); background = round(c.surface2, 12, Pal.line2)
         setPadding(px(12), px(6), px(12), px(6)); isClickable = true; setOnClickListener { onClick() }
     }
 
@@ -447,7 +456,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             val r = set(to)
             if (r != null && isTask) Reminders.remove(this, it.getInt("id"))     // done / deleted: no reminder (undo brings it back on the next sync)
             ui.post {
-                if (r == null) { Toast.makeText(this, "המחשב לא זמין, נסה שוב", Toast.LENGTH_SHORT).show(); return@post }
+                if (r == null) { Lang.toast(this, "המחשב לא זמין, נסה שוב", Toast.LENGTH_SHORT).show(); return@post }
                 loadToday(force = true)
                 undoBar(if (a == "done") "סומן כבוצע" else "נמחק מהרשימה") { thread { set(was); ui.post { loadToday(force = true) } } }
             }
@@ -463,7 +472,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             opts += "כמו שנאמר: ${it.optString("due")} (${Reminders.label(d)})" to d }
         opts += "בחר זמן…" to "pick"
         if (at != null) opts += "בטל תזכורת" to null
-        AlertDialog.Builder(this).setTitle(if (at != null) "🔔 תזכורת ${Reminders.label(at)}" else "להזכיר לך?")
+        LDialog(this).setTitle(if (at != null) "🔔 תזכורת ${Reminders.label(at)}" else "להזכיר לך?")
             .setItems(opts.map { o -> o.first }.toTypedArray()) { _, k ->
                 val v = opts[k].second
                 if (v == "pick") pickTime(at ?: tm) { t -> remindSet(it, t) } else remindSet(it, v)
@@ -484,7 +493,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         thread {
             val err = Reminders.set(this, it, at)
             ui.post {
-                Toast.makeText(this, err ?: if (at != null) "🔔 אזכיר לך ${Reminders.label(at)}" else "התזכורת בוטלה", Toast.LENGTH_SHORT).show()
+                Lang.toast(this, err ?: if (at != null) "🔔 אזכיר לך ${Reminders.label(at)}" else "התזכורת בוטלה", Toast.LENGTH_SHORT).show()
                 if (err == null) loadToday(force = true)
             }
         }
@@ -496,10 +505,10 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         undoHost.removeAllViews()
         val v = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            background = round(Color.parseColor("#3A322B"), 14, c.accent); setPadding(px(14), px(12), px(10), px(12)); elevation = px(6).toFloat()
-            layoutDirection = View.LAYOUT_DIRECTION_RTL
+            background = round(Pal.surface3, 14, c.accent); setPadding(px(14), px(12), px(10), px(12)); elevation = px(6).toFloat()
+            layoutDirection = Lang.dir
             addView(text(msg, 14f, c.ink), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(text("בטל", 14f, c.accent, bold = true).apply { setPadding(px(12), px(4), px(4), px(4)); isClickable = true
+            addView(text("בטל", 14f, Pal.accentTx, bold = true).apply { setPadding(px(12), px(4), px(4), px(4)); isClickable = true
                 setOnClickListener { undoHost.removeAllViews(); undoView = null; undo() } })
         }
         undoView = v; undoHost.addView(v)
@@ -515,7 +524,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
     private fun buildSettings() {
         settingsView = page {
             val top = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-            top.addView(text("→", 24f, c.dim).apply {
+            top.addView(text(Lang.back, 24f, c.dim).apply {
                 contentDescription = "חזרה"; setPadding(px(4), 0, px(12), 0); isClickable = true; setOnClickListener { showHome() } })
             top.addView(text("הגדרות", 21f, bold = true))
             addView(top)
@@ -617,10 +626,14 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             addView(shareBtn)
 
             section(this, "")
+            addView(langButton())
+            gap(8)
+            addView(themeButton())
+            gap(8)
             addView(button("מדיניות פרטיות") { openPrivacyPolicy() })
             gap(8)
             addView(button("כבה את שמע לגמרי") {
-                AlertDialog.Builder(this@MainActivity).setTitle("לכבות את שמע?")
+                LDialog(this@MainActivity).setTitle("לכבות את שמע?")
                     .setMessage("שמע יפסיק להקשיב עד שתפעיל אותו שוב במסך הראשי. אם רצית רק הפסקה, עדיף \"השהה\".")
                     .setPositiveButton("כבה") { _, _ -> stop(); showHome() }.setNegativeButton("בטל", null).show()
             }.apply { setTextColor(c.rose) })
@@ -683,6 +696,8 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
                     addView(button("לא עכשיו") { finishOnboarding() })     // no microphone is asked for; start() asks again later
                     gap(10)
                     addView(button("מדיניות הפרטיות") { openPrivacyPolicy() })
+                    gap(10)
+                    addView(langButton())
                 }
                 "perms" -> {
                     body("מיקרופון והתראה", "מיקרופון: כדי לשמוע שיחות. נשמרים רק קטעים עם דיבור, והם נשלחים רק למחשב שלך.\n\n" +
@@ -795,19 +810,19 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         val n = try { CallImport.scan(this, File(filesDir, "queue").apply { mkdirs() }) } catch (e: Exception) { 0 }
         runOnUiThread {
             refreshCalls()
-            if (n > 0) Toast.makeText(this, "נמצאו $n הקלטות שיחה, נשלחות לניתוח", Toast.LENGTH_LONG).show()
+            if (n > 0) Lang.toast(this, "נמצאו $n הקלטות שיחה, נשלחות לניתוח", Toast.LENGTH_LONG).show()
         }
     }.start()
 
     private fun openDialerSettings() {
         // no standard intent for "call recording settings": open the dialer, the user goes to its settings
         try { startActivity(Intent(Intent.ACTION_DIAL)) } catch (e: Exception) { }
-        Toast.makeText(this, "בחייגן: ⋮ ← הגדרות ← הקלטת שיחות ← הקלט את כל השיחות", Toast.LENGTH_LONG).show()
+        Lang.toast(this, "בחייגן: ⋮ ← הגדרות ← הקלטת שיחות ← הקלט את כל השיחות", Toast.LENGTH_LONG).show()
     }
 
     private fun pickCallFolder() {
         try { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), 9) }
-        catch (e: Exception) { Toast.makeText(this, "לא נפתח בוחר התיקיות", Toast.LENGTH_LONG).show() }
+        catch (e: Exception) { Lang.toast(this, "לא נפתח בוחר התיקיות", Toast.LENGTH_LONG).show() }
     }
 
     // ------------------------------------------------------------ Google Play Billing Callbacks
@@ -824,7 +839,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             isSubscribed -> subPill.text = "פעיל ✓"
             isGift -> subPill.text = "פעיל 🎁"
             isTrial -> subPill.text = "ניסיון · עוד $daysRemaining ימים"
-            else -> { subPill.text = "שדרוג"; subPill.setTextColor(c.accent); subPill.background = round(c.surface2, 10, c.accent) }
+            else -> { subPill.text = "שדרוג"; subPill.setTextColor(Pal.accentTx); subPill.background = round(c.surface2, 10, c.accent) }
         }
         subPill.contentDescription = "מנוי: " + subPill.text
         subBtn.text = when {
@@ -840,7 +855,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
     }
 
     override fun onBillingError(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        Lang.toast(this, message, Toast.LENGTH_SHORT).show()
     }
 
     private fun showSubscriptionDialog() {
@@ -857,14 +872,14 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         val top = if (trial) "✓ תקופת הניסיון כבר פעילה: נשארו עוד $left ימים. לא צריך לעשות כלום.\n" +
             "אפשר להירשם עכשיו או בסוף הניסיון.\n\n" else ""
 
-        val giftLink = text("🎁 יש לי קוד מתנה", 15f, c.accent, bold = true).apply {
+        val giftLink = text("🎁 יש לי קוד מתנה", 15f, Pal.accentTx, bold = true).apply {
             setPadding(px(24), px(4), px(24), px(4)); isClickable = true }
         // before paying: a quiet invitation (never a condition for anything)
         val invite = text("רוצה שגם מישהו אחר יכיר את שמע? הזמן אותו להתנסות", 13f, c.dim).apply {
             setPadding(px(24), px(10), px(24), px(4)); isClickable = true; setOnClickListener { shareApp() } }
         val extra = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; addView(giftLink)
             if (!Prefs.isSubscribed(this@MainActivity) && !Gift.active(this@MainActivity)) addView(invite) }
-        val d = AlertDialog.Builder(this)
+        val d = LDialog(this)
             .setTitle("שמע Pro — זיכרון קולי אישי")
             .setMessage(top + msg)
             .setView(extra)
@@ -873,7 +888,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             }
             .setNeutralButton("שחזר רכישות") { _, _ ->
                 billingManager.checkActiveSubscriptions()
-                Toast.makeText(this, "בודק מנוי קיים מול Google Play...", Toast.LENGTH_SHORT).show()
+                Lang.toast(this, "בודק מנוי קיים מול Google Play...", Toast.LENGTH_SHORT).show()
             }
             .setNegativeButton("סגור", null)
             .show()
@@ -886,7 +901,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         val phone = Gift.phoneCode(this)
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(22), px(8), px(22), 0) }
         box.addView(text("1. שלח את קוד הטלפון שלך למי שנותן לך את המתנה:", 14f, c.dim))
-        box.addView(text(phone, 26f, c.accent, bold = true).apply {
+        box.addView(text(phone, 26f, Pal.accentTx, bold = true).apply {
             gravity = Gravity.CENTER; textDirection = View.TEXT_DIRECTION_LTR; setTextIsSelectable(true); setPadding(0, px(8), 0, px(8)) })
         box.addView(button("שלח את קוד הטלפון") {
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain")
@@ -903,7 +918,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         } catch (e: Exception) { null }
         Gift.find(clip)?.let { field.setText(it) }
         box.addView(field)
-        val d = AlertDialog.Builder(this).setTitle("🎁 קוד מתנה").setView(box)
+        val d = LDialog(this).setTitle("🎁 קוד מתנה").setView(box)
             .setPositiveButton("הפעל", null).setNegativeButton("סגור", null).show()
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val why = when (Gift.check(this, field.text.toString())) {
@@ -917,7 +932,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
                 Gift.Result.Revoked -> "המתנה לטלפון הזה בוטלה."
                 Gift.Result.Invalid -> "זה לא קוד מתנה תקין. ודא שהעתקת את כל ההודעה."
             }
-            Toast.makeText(this, why, Toast.LENGTH_LONG).show()
+            Lang.toast(this, why, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -926,7 +941,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         val until = if (g.until == 0L) "ללא הגבלת זמן" else "עד " +
             java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
                 .format(java.util.Date(g.until - 1))
-        AlertDialog.Builder(this).setTitle(if (fresh) "🎁 שמע Pro פתוח!" else "🎁 שמע Pro במתנה")
+        LDialog(this).setTitle(if (fresh) "🎁 שמע Pro פתוח!" else "🎁 שמע Pro במתנה")
             .setMessage("שמע Pro במתנה" + (if (g.name.isNotBlank()) " ל${g.name}" else "") + ", $until.\nהמתנה שייכת לטלפון הזה בלבד.")
             .setPositiveButton("מעולה") { _, _ -> if (fresh && !ListenService.on && Prefs.paired(this)) start() }
             .show()
@@ -958,7 +973,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             "2. לחץ \"הורד את שמע למחשב\" והפעל את ShemaSetup.exe (ההתקנה מתקינה את מודלי ה-AI המקומיים).\n" +
             "3. בסיום יפתח מסך שמע בדפדפן. לחץ על 'חבר טלפון' וסרוק את קוד ה-QR עם האפליקציה הזו.\n\n" +
             "הכל עובד ברשת הביתית ללא שום שרת ענן!"
-        AlertDialog.Builder(this).setTitle("התקנת תוכנת המחשב").setMessage(msg).setPositiveButton("הבנתי", null).show()
+        LDialog(this).setTitle("התקנת תוכנת המחשב").setMessage(msg).setPositiveButton("הבנתי", null).show()
     }
 
     private fun openPrivacyPolicy() {
@@ -974,7 +989,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             "• אתה אחראי ליידע את האנשים סביבך ולקבל את הסכמתם. אסור להקליט שיחה שאינך משתתף בה.\n\n" +
             "האם לאשר את הפעלת המיקרופון?"
 
-        AlertDialog.Builder(this)
+        LDialog(this)
             .setTitle("האזנה לקולך והגנה על הפרטיות")
             .setMessage(msg)
             .setCancelable(false)
@@ -999,7 +1014,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             "שום דבר לא עולה לענן, ואין לנו שרת.\n\n" +
             "לפני שמתחילים: ספר לבני הבית שאתה מקליט. הקלטה של שיחה שאינך משתתף בה עלולה להיות אסורה בחוק.\n\n" +
             "אפשר תמיד: השהה, פרטי לשעה, אזורים פרטיים, או כבה."
-        AlertDialog.Builder(this).setTitle("ברוך הבא לשמע Pro").setMessage(msg).setCancelable(false)
+        LDialog(this).setTitle("ברוך הבא לשמע Pro").setMessage(msg).setCancelable(false)
             .setPositiveButton("הבנתי") { _, _ ->
                 Prefs.setFlag(this, "welcomed")
                 when {
@@ -1035,21 +1050,21 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         if (r == null) { super.onActivityResult(requestCode, resultCode, data); return }
         val txt = r.contents ?: return
         if (Prefs.parsePair(txt) == null) {
-            Toast.makeText(this, "זה לא QR של שמע. פתח במחשב את המסך של שמע ← 📱 חבר טלפון.", Toast.LENGTH_LONG).show(); return
+            Lang.toast(this, "זה לא QR של שמע. פתח במחשב את המסך של שמע ← 📱 חבר טלפון.", Toast.LENGTH_LONG).show(); return
         }
         confirmPair(txt)
     }
 
     private fun confirmPair(link: String) {
         val (server, remote, token) = Prefs.parsePair(link) ?: return
-        AlertDialog.Builder(this).setTitle("לחבר את הטלפון למחשב הזה?")
+        LDialog(this).setTitle("לחבר את הטלפון למחשב הזה?")
             .setMessage("ההקלטות יישלחו רק אל:\n$server" + (if (remote.isNotEmpty()) "\n$remote (מחוץ לבית)" else "") +
                 "\n\nחבר רק למחשב שלך.")
             .setPositiveButton("חבר") { _, _ ->
                 Prefs.save(this, server, token)
                 Prefs.setRemote(this, remote)
                 serverField?.setText(server); remoteField?.setText(remote); tokenField?.setText(token)
-                Toast.makeText(this, "מחובר. בודק את המחשב…", Toast.LENGTH_LONG).show()
+                Lang.toast(this, "מחובר. בודק את המחשב…", Toast.LENGTH_LONG).show()
                 checkPc()
                 if (screen == "onboarding") nextStep()           // listening starts at the end of the first run
                 else if (!ListenService.on) start()
@@ -1058,7 +1073,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
 
     private fun setRole(r: String) {
         Prefs.setRole(this, r); refreshChecklist()
-        Toast.makeText(this, if (r == "wearer") "טלפון אישי: מקליט גם בחוץ" else "טלפון בית: מקליט רק בבית", Toast.LENGTH_LONG).show()
+        Lang.toast(this, if (r == "wearer") "טלפון אישי: מקליט גם בחוץ" else "טלפון בית: מקליט רק בבית", Toast.LENGTH_LONG).show()
     }
 
     /** The voice reading screen (it was a silent 25 s in the background, so nothing seemed to happen on the tap). */
@@ -1077,7 +1092,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         val items = arrayOf("הוסף את המקום הנוכחי כאזור פרטי", "אזורים פרטיים (" + Prefs.zones(this).length() + ")",
             "יומן: מילים שמשתיקות", if (checkSelfPermission(Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED)
                 "יומן: ההרשאה ניתנה ✓" else "יומן: לתת הרשאה")
-        AlertDialog.Builder(this).setTitle("פרטיות").setItems(items) { _, i ->
+        LDialog(this).setTitle("פרטיות").setItems(items) { _, i ->
             when (i) {
                 0 -> addZone()
                 1 -> listZones()
@@ -1090,10 +1105,10 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
     private fun addZone() {
         val lat = ListenService.lat; val lon = ListenService.lon
         if (lat.isNaN() || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(this, "המיקום עוד לא ידוע (צריך הרשאת מיקום והאזנה פעילה)", Toast.LENGTH_LONG).show(); return
+            Lang.toast(this, "המיקום עוד לא ידוע (צריך הרשאת מיקום והאזנה פעילה)", Toast.LENGTH_LONG).show(); return
         }
         val e = EditText(this).apply { hint = "שם המקום (עבודה, רופא...)"; inputType = InputType.TYPE_CLASS_TEXT }
-        AlertDialog.Builder(this).setTitle("אזור פרטי: אין הקלטה ברדיוס 150 מ׳").setView(e)
+        LDialog(this).setTitle("אזור פרטי: אין הקלטה ברדיוס 150 מ׳").setView(e)
             .setPositiveButton("שמור") { _, _ ->
                 val a = Prefs.zones(this)
                 a.put(org.json.JSONObject().put("n", e.text.toString().ifBlank { "פרטי" }).put("lat", lat).put("lon", lon).put("r", 150))
@@ -1103,24 +1118,24 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
 
     private fun listZones() {
         val a = Prefs.zones(this)
-        if (a.length() == 0) { Toast.makeText(this, "אין אזורים פרטיים", Toast.LENGTH_SHORT).show(); return }
+        if (a.length() == 0) { Lang.toast(this, "אין אזורים פרטיים", Toast.LENGTH_SHORT).show(); return }
         val names = Array(a.length()) { a.getJSONObject(it).optString("n") }
-        AlertDialog.Builder(this).setTitle("הקש כדי למחוק").setItems(names) { _, i ->
+        LDialog(this).setTitle("הקש כדי למחוק").setItems(names) { _, i ->
             val b = org.json.JSONArray(); for (k in 0 until a.length()) if (k != i) b.put(a.get(k)); Prefs.setZones(this, b)
         }.show()
     }
 
     private fun editCalWords() {
         val e = EditText(this).apply { setText(Prefs.calWords(this@MainActivity)); inputType = InputType.TYPE_CLASS_TEXT }
-        AlertDialog.Builder(this).setTitle("אירוע ביומן עם אחת המילים האלה = לא מקליט (מופרדות בפסיק)").setView(e)
+        LDialog(this).setTitle("אירוע ביומן עם אחת המילים האלה = לא מקליט (מופרדות בפסיק)").setView(e)
             .setPositiveButton("שמור") { _, _ -> Prefs.setCalWords(this, e.text.toString()) }
             .setNegativeButton("בטל", null).show()
     }
 
     private fun doMark(min: Int) {
-        if (!ListenService.on) { Toast.makeText(this, "ההקשבה כבויה, אין מה לסמן. הפעל קודם.", Toast.LENGTH_LONG).show(); return }
+        if (!ListenService.on) { Lang.toast(this, "ההקשבה כבויה, אין מה לסמן. הפעל קודם.", Toast.LENGTH_LONG).show(); return }
         svc(ListenService.ACTION_MARK, min)
-        Toast.makeText(this, "⭐ הרגע סומן. נשמרות $min דקות לפני ואחרי, והשיחה לא תימחק.", Toast.LENGTH_LONG).show()
+        Lang.toast(this, "⭐ הרגע סומן. נשמרות $min דקות לפני ואחרי, והשיחה לא תימחק.", Toast.LENGTH_LONG).show()
     }
 
     private fun toggleMain() { if (ListenService.on) stop() else start() }
@@ -1163,7 +1178,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         if (rc == 11) {                                      // first run: microphone + notifications
             if (screen == "onboarding") {
                 val ok = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-                if (!ok) Toast.makeText(this, "בלי מיקרופון שמע לא יכול להקשיב", Toast.LENGTH_LONG).show()
+                if (!ok) Lang.toast(this, "בלי מיקרופון שמע לא יכול להקשיב", Toast.LENGTH_LONG).show()
                 else { obStep++; renderStep() }                  // notifications refused: fine, the settings offer it again
             }
             refreshChecklist(); return
@@ -1171,7 +1186,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         if (rc == 8) { if (CallImport.permOk(this)) scanCallsNow(); refreshCalls(); return }
         if (rc == 5) {
             if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) scanPair()
-            else Toast.makeText(this, "בלי מצלמה: הגדרות ← הזן ידנית את הכתובת והקוד מהמסך במחשב", Toast.LENGTH_LONG).show()
+            else Lang.toast(this, "בלי מצלמה: הגדרות ← הזן ידנית את הכתובת והקוד מהמסך במחשב", Toast.LENGTH_LONG).show()
             return
         }
         if (rc != 4 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
@@ -1236,7 +1251,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         if (!batteryOk()) list += Triple("הטלפון עלול לסגור את שמע כדי לחסוך סוללה, וחלק מהיום לא יוקלט.", "תקן") { askBattery() }
         if (on && Prefs.paired(this) && !ListenService.lanOk && !ListenService.viaTailscale && ListenService.queued > 0)
             list += Triple("המחשב לא עונה. ${ListenService.queued} קטעים מחכים בטלפון ויישלחו כשיתחבר.", "מה לעשות") {
-                AlertDialog.Builder(this).setTitle("המחשב לא עונה")
+                LDialog(this).setTitle("המחשב לא עונה")
                     .setMessage("ההקלטות שמורות בטלפון ולא ילכו לאיבוד.\n\n• ודא שהמחשב דלוק ושמע פועל בו.\n" +
                         "• בבית: הטלפון והמחשב באותה רשת Wi-Fi.\n• בחוץ: Tailscale פועל בטלפון ובמחשב.")
                     .setPositiveButton("הבנתי", null).show()
@@ -1248,7 +1263,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         for ((msg, act, fix) in list) {
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-                background = round(Color.parseColor("#3A1F1C"), 14, c.rose); setPadding(px(14), px(10), px(10), px(10))
+                background = round(Pal.roseBg, 14, c.rose); setPadding(px(14), px(10), px(10), px(10))
                 addView(text(msg, 14f, c.ink), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 addView(button(act) { fix() })
             }
@@ -1306,7 +1321,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
 
         val meeting = Meeting.active(this)
         meetBtn.text = if (meeting) "🔴 פגישה מוקלטת · ${(System.currentTimeMillis() - Meeting.start(this)) / 60_000} דק׳" else "📋 פגישות"
-        meetBtn.background = round(if (meeting) c.rec else c.surface2, 16, if (meeting) null else Color.parseColor("#33FFECD6"))
+        meetBtn.background = round(if (meeting) c.rec else c.surface2, 16, if (meeting) null else Pal.line2)
         refreshAlerts()
 
         // settings (kept current while open)

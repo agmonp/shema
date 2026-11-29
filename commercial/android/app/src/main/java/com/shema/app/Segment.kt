@@ -59,10 +59,10 @@ class Segment(
     private val ui = Handler(Looper.getMainLooper())
     private val dp = a.resources.displayMetrics.density
     private val col = object {
-        val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B"); val sage = Color.parseColor("#86BBA8")
-        val line = Color.parseColor("#33FFECD6")
+        val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val accentInk = Pal.accentInk; val sage = Pal.sage
+        val line = Pal.line2
     }
     var active = false; private set
     private var fromId = -1; private var toId = -1
@@ -83,10 +83,10 @@ class Segment(
     private fun ltr(t: TextView) = t.apply { textDirection = View.TEXT_DIRECTION_LTR }
 
     // ------------------------------------------------------------ the two views the screen places
-    private val hint = text("", 13f, col.accent).apply { setPadding(0, 0, px(8), 0) }
+    private val hint = text("", 13f, Pal.accentTx).apply { setPadding(0, 0, px(8), 0) }
     /** under the header: what to tap now, and "✕ ביטול" */
     val banner: LinearLayout = LinearLayout(a).apply {
-        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; layoutDirection = Lang.dir
         background = round(col.surface, 10, col.accent); setPadding(px(12), px(8), px(12), px(8)); visibility = View.GONE
         addView(hint, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         addView(text("✕ ביטול", 13f, col.dim).apply { isClickable = true; setPadding(px(8), px(4), 0, px(4)); setOnClickListener { cancel() }
@@ -105,7 +105,7 @@ class Segment(
     private val note = text("כולל קולות של אחרים: ודא שהם מסכימים לפני ששולחים.", 11f, col.faint).apply { setPadding(0, px(6), 0, 0) }
     /** the bottom bar: length, ±5 s on each edge, ▶, summarise / share */
     val bar: LinearLayout = LinearLayout(a).apply {
-        orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL; visibility = View.GONE
+        orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir; visibility = View.GONE
         background = GradientDrawable().apply { setColor(col.surface); cornerRadii = FloatArray(8) { i -> if (i < 4) px(16).toFloat() else 0f }; setStroke(px(1), col.accent) }
         setPadding(px(14), px(10), px(14), px(12)); isClickable = true
         addView(LinearLayout(a).apply {
@@ -151,7 +151,7 @@ class Segment(
     fun tap(i: Int) {
         val L = lines()
         if (i !in L.indices) return
-        if (!speech(L[i])) { Toast.makeText(a, "בחר משפט של דיבור (לא קטע רקע)", Toast.LENGTH_SHORT).show(); return }
+        if (!speech(L[i])) { Lang.toast(a, "בחר משפט של דיבור (לא קטע רקע)", Toast.LENGTH_SHORT).show(); return }
         val id = L[i].optInt("id")
         val f = idx(fromId); val t = idx(toId)
         when {
@@ -188,10 +188,10 @@ class Segment(
 
     private fun shift(start: Boolean, by: Double) {
         val nds = if (start) ds + by else ds; val nde = if (start) de else de + by
-        if (maxOf(Math.abs(nds), Math.abs(nde)) > MAX_SHIFT) { Toast.makeText(a, "אפשר להזיז גבול עד שתי דקות", Toast.LENGTH_SHORT).show(); return }
+        if (maxOf(Math.abs(nds), Math.abs(nde)) > MAX_SHIFT) { Lang.toast(a, "אפשר להזיז גבול עד שתי דקות", Toast.LENGTH_SHORT).show(); return }
         val old = ds to de; ds = nds; de = nde
         val r = range()
-        if (r == null || r.second - r.first < 0.5) { ds = old.first; de = old.second; Toast.makeText(a, "הסוף לא יכול לבוא לפני ההתחלה", Toast.LENGTH_SHORT).show(); return }
+        if (r == null || r.second - r.first < 0.5) { ds = old.first; de = old.second; Lang.toast(a, "הסוף לא יכול לבוא לפני ההתחלה", Toast.LENGTH_SHORT).show(); return }
         stopPlay(); refresh()
     }
 
@@ -222,7 +222,7 @@ class Segment(
         if (playState == "loading" || playState == "playing") { stopPlay(); refresh(); return }
         clip.playPath(-2, audioPath(), "segment.m4a", "ההקלטה של הקטע כבר לא שמורה") { s ->
             playState = s
-            if (s != "loading" && s != "playing" && s != "done") Toast.makeText(a, s, Toast.LENGTH_LONG).show()
+            if (s != "loading" && s != "playing" && s != "done") Lang.toast(a, s, Toast.LENGTH_LONG).show()
             refresh()
         }
     }
@@ -263,13 +263,13 @@ class Segment(
                     background = round(Color.TRANSPARENT, 8, col.sage); setPadding(px(8), px(2), px(8), px(2)) },
                     LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = px(10) })
                 val copy = StringBuilder("סיכום קטע · $head\n")
-                res.optString("topic").takeIf { it.isNotBlank() && it != "null" }?.let { box.addView(text(it, 15f, col.accent, true)); copy.append(it).append("\n") }
+                res.optString("topic").takeIf { it.isNotBlank() && it != "null" }?.let { box.addView(text(it, 15f, Pal.accentTx, true)); copy.append(it).append("\n") }
                 box.addView(text(sum, 15f).apply { setLineSpacing(0f, 1.2f); setPadding(0, px(4), 0, px(6)) }); copy.append(sum).append("\n")
                 val pp = res.optJSONObject("per_person")
                 pp?.keys()?.forEach { k -> val s = "• $k: ${pp.optString(k)}"; box.addView(text(s, 14f).apply { setPadding(0, px(3), 0, 0) }); copy.append(s).append("\n") }
                 fun list(title: String, items: List<String>) {
                     if (items.isEmpty()) return
-                    box.addView(text(title, 13f, col.accent, true).apply { setPadding(0, px(10), 0, 0) }); copy.append("\n$title\n")
+                    box.addView(text(title, 13f, Pal.accentTx, true).apply { setPadding(0, px(10), 0, 0) }); copy.append("\n$title\n")
                     for (s in items) { box.addView(text("• $s", 14f).apply { setPadding(0, px(3), 0, 0) }); copy.append("• $s\n") }
                 }
                 list("החלטות", strs(res.optJSONArray("decisions")))
@@ -293,7 +293,7 @@ class Segment(
         val lp = { LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = px(6) } }
         if (copyText != null) addView(chip("📋 העתק") {
             (a.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("סיכום קטע", copyText))
-            Toast.makeText(a, "הסיכום הועתק", Toast.LENGTH_SHORT).show() }, lp())
+            Lang.toast(a, "הסיכום הועתק", Toast.LENGTH_SHORT).show() }, lp())
         if (hasAudio()) addView(chip("🎧 שתף את הקטע") {}.also { b -> b.setOnClickListener { share(b) }; b.maxLines = 1 },
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.6f).apply { marginEnd = px(6) })
         addView(chip("סגור") { d.dismiss() }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -301,9 +301,9 @@ class Segment(
 
     /** a sheet from the bottom, in the screen's colours */
     private fun sheet(): Pair<Dialog, LinearLayout> {
-        val d = Dialog(a)
+        val d = Dialog(a).also { Lang.dialog(it) }
         d.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        val box = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+        val box = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setPadding(px(18), px(8), px(18), px(18)) }
         val outer = LinearLayout(a).apply {
             orientation = LinearLayout.VERTICAL

@@ -1,0 +1,6822 @@
+[
+[
+"שמע",
+"Shema"
+],
+[
+"הקלט פגישה",
+"Record a meeting"
+],
+[
+"להקליט פגישה במחשב (שיחת וידאו או פגישה בחדר): תמלול תוך כדי, ובסוף סיכום, החלטות ומשימות",
+"Record a meeting on the PC (a video call or a meeting in the room): a live transcript, then a summary, decisions and tasks"
+],
+[
+"הקלטה חדשה",
+"New recording"
+],
+[
+"להקליט ישירות במחשב: מיקרופון, שמע המחשב או שניהם",
+"Record directly on the PC: microphone, computer audio or both"
+],
+[
+"חבר טלפון",
+"Connect a phone"
+],
+[
+"מקום בדיסק",
+"Disk space"
+],
+[
+"היום ושיחות",
+"Today & conversations"
+],
+[
+"משימות וחיפוש",
+"Tasks & search"
+],
+[
+"הגדרות",
+"Settings"
+],
+[
+"ניווט ראשי",
+"Main menu"
+],
+[
+"כללי",
+"General"
+],
+[
+"מערכת ומכשירים",
+"System & devices"
+],
+[
+"היום הקודם",
+"Previous day"
+],
+[
+"היום הבא",
+"Next day"
+],
+[
+"בחר יום",
+"Pick a day"
+],
+[
+"ציר הזמן לפי אנשים",
+"Timeline by person"
+],
+[
+"מכשירים ומה נשמע עכשיו",
+"Devices and what is heard now"
+],
+[
+"דברים לבדוק",
+"things to check"
+],
+[
+"פרטי המכשירים",
+"Device details"
+],
+[
+"אין טלפון מחובר",
+"No phone connected"
+],
+[
+"לחץ כדי לחבר",
+"Click to connect"
+],
+[
+"סגור ✕",
+"Close ✕"
+],
+[
+"תצוגה ושפה",
+"Look & language"
+],
+[
+"ערכת צבעים",
+"Colours"
+],
+[
+"בהיר",
+"Light"
+],
+[
+"כהה רך",
+"Soft dark"
+],
+[
+"לפי המערכת",
+"Follow the system"
+],
+[
+"שפה",
+"Language"
+],
+[
+"לאשר מי מדבר, כדי ששמע יזהה אנשים לבד",
+"Confirm who is speaking, so Shema recognises people by itself"
+],
+[
+"מה נשמע ברקע, ומה לזהות או להתעלם ממנו",
+"What is heard in the background, and what to recognise or ignore"
+],
+[
+"מקומות שלא מקליטים בהם, השהיות ומחיקה",
+"Places that are never recorded, pauses and deleting"
+],
+[
+"טלפונים מחוברים, עיבוד, אחסון ועדכונים",
+"Connected phones, processing, storage and updates"
+],
+[
+"מדידה ותיקון של התמלול",
+"Measuring and correcting the transcript"
+],
+[
+"לטיפול",
+"To do"
+],
+[
+"פגישות",
+"Meetings"
+],
+[
+"ללמד קולות",
+"Teach voices"
+],
+[
+"צלילים",
+"Sounds"
+],
+[
+"אנשים",
+"People"
+],
+[
+"חיפוש ומשימות",
+"Search & tasks"
+],
+[
+"אני",
+"Me"
+],
+[
+"פרטיות",
+"Privacy"
+],
+[
+"מערכת",
+"System"
+],
+[
+"איכות התמלול",
+"Transcription quality"
+],
+[
+"לא מזוהה",
+"Unknown"
+],
+[
+"לא מזוהים",
+"unknown"
+],
+[
+"קול לא מזוהה",
+"Unknown voice"
+],
+[
+"דק׳ דיבור",
+"min of speech"
+],
+[
+"דק׳",
+"min"
+],
+[
+"שנ׳",
+"s"
+],
+[
+"ש׳",
+"h"
+],
+[
+"מ׳",
+"m"
+],
+[
+"דקות דיבור ביום · יעד",
+"minutes of speech a day · target"
+],
+[
+"דקות דיבור",
+"minutes of speech"
+],
+[
+"דקות ברקע (לא תומלל",
+"minutes in the background (not transcribed"
+],
+[
+"דקות.",
+"minutes."
+],
+[
+"דקות",
+"minutes"
+],
+[
+"שעות דיבור",
+"hours of speech"
+],
+[
+"שעות",
+"hours"
+],
+[
+"ימים",
+"days"
+],
+[
+"7 הימים האחרונים",
+"The last 7 days"
+],
+[
+"30 הימים האחרונים",
+"The last 30 days"
+],
+[
+"14 הימים האחרונים · דקות דיבור ביום",
+"The last 14 days · minutes of speech a day"
+],
+[
+"7 ימים",
+"7 days"
+],
+[
+"30 יום",
+"30 days"
+],
+[
+"כל היום",
+"All day"
+],
+[
+"היום על ציר הזמן",
+"The day on a timeline"
+],
+[
+"היום",
+"Today"
+],
+[
+"אתמול",
+"Yesterday"
+],
+[
+"מחר ב-09:00",
+"Tomorrow at 09:00"
+],
+[
+"מחר",
+"Tomorrow"
+],
+[
+"עכשיו",
+"now"
+],
+[
+"לפי חודש",
+"By month"
+],
+[
+"דלת הזזה",
+"Sliding door"
+],
+[
+"דלת",
+"Door"
+],
+[
+"טריקה",
+"Slam"
+],
+[
+"דפיקה בדלת",
+"Knock on the door"
+],
+[
+"דפיקה",
+"Knock"
+],
+[
+"פעמון דלת",
+"Doorbell"
+],
+[
+"ארון נפתח/נסגר",
+"Cupboard"
+],
+[
+"מגירה",
+"Drawer"
+],
+[
+"חריקה",
+"Squeak"
+],
+[
+"חריקת רהיט/דלת",
+"Creaking"
+],
+[
+"גרירת כיסא/רהיט",
+"Chair dragged"
+],
+[
+"מפתחות",
+"Keys"
+],
+[
+"זכוכית",
+"Glass"
+],
+[
+"משהו נשבר",
+"Something broke"
+],
+[
+"כדור קופץ",
+"Bouncing ball"
+],
+[
+"כדור",
+"Ball"
+],
+[
+"מיקרוגל",
+"Microwave"
+],
+[
+"צפצוף מיקרוגל",
+"Microwave beep"
+],
+[
+"בלנדר",
+"Blender"
+],
+[
+"סכו\"ם",
+"Cutlery"
+],
+[
+"סכו״ם",
+"Cutlery"
+],
+[
+"חיתוך",
+"Chopping"
+],
+[
+"טיגון",
+"Frying"
+],
+[
+"רתיחה/קומקום",
+"Boiling"
+],
+[
+"קומקום",
+"Kettle"
+],
+[
+"ברז",
+"Tap"
+],
+[
+"כיור",
+"Sink"
+],
+[
+"מזיגה",
+"Pouring"
+],
+[
+"מילוי מים",
+"Filling water"
+],
+[
+"טפטוף",
+"Dripping"
+],
+[
+"הורדת מים",
+"Toilet flush"
+],
+[
+"אמבטיה/מקלחת",
+"Bath/shower"
+],
+[
+"פן",
+"Hair dryer"
+],
+[
+"צחצוח שיניים",
+"Toothbrush"
+],
+[
+"מכונת גילוח",
+"Shaver"
+],
+[
+"מאוורר",
+"Fan"
+],
+[
+"מזגן",
+"Air conditioner"
+],
+[
+"צפצוף",
+"Beep"
+],
+[
+"צליל דינג",
+"Ding"
+],
+[
+"אזעקה/התראה",
+"Alarm"
+],
+[
+"שעון מעורר",
+"Alarm clock"
+],
+[
+"גלאי עשן",
+"Smoke alarm"
+],
+[
+"טלפון מצלצל",
+"Phone ringing"
+],
+[
+"רינגטון",
+"Ringtone"
+],
+[
+"הקלדה",
+"Typing"
+],
+[
+"מדפסת",
+"Printer"
+],
+[
+"גיטרה",
+"Guitar"
+],
+[
+"פסנתר",
+"Piano"
+],
+[
+"קלידים",
+"Keyboard"
+],
+[
+"תופים",
+"Drums"
+],
+[
+"כינור",
+"Violin"
+],
+[
+"יוקלילי",
+"Ukulele"
+],
+[
+"פעמוני רוח",
+"Wind chimes"
+],
+[
+"שירי ילדים",
+"Children's songs"
+],
+[
+"מקרר",
+"Fridge"
+],
+[
+"צעצוע",
+"Toy"
+],
+[
+"מכונת כביסה",
+"Washing machine"
+],
+[
+"מכונת קפה",
+"Coffee machine"
+],
+[
+"תריס",
+"Shutter"
+],
+[
+"צעדים",
+"Footsteps"
+],
+[
+"ריצה",
+"Running"
+],
+[
+"שיעול",
+"Cough"
+],
+[
+"התעטשות",
+"Sneeze"
+],
+[
+"נחירות",
+"Snoring"
+],
+[
+"שריקה",
+"Whistling"
+],
+[
+"ילדים משחקים",
+"Children playing"
+],
+[
+"נביחה",
+"Bark"
+],
+[
+"מיאו",
+"Meow"
+],
+[
+"גרגור חתול",
+"Purring"
+],
+[
+"ציפורים",
+"Birds"
+],
+[
+"ציוץ",
+"Chirping"
+],
+[
+"גשם",
+"Rain"
+],
+[
+"רעם",
+"Thunder"
+],
+[
+"רוח",
+"Wind"
+],
+[
+"רכב",
+"Car"
+],
+[
+"אופנוע",
+"Motorcycle"
+],
+[
+"סירנה",
+"Siren"
+],
+[
+"אזעקת רכב",
+"Car alarm"
+],
+[
+"זיקוקים",
+"Fireworks"
+],
+[
+"צליל לא מזוהה",
+"Unknown sound"
+],
+[
+"צחוק",
+"Laughter"
+],
+[
+"בכי",
+"Crying"
+],
+[
+"צעקה",
+"Shouting"
+],
+[
+"צעקות ילדים",
+"Children shouting"
+],
+[
+"לחישה",
+"Whispering"
+],
+[
+"מוזיקה",
+"Music"
+],
+[
+"שירה",
+"Singing"
+],
+[
+"זמזום שיר",
+"Humming"
+],
+[
+"אנחה",
+"Sigh"
+],
+[
+"הרחה",
+"Sniffing"
+],
+[
+"שיהוק",
+"Hiccup"
+],
+[
+"גיהוק",
+"Burp"
+],
+[
+"עידוד",
+"Cheering"
+],
+[
+"נקישת אצבעות",
+"Finger snap"
+],
+[
+"רוכסן",
+"Zipper"
+],
+[
+"קימוט ניילון/נייר",
+"Crinkling"
+],
+[
+"קריעה",
+"Tearing"
+],
+[
+"מספריים",
+"Scissors"
+],
+[
+"מטבע נופל",
+"Coin drop"
+],
+[
+"רעשן/קרקוש",
+"Rattle"
+],
+[
+"שעון",
+"Clock"
+],
+[
+"פטיש",
+"Hammer"
+],
+[
+"מקדחה",
+"Drill"
+],
+[
+"כלי עבודה חשמלי",
+"Power tool"
+],
+[
+"ניסור",
+"Sawing"
+],
+[
+"טלוויזיה / רדיו / שיר",
+"TV / radio / song"
+],
+[
+"טלוויזיה",
+"TV"
+],
+[
+"לא טלוויזיה",
+"Not TV"
+],
+[
+"רדיו",
+"Radio"
+],
+[
+"כלב",
+"Dog"
+],
+[
+"חתול",
+"Cat"
+],
+[
+"כלים",
+"Dishes"
+],
+[
+"פעמון",
+"Bell"
+],
+[
+"שואב אבק",
+"Vacuum cleaner"
+],
+[
+"טלפון",
+"Phone"
+],
+[
+"מחיאות כפיים",
+"Applause"
+],
+[
+"משחק מחשב",
+"Video game"
+],
+[
+"מלמול תינוק",
+"Baby babbling"
+],
+[
+"דיבור ילדים",
+"Children talking"
+],
+[
+"שיר",
+"Song"
+],
+[
+"מטבח",
+"Kitchen"
+],
+[
+"אמבטיה",
+"Bathroom"
+],
+[
+"מכשירים",
+"Appliances"
+],
+[
+"בעלי חיים",
+"Animals"
+],
+[
+"בחוץ",
+"Outside"
+],
+[
+"שלי",
+"Mine"
+],
+[
+"לימדת",
+"You taught"
+],
+[
+"אחר",
+"Other"
+],
+[
+"הכל",
+"All"
+],
+[
+"הכול",
+"All"
+],
+[
+"סימנת",
+"You marked"
+],
+[
+"לפי הקול",
+"by voice"
+],
+[
+"לפי ההקשר",
+"by context"
+],
+[
+"כנראה · לחץ לתקן",
+"probably · click to fix"
+],
+[
+"לפי השיחה · לחץ לתקן",
+"from the call · click to fix"
+],
+[
+"כנראה · מהמיקרופון",
+"probably · from the microphone"
+],
+[
+"לחץ כדי לתקן",
+"click to fix"
+],
+[
+"לחץ כדי לומר מי זה",
+"Click to say who this is"
+],
+[
+"מי זה? לחץ כדי לומר",
+"Who is this? Click to say"
+],
+[
+"לחץ כדי לומר",
+"click to say"
+],
+[
+"לחץ אם זה לא",
+"Click if this is not"
+],
+[
+"בטל",
+"Undo"
+],
+[
+"ביטול",
+"Cancel"
+],
+[
+"אני משתמש בשמע: זיכרון של השיחות שלי, בעברית, ונשאר אצלי בבית בלי ענן. שווה לנסות",
+"I use Shema: a memory of my conversations in Hebrew that stays at home, no cloud. Worth a try"
+],
+[
+"הקישור הועתק. אפשר להדביק בוואטסאפ או במייל.",
+"Link copied. Paste it in WhatsApp or an email."
+],
+[
+"העתק את הקישור",
+"Copy the link"
+],
+[
+"שתף את שמע עם חבר",
+"Share Shema with a friend"
+],
+[
+"בבית",
+"At home"
+],
+[
+"הוקלט",
+"Recorded"
+],
+[
+"פרטי/מושהה",
+"Private/paused"
+],
+[
+"סוללה חלשה",
+"Low battery"
+],
+[
+"סוללה",
+"Battery"
+],
+[
+"מיקרופון תפוס",
+"Microphone busy"
+],
+[
+"האפליקציה נעצרה",
+"App stopped"
+],
+[
+"לא בבית/ממתין לקול",
+"Away/waiting for voice"
+],
+[
+"הטלפון לא ענה",
+"Phone didn't answer"
+],
+[
+"היום: הוקלט",
+"Today: recorded"
+],
+[
+"פערים",
+"gaps"
+],
+[
+"ממתינים בטלפון",
+"waiting on the phone"
+],
+[
+"הישן מלפני",
+"oldest from"
+],
+[
+"Tailscale כבוי בטלפון",
+"Tailscale off on the phone"
+],
+[
+"Tailscale כבוי",
+"Tailscale off"
+],
+[
+"אישי",
+"Personal"
+],
+[
+"סונכרן לאחרונה",
+"Last synced"
+],
+[
+"סונכרן",
+"Synced"
+],
+[
+"לא מתחבר",
+"Not connecting"
+],
+[
+"ודא שהטלפון ברשת הבית ו",
+"Make sure the phone is on the home network and"
+],
+[
+"פתוח בו, או",
+"is open on it, or"
+],
+[
+"נראה",
+"Seen"
+],
+[
+"חבר מחדש",
+"Reconnect"
+],
+[
+"הסר מהרשימה",
+"Remove from the list"
+],
+[
+"ממתינים",
+"waiting"
+],
+[
+"לא מחובר · נראה",
+"Not connected · seen"
+],
+[
+"לא מחובר",
+"Not connected"
+],
+[
+"שומע דיבור",
+"Hearing speech"
+],
+[
+"מקשיב · שומר בטלפון",
+"Listening · saving on the phone"
+],
+[
+"מקשיב",
+"Listening"
+],
+[
+"מחובר בבית",
+"Connected at home"
+],
+[
+"מחובר דרך Tailscale",
+"Connected via Tailscale"
+],
+[
+"לומד את הקול שלך · דבר עכשיו",
+"Learning your voice · speak now"
+],
+[
+"המיקרופון תפוס (שיחה או אפליקציה אחרת)",
+"The microphone is busy (a call or another app)"
+],
+[
+"לא מקליט כרגע",
+"Not recording right now"
+],
+[
+"לא מקליט",
+"not recording"
+],
+[
+"מקליט",
+"Recording"
+],
+[
+"כבוי",
+"Off"
+],
+[
+"דיבור אחרון עכשיו",
+"Last speech just now"
+],
+[
+"דיבור אחרון",
+"Last speech"
+],
+[
+"מנתח",
+"Analysing"
+],
+[
+"סגור ▴",
+"Close ▴"
+],
+[
+"פרטים ▾",
+"Details ▾"
+],
+[
+"פרטי הטלפונים והמשפטים האחרונים",
+"Phone details and the latest lines"
+],
+[
+"סגור",
+"Close"
+],
+[
+"המחשב מנתח · מקליט בו רק את שמע המחשב (אין מיקרופון",
+"The PC is analysing · it records only computer audio here (no microphone"
+],
+[
+"המחשב מנתח, ואפשר להקליט גם בו",
+"The PC is analysing, and you can record on it too"
+],
+[
+"חבר טלפון נוסף או מחליף",
+"Connect another or a replacement phone"
+],
+[
+"השיחה עכשיו",
+"The conversation now"
+],
+[
+"לשיחה המלאה",
+"Full conversation"
+],
+[
+"סיכום ביניים",
+"Interim summary"
+],
+[
+"אין משפטים ב-15 הדקות האחרונות.",
+"No lines in the last 15 minutes."
+],
+[
+"להסיר את",
+"Remove"
+],
+[
+"מהרשימה? (אם הטלפון עדיין מחובר, הוא יופיע שוב בפעם הבאה שהוא שולח",
+"from the list? (If the phone is still connected, it will appear again the next time it sends"
+],
+[
+"מהרשימה",
+"from the list"
+],
+[
+"אם הטלפון עדיין מחובר, הוא יופיע שוב בפעם הבאה שהוא שולח",
+"If the phone is still connected, it will appear again the next time it sends"
+],
+[
+"הוסר מהרשימה.",
+"Removed from the list."
+],
+[
+"הוסר מהרשימה",
+"Removed from the list"
+],
+[
+"לא הצליח. נסה שוב.",
+"Didn't work. Try again."
+],
+[
+"לא הצליח",
+"Didn't work"
+],
+[
+"הטלפון (אפליקציית",
+"The phone (app"
+],
+[
+"מקליט כל היום. אפשר גם להקליט ישירות במחשב: שיחה בחדר, שיחת וידאו או סרטון.",
+"records all day. You can also record directly on the PC: a conversation in the room, a video call or a video."
+],
+[
+"מקליט כל היום. אפשר גם להקליט ישירות במחשב",
+"records all day. You can also record directly on the PC"
+],
+[
+"שיחה בחדר, שיחת וידאו או סרטון.",
+"a conversation in the room, a video call or a video."
+],
+[
+"קטעים נכשלו בניתוח ב-24 השעות האחרונות",
+"chunks failed analysis in the last 24 hours"
+],
+[
+"פרטים במערכת",
+"Details in System"
+],
+[
+"קטעים נכשלו",
+"chunks failed"
+],
+[
+"קטעים נשמרו",
+"chunks saved"
+],
+[
+"קטעים",
+"chunks"
+],
+[
+"נותחו",
+"analysed"
+],
+[
+"בתור",
+"queued"
+],
+[
+"נכשלו",
+"failed"
+],
+[
+"מחובר",
+"Connected"
+],
+[
+"ועוד",
+"and"
+],
+[
+"פרטי (יומן)",
+"Private (calendar)"
+],
+[
+"פרטי (השתקה)",
+"Private (muted)"
+],
+[
+"מושהה",
+"Paused"
+],
+[
+"מחוץ לבית (טלפון בית)",
+"Away from home (home phone)"
+],
+[
+"ממתין ללימוד קול",
+"Waiting to learn a voice"
+],
+[
+"כבוי ידנית",
+"Turned off"
+],
+[
+"האפליקציה/הטלפון נעצרו",
+"App/phone stopped"
+],
+[
+"המיקרופון נתקע",
+"Microphone stuck"
+],
+[
+"אין יומן מהטלפון (גרסה ישנה של האפליקציה)",
+"No log from the phone (old app version)"
+],
+[
+"חשוב היום",
+"Important today"
+],
+[
+"חשוב ביום הזה",
+"Important on this day"
+],
+[
+"לזהות אותם משפר את הסיכומים והחיפוש",
+"Identifying them improves the summaries and search"
+],
+[
+"משפטים ללמד",
+"lines to teach"
+],
+[
+"שיחה שסימנת",
+"A conversation you marked"
+],
+[
+"רגע שסימנת",
+"A moment you marked"
+],
+[
+"החלטה",
+"Decision"
+],
+[
+"משימה",
+"Task"
+],
+[
+"פתוח",
+"Open"
+],
+[
+"בולט",
+"Highlight"
+],
+[
+"קולות",
+"Voices"
+],
+[
+"הבטחה",
+"Promise"
+],
+[
+"סוכם",
+"Agreed"
+],
+[
+"בקשה",
+"Request"
+],
+[
+"ציטוט · לשמוע ›",
+"Quote · listen ›"
+],
+[
+"מסיכום הפגישה ›",
+"From the meeting summary ›"
+],
+[
+"מסיכום השיחה ›",
+"From the conversation summary ›"
+],
+[
+"לשיחה ›",
+"To the conversation ›"
+],
+[
+"לשיחה",
+"To the conversation"
+],
+[
+"ללמד ›",
+"Teach ›"
+],
+[
+"בוצע",
+"Done"
+],
+[
+"מחק",
+"Delete"
+],
+[
+"הזכר לי",
+"Remind me"
+],
+[
+"כמו שנאמר",
+"As it was said"
+],
+[
+"בחר זמן",
+"Pick a time"
+],
+[
+"התזכורת תגיע לטלפון המחובר",
+"The reminder goes to the connected phone"
+],
+[
+"תזכורת",
+"Reminder"
+],
+[
+"בטל תזכורת",
+"Cancel reminder"
+],
+[
+"התזכורת בוטלה",
+"Reminder cancelled"
+],
+[
+"סומן כבוצע.",
+"Marked as done."
+],
+[
+"סומן כבוצע",
+"Marked as done"
+],
+[
+"נמחק מהרשימה.",
+"Deleted from the list."
+],
+[
+"ההקלטה כבר לא שמורה",
+"The recording is no longer kept"
+],
+[
+"זמן לא מובן",
+"Time not understood"
+],
+[
+"הזמן הזה כבר עבר",
+"That time has already passed"
+],
+[
+"רחוק מדי",
+"Too far ahead"
+],
+[
+"הפריט לא נמצא",
+"Item not found"
+],
+[
+"הפריט כבר סגור",
+"The item is already closed"
+],
+[
+"ההחלטה לא נמצאה",
+"Decision not found"
+],
+[
+"מה הבטחתי השבוע?",
+"What did I promise this week?"
+],
+[
+"אילו החלטות התקבלו אתמול?",
+"What was decided yesterday?"
+],
+[
+"מה נשאר פתוח?",
+"What's still open?"
+],
+[
+"מתי דיברנו על מחשב?",
+"When did we talk about a computer?"
+],
+[
+"מה הבטחתי השבוע",
+"What did I promise this week"
+],
+[
+"אילו החלטות התקבלו אתמול",
+"What was decided yesterday"
+],
+[
+"מה נשאר פתוח",
+"What's still open"
+],
+[
+"מתי דיברנו על מחשב",
+"When did we talk about a computer"
+],
+[
+"שאל את שמע",
+"Ask Shema"
+],
+[
+"שאל",
+"Ask"
+],
+[
+"מחפש בשיחות ומנסח תשובה מתוך מה שנאמר (במחשב, בלי ענן)…",
+"Searching the conversations and writing an answer from what was said (on the PC, no cloud)…"
+],
+[
+"לא מצאתי בשיחות תשובה ברורה לזה.",
+"I didn't find a clear answer to that in the conversations."
+],
+[
+"לא נמצאה שיחה שקשורה לזה.",
+"No conversation about that was found."
+],
+[
+"לא מצאתי שיחה שקשורה לזה.",
+"I didn't find a conversation about that."
+],
+[
+"אין ציטוט שמראה תשובה, אז לא כתבתי אחת. אלה הקטעים הכי קרובים לשאלה",
+"No quote shows an answer, so I didn't write one. These are the passages closest to the question"
+],
+[
+"אולי יש בהם משהו.",
+"there may be something in them."
+],
+[
+"התשובה נשענת על המשפטים המסומנים למטה: אפשר להקשיב להם.",
+"The answer rests on the lines marked below: you can listen to them."
+],
+[
+"התשובה נשענת על המשפטים המסומנים למטה",
+"The answer rests on the lines marked below"
+],
+[
+"אפשר להקשיב להם.",
+"you can listen to them."
+],
+[
+"מקור ›",
+"Source ›"
+],
+[
+"לא הצלחתי לנסח תשובה",
+"I couldn't write an answer"
+],
+[
+"לא נמצא",
+"Not found"
+],
+[
+"הסיכום נכתב אוטומטית אחרי שיחות שהסתיימו (לכל היותר פעם בחצי שעה), או בלחיצה.",
+"The summary is written automatically after conversations end (at most every half hour), or on a click."
+],
+[
+"סיכומי שיחות · כל פריט מקושר לשיחה שלו, כדאי לבדוק שם לפני שסומכים עליו",
+"conversation summaries · each item links to its conversation, check there before relying on it"
+],
+[
+"סיכום היום",
+"Day summary"
+],
+[
+"סכם את היום",
+"Summarise the day"
+],
+[
+"נושאים עיקריים",
+"Main topics"
+],
+[
+"נושאים",
+"Topics"
+],
+[
+"רגעים בולטים",
+"Highlights"
+],
+[
+"רענן",
+"Refresh"
+],
+[
+"נכתב",
+"Written"
+],
+[
+"אין עדיין שיחות מסוכמות ביום הזה",
+"No summarised conversations on this day yet"
+],
+[
+"ברקע · לא תומלל",
+"In the background · not transcribed"
+],
+[
+"ברקע",
+"In the background"
+],
+[
+"לא תומלל",
+"not transcribed"
+],
+[
+"בו-זמנית",
+"at the same time"
+],
+[
+"זהב",
+"Gold"
+],
+[
+"הוסף לסט הזהב",
+"Add to the gold set"
+],
+[
+"תקן את התמלול כך שיהיה נכון מילה במילה. כל 3 חודשים המחשב בודק עליו אם יש מודל תמלול טוב יותר.",
+"Fix the transcript so it is right word for word. Every 3 months the PC uses it to check for a better transcription model."
+],
+[
+"שמור בסט הזהב",
+"Save to the gold set"
+],
+[
+"נוסף. בסט הזהב",
+"Added. The gold set has"
+],
+[
+"נוסף לסט הזהב",
+"Added to the gold set"
+],
+[
+"לא נוסף לזהב",
+"Not added to gold"
+],
+[
+"משפטים לבדיקה",
+"Lines to check"
+],
+[
+"משפטים",
+"lines"
+],
+[
+"קול דומה",
+"Similar voice"
+],
+[
+"דיבר/ה בשיחה",
+"spoke in the conversation"
+],
+[
+"דיבר/ה לאחרונה",
+"spoke last"
+],
+[
+"ההקלטה של המשפט הזה כבר לא שמורה (הזיהוי נשאר אפשרי).",
+"This line's recording is no longer kept (you can still identify it)."
+],
+[
+"מי אמר את זה?",
+"Who said this?"
+],
+[
+"מי אמר את זה",
+"Who said this"
+],
+[
+"מה נאמר לפני ואחרי ▾",
+"What was said before and after ▾"
+],
+[
+"אולי",
+"Maybe"
+],
+[
+"עוד",
+"More"
+],
+[
+"בטל את הפיצול של השורה",
+"Undo this line's split"
+],
+[
+"כמה אנשים מדברים כאן",
+"Several people are talking here"
+],
+[
+"לא ניתן לזהות",
+"Can't be identified"
+],
+[
+"כל בחירה מלמדת את הקול ומזהה מחדש משפטים דומים.",
+"Each choice teaches the voice and re-identifies similar lines."
+],
+[
+"שומר…",
+"Saving…"
+],
+[
+"שומר",
+"Saving"
+],
+[
+"לא נשמר. נסה שוב.",
+"Not saved. Try again."
+],
+[
+"לא נשמר",
+"Not saved"
+],
+[
+"סימנתי כטלוויזיה והמחשב לומד את הקולות שלה.",
+"Marked as TV, and the PC is learning its voices."
+],
+[
+"חזר לתמלול כדובר לא מזוהה.",
+"Back in the transcript as an unknown speaker."
+],
+[
+"משפטים סומנו.",
+"lines marked."
+],
+[
+"משפטים דומים סומנו.",
+"Similar lines marked."
+],
+[
+"זיהיתי מחדש עוד",
+"Re-identified"
+],
+[
+"משפטים.",
+"lines."
+],
+[
+"למדתי",
+"Learned"
+],
+[
+"הפיצול בוטל. השורה חזרה כמו שהייתה.",
+"Split undone. The line is back as it was."
+],
+[
+"סומן: כמה מדברים. לא נלמד מזה ולא יישאל שוב.",
+"Marked: several speakers. Nothing is learned from it and it won't be asked again."
+],
+[
+"סומן: לא ניתן לזהות. לא יישאל שוב.",
+"Marked: can't be identified. It won't be asked again."
+],
+[
+"כמה מדברים. לא נלמד מזה ולא יישאל שוב.",
+"several speakers. Nothing is learned from it and it won't be asked again."
+],
+[
+"לא ניתן לזהות. לא יישאל שוב.",
+"can't be identified. It won't be asked again."
+],
+[
+"סומן: לא נלמד ולא יוצג שוב",
+"Marked: not learned and not shown again"
+],
+[
+"לא נלמד ולא יוצג שוב",
+"not learned and not shown again"
+],
+[
+"סומן כטלוויזיה.",
+"Marked as TV."
+],
+[
+"סומן כ",
+"Marked as"
+],
+[
+"סומן",
+"Marked"
+],
+[
+"הוסף את ״",
+"Add “"
+],
+[
+"״ כאדם חדש",
+"” as a new person"
+],
+[
+"המשפט הזה",
+"This line"
+],
+[
+"הסתר הקשר ▴",
+"Hide context ▴"
+],
+[
+"לא ידוע",
+"Unknown"
+],
+[
+"שם חדש…",
+"New name…"
+],
+[
+"פצל בין דוברים",
+"Split between speakers"
+],
+[
+"הקש על ׀ בין מילים כדי לחתוך. כל חלק מקבל אדם משלו.",
+"Tap ׀ between words to cut. Each part gets its own person."
+],
+[
+"דיברו באותו זמן (חפיפה",
+"Spoke at the same time (overlap"
+],
+[
+"בחפיפה כל חלק נשמר על כל משך השורה",
+"with overlap each part is kept for the whole line"
+],
+[
+"חלוקת המילים לא אומרת מי דיבר מתי.",
+"The word split doesn't say who spoke when."
+],
+[
+"החלוקה בזמן לפי זמני המילים.",
+"The timing follows the word times."
+],
+[
+"לשורה הזו אין זמני מילים (הוקלטה לפני 17/10), אז הזמן של כל חלק משוער לפי אורך הטקסט.",
+"This line has no word times (recorded before 17/10), so each part's time is estimated from the text length."
+],
+[
+"חלקים לא מלמדים את זיהוי הקול (הקול בהם מעורב). אפשר לבטל את הפיצול בכל רגע.",
+"Parts don't teach voice recognition (their voices are mixed). You can undo the split at any time."
+],
+[
+"איפה כל חלק בזמן",
+"Where each part sits in time"
+],
+[
+"שמור פיצול",
+"Save split"
+],
+[
+"חזרה",
+"Back"
+],
+[
+"כתוב את השם החדש",
+"Type the new name"
+],
+[
+"פוצל ל",
+"Split into"
+],
+[
+"זמנים משוערים",
+"estimated times"
+],
+[
+"חלקים",
+"parts"
+],
+[
+"השורה הזו כבר פוצלה. בטל את הפיצול ופצל מחדש.",
+"This line is already split. Undo the split and split it again."
+],
+[
+"צריך לפחות שני חלקים, ואדם (או לא ידוע) לכל חלק",
+"You need at least two parts, and a person (or unknown) for each"
+],
+[
+"שיחות קצרות (פחות מדקה, בלי סיכום",
+"short conversations (under a minute, no summary"
+],
+[
+"אין שיחות ביום הזה.",
+"No conversations on this day."
+],
+[
+"שיחות",
+"Conversations"
+],
+[
+"נבחר",
+"Selected"
+],
+[
+"בחר",
+"Select"
+],
+[
+"נתוני היום",
+"The day's numbers"
+],
+[
+"מי דיבר היום",
+"Who spoke today"
+],
+[
+"כאן",
+"here"
+],
+[
+"רצף דיבור בלי הפסקה ארוכה. כמה שיחות קצרות יכולות להיות חלק מאותו עניין.",
+"a stretch of talk with no long pause. Several short conversations can be part of the same matter."
+],
+[
+"שיחה",
+"Conversation"
+],
+[
+"ממשיכה עכשיו · סיכום ביניים",
+"Still going · interim summary"
+],
+[
+"ממשיכה עכשיו",
+"Still going"
+],
+[
+"הסתר",
+"Hide"
+],
+[
+"הצג",
+"Show"
+],
+[
+"מסכם… (דקה-שתיים",
+"Summarising… (a minute or two"
+],
+[
+"מסכם… (עד דקה",
+"Summarising… (up to a minute"
+],
+[
+"מסכם…",
+"Summarising…"
+],
+[
+"מסכם",
+"Summarising"
+],
+[
+"עוררות (כמה אנרגטי/נסער",
+"arousal (how energetic/agitated"
+],
+[
+"חיוביות",
+"positivity"
+],
+[
+"נקודה בצבע הדובר",
+"dot in the speaker's colour"
+],
+[
+"כעס",
+"Anger"
+],
+[
+"שמחה",
+"Joy"
+],
+[
+"עצב",
+"Sadness"
+],
+[
+"פחד",
+"Fear"
+],
+[
+"הפתעה",
+"Surprise"
+],
+[
+"גועל",
+"Disgust"
+],
+[
+"ניטרלי",
+"Neutral"
+],
+[
+"קול",
+"Voice"
+],
+[
+"גבוה",
+"higher"
+],
+[
+"נמוך",
+"lower"
+],
+[
+"חזק",
+"louder"
+],
+[
+"מהר",
+"faster"
+],
+[
+"לאט",
+"slower"
+],
+[
+"מהרגיל",
+"than usual"
+],
+[
+"נסער/אנרגטי",
+"agitated/energetic"
+],
+[
+"רגוע/חיובי",
+"Calm/positive"
+],
+[
+"ביניים",
+"In between"
+],
+[
+"מתוח",
+"Tense"
+],
+[
+"פגישה",
+"Meeting"
+],
+[
+"פתח את סביבת הפגישה ›",
+"Open the meeting view ›"
+],
+[
+"החלטות",
+"Decisions"
+],
+[
+"משימות",
+"Tasks"
+],
+[
+"הצעדים הבאים",
+"Next steps"
+],
+[
+"לא נמצא.",
+"Not found."
+],
+[
+"קטע/ה את",
+"interrupted"
+],
+[
+"→ חזרה ליום",
+"← Back to the day"
+],
+[
+"→ כל הפגישות",
+"← All meetings"
+],
+[
+"איכות התמלול ←",
+"Transcription quality →"
+],
+[
+"חזרה ליום",
+"Back to the day"
+],
+[
+"השיחה שנבחרה בציר",
+"The conversation picked on the timeline"
+],
+[
+"פתח בעמוד מלא",
+"Open full page"
+],
+[
+"סכם מחדש",
+"Summarise again"
+],
+[
+"חילופי דוברים",
+"speaker turns"
+],
+[
+"הורד הקלטה",
+"Download recording"
+],
+[
+"בחר קטע",
+"Pick a part"
+],
+[
+"ההקלטה כוללת קולות של אנשים נוספים. לפני ששולחים אותה הלאה, ודא שהם מסכימים.",
+"The recording includes other people's voices. Before you pass it on, make sure they agree."
+],
+[
+"מי אמר מה",
+"Who said what"
+],
+[
+"טון השיחה",
+"Tone of the conversation"
+],
+[
+"לעומת הקול הרגיל של אותו אדם ב-30 הימים האחרונים (מופיע אחרי שנאספו מספיק משפטים שלו/ה).",
+"compared with that person's usual voice over the last 30 days (shown once enough of their lines are collected)."
+],
+[
+"משפטים לא זוהו. לחץ על",
+"lines weren't identified. Click"
+],
+[
+"ליד משפט, הקשב ובחר מי מדבר",
+"next to a line, listen and pick who is speaking"
+],
+[
+"המחשב לומד את הקול ומזהה מחדש את השאר.",
+"the PC learns the voice and re-identifies the rest."
+],
+[
+"הקשר",
+"Context"
+],
+[
+"סימנת רגע",
+"You marked a moment"
+],
+[
+"תן שם למקום הזה",
+"Name this place"
+],
+[
+"איך קוראים למקום הזה?",
+"What is this place called?"
+],
+[
+"איך קוראים למקום הזה",
+"What is this place called"
+],
+[
+"האם לא להקליט שם בכלל? (אישור = אזור פרטי, ביטול = רק שם",
+"Never record there? (OK = private area, Cancel = name only"
+],
+[
+"המקום נשמר",
+"Place saved"
+],
+[
+"בשיחה",
+"in the conversation"
+],
+[
+"בית",
+"Home"
+],
+[
+"נוספו",
+"added"
+],
+[
+"נשמעו",
+"heard"
+],
+[
+"מוכנים מראש",
+"pre-set"
+],
+[
+"לימוד חכם",
+"Smart teaching"
+],
+[
+"המחשב בחר את",
+"The PC picked the"
+],
+[
+"המשפטים שהכי יעזרו: של מי שיש לו הכי מעט דוגמאות, עם דובר אחד ברור, בלי כפילויות.",
+"lines that help most: from whoever has the fewest examples, one clear speaker, no duplicates."
+],
+[
+"המשפטים שהכי יעזרו",
+"lines that help most"
+],
+[
+"של מי שיש לו הכי מעט דוגמאות, עם דובר אחד ברור, בלי כפילויות.",
+"from whoever has the fewest examples, one clear speaker, no duplicates."
+],
+[
+"משפטים נראים כמו כמה אנשים מדברים יחד, אז דילגתי עליהם ולא תלמד מהם בטעות.",
+"lines look like several people talking together, so I skipped them and you won't learn from them by mistake."
+],
+[
+"כל המשפטים ›",
+"All lines ›"
+],
+[
+"‹ חזרה ללימוד חכם",
+"‹ Back to smart teaching"
+],
+[
+"סיימת ללמד ✓ אין עוד משפטים ברורים שצריך ללמד. משפטים חדשים יופיעו כאן כשיהיו.",
+"Done teaching ✓ No more clear lines to teach. New lines will show up here."
+],
+[
+"אין כרגע משפטים לא מזוהים.",
+"No unidentified lines right now."
+],
+[
+"דוגמאות שלימדת",
+"examples you taught"
+],
+[
+"משפטים ממתינים ללימוד",
+"lines waiting to be taught"
+],
+[
+"משפטים לא מזוהים",
+"unidentified lines"
+],
+[
+"הקשב ובחר מי מדבר. מקלדת",
+"Listen and pick who is speaking. Keyboard"
+],
+[
+"הניחוש",
+"the guess"
+],
+[
+"דלג",
+"skip"
+],
+[
+"רווח",
+"Space"
+],
+[
+"נגן שוב.",
+"play again."
+],
+[
+"3-5 דוגמאות לכל אדם כבר משפרות מאוד.",
+"3-5 examples per person already help a lot."
+],
+[
+"תקן מילים",
+"Fix words"
+],
+[
+"המשפט מדויק עכשיו, מילה במילה: הוסף לסט הזהב (בו נמדדת איכות התמלול",
+"The line is now exact, word for word: add it to the gold set (which measures transcription quality"
+],
+[
+"המשפט מדויק עכשיו, מילה במילה",
+"The line is now exact, word for word"
+],
+[
+"הוסף לסט הזהב (בו נמדדת איכות התמלול",
+"add it to the gold set (which measures transcription quality"
+],
+[
+"שמור",
+"Save"
+],
+[
+"מישהו אחר…",
+"Someone else…"
+],
+[
+"כמה מדברים / לא ברור",
+"Several speakers / unclear"
+],
+[
+"זה לא",
+"Not"
+],
+[
+"מישהו מדבר",
+"someone talking"
+],
+[
+"המילים תוקנו",
+"Words fixed"
+],
+[
+"המילים לא השתנו",
+"Words unchanged"
+],
+[
+"השמע של המשפט הזה כבר נמחק",
+"This line's audio was already deleted"
+],
+[
+"אין טקסט",
+"No text"
+],
+[
+"החיתוך נכשל",
+"The cut failed"
+],
+[
+"המשפט לא נמצא",
+"Line not found"
+],
+[
+"אין תיקון לבטל",
+"No fix to undo"
+],
+[
+"מה נשמע היום בבית",
+"What was heard at home today"
+],
+[
+"CED (527 סוגי צלילים) + CLAP לצלילים שהוספת במילים + צלילים שלימדת.",
+"CED (527 sound types) + CLAP for sounds you added in words + sounds you taught."
+],
+[
+"צלילים לא זוהו",
+"sounds weren't identified"
+],
+[
+"לחץ",
+"Click"
+],
+[
+"מה זה",
+"What is it"
+],
+[
+"ותן שם, המחשב יזהה צלילים דומים מעכשיו.",
+"and give it a name; the PC will recognise similar sounds from now on."
+],
+[
+"אין צלילים ביום הזה.",
+"No sounds on this day."
+],
+[
+"זוהה ב-Shazam",
+"Found by Shazam"
+],
+[
+"זוהה",
+"Identified"
+],
+[
+"לפי תיאור",
+"by description"
+],
+[
+"לפי מה שלימדת",
+"by what you taught"
+],
+[
+"רעש חזק",
+"loud noise"
+],
+[
+"לא נכון",
+"Wrong"
+],
+[
+"צלילים דומים קיבלו את השם.",
+"Similar sounds got the name."
+],
+[
+"ארכיון קטן: דיבור כ-Opus ‏12kbps, צלילים נמחקים",
+"Small archive: speech as Opus 12 kbps, sounds deleted"
+],
+[
+"ארכיון קטן (Opus ‏12kbps",
+"Small archive (Opus 12 kbps"
+],
+[
+"דיבור כ-Opus ‏12kbps, צלילים נמחקים",
+"speech as Opus 12 kbps, sounds deleted"
+],
+[
+"ארכיון קטן",
+"Small archive"
+],
+[
+"נשמר הכל, מחיקה רק ידנית",
+"Everything kept, deleting is manual"
+],
+[
+"נשמר הכל",
+"Everything kept"
+],
+[
+"נמחק אחרי ניתוח, חוץ ממה שמחכה ללימוד",
+"Deleted after analysis, except what's waiting to be taught"
+],
+[
+"נמחק מיד אחרי ניתוח",
+"Deleted right after analysis"
+],
+[
+"נמחק מיד",
+"Deleted right away"
+],
+[
+"נשמר 14 יום",
+"Kept 14 days"
+],
+[
+"הקלטות שמורות",
+"Saved recordings"
+],
+[
+"מסד הנתונים",
+"Database"
+],
+[
+"מסד נתונים",
+"Database"
+],
+[
+"תמלול, דוברים, צלילים",
+"transcripts, speakers, sounds"
+],
+[
+"קצב",
+"Rate"
+],
+[
+"ליום",
+"a day"
+],
+[
+"מדיניות",
+"Policy"
+],
+[
+"הערכה לשנה",
+"Estimate for a year"
+],
+[
+"מקום פנוי בדיסק",
+"Free disk space"
+],
+[
+"GB מתוך",
+"GB of"
+],
+[
+"החלק של שמע",
+"Shema's share"
+],
+[
+"% מהדיסק",
+"% of the disk"
+],
+[
+"מספיק ל",
+"Enough for"
+],
+[
+"יותר מ-10 שנים",
+"more than 10 years"
+],
+[
+"עד חצי מהמקום הפנוי",
+"up to half the free space"
+],
+[
+"פינוי מקום (רק השמע; התמלול והדוברים נשארים",
+"Free up space (audio only; transcripts and speakers stay"
+],
+[
+"מחק הקלטות מלפני",
+"Delete recordings from before"
+],
+[
+"משפטים שהשמע שלהם נמחק עדיין אפשר לשייך לאדם (לפי החתימה הקולית ששמורה), רק בלי להאזין.",
+"Lines whose audio was deleted can still be assigned to a person (from the saved voice signature), just without listening."
+],
+[
+"בחר תאריך",
+"Pick a date"
+],
+[
+"למחוק לצמיתות את כל ההקלטות מלפני",
+"Permanently delete all recordings from before"
+],
+[
+"? התמלול והניתוח נשארים.",
+"? Transcripts and analysis stay."
+],
+[
+"התמלול והניתוח נשארים.",
+"Transcripts and analysis stay."
+],
+[
+"נמחקו",
+"Deleted"
+],
+[
+"הקלטות",
+"recordings"
+],
+[
+"נשמר כל",
+"Saved every"
+],
+[
+"ההקלטה מושהית",
+"Recording paused"
+],
+[
+"מקליט פגישה",
+"Recording a meeting"
+],
+[
+"מקליט במחשב",
+"Recording on the PC"
+],
+[
+"לפגישה ›",
+"To the meeting ›"
+],
+[
+"המשך",
+"Resume"
+],
+[
+"השהה",
+"Pause"
+],
+[
+"עצור",
+"Stop"
+],
+[
+"עוצרים במחשב עצמו",
+"Stop it on the PC itself"
+],
+[
+"המחשב לא ענה. נסה שוב.",
+"The PC didn't answer. Try again."
+],
+[
+"המחשב לא ענה. נסה לרענן.",
+"The PC didn't answer. Try refreshing."
+],
+[
+"המחשב לא ענה",
+"The PC didn't answer"
+],
+[
+"הפגישה הסתיימה (⁦",
+"The meeting ended (⁦"
+],
+[
+"⁩). הסיכום ייכתב אחרי התמלול.",
+"⁩). The summary will be written after the transcript."
+],
+[
+"ההקלטה נשמרה: ⁦",
+"Recording saved: ⁦"
+],
+[
+"ההקלטה נשמרה",
+"Recording saved"
+],
+[
+"קטעים. התמלול יופיע ב",
+"chunks. The transcript will appear in"
+],
+[
+"בדקות הקרובות.",
+"in the next few minutes."
+],
+[
+"הקלטה חדשה במחשב",
+"New recording on the PC"
+],
+[
+"בודק ממה המחשב יכול להקליט…",
+"Checking what the PC can record from…"
+],
+[
+"לא הצלחנו לבדוק את ההתקנים",
+"We couldn't check the devices"
+],
+[
+". סגור ונסה שוב.",
+". Close and try again."
+],
+[
+"מתחילים הקלטה רק במחשב עצמו (פתח שם את",
+"Recording starts only on the PC itself (open"
+],
+[
+"מתחילים פגישה רק במחשב עצמו (פתח שם את",
+"A meeting starts only on the PC itself (open"
+],
+[
+"מסיימים את הפגישה במחשב עצמו.",
+"End the meeting on the PC itself."
+],
+[
+"חסרה ספריית ההקלטה (soundcard): להריץ שוב את ההתקנה",
+"The recording library (soundcard) is missing: run the installer again"
+],
+[
+"חסרה ספריית ההקלטה: להריץ שוב את ההתקנה",
+"The recording library is missing: run the installer again"
+],
+[
+"חסרה ספריית ההקלטה",
+"The recording library is missing"
+],
+[
+"להריץ שוב את ההתקנה",
+"run the installer again"
+],
+[
+"אין מיקרופון מחובר למחשב (או שהוא מושבת בהגדרות הקול של Windows)",
+"No microphone is connected to the PC (or it is disabled in Windows sound settings)"
+],
+[
+"אין מיקרופון מחובר למחשב. חבר מיקרופון או אוזניות ופתח שוב את החלון.",
+"No microphone is connected to the PC. Connect a microphone or a headset and open the window again."
+],
+[
+"אין מיקרופון מחובר למחשב",
+"No microphone is connected to the PC"
+],
+[
+"Windows חוסם גישה למיקרופון: הגדרות > פרטיות ואבטחה > מיקרופון > לאפשר לאפליקציות שולחן עבודה",
+"Windows blocks the microphone: Settings > Privacy & security > Microphone > Let desktop apps access your microphone"
+],
+[
+"Windows חוסם את המיקרופון: הגדרות > פרטיות ואבטחה > מיקרופון > לאפשר לאפליקציות שולחן עבודה",
+"Windows blocks the microphone: Settings > Privacy & security > Microphone > Let desktop apps access your microphone"
+],
+[
+"Windows חוסם את המיקרופון: הגדרות > פרטיות ואבטחה > מיקרופון",
+"Windows blocks the microphone: Settings > Privacy & security > Microphone"
+],
+[
+"Windows חוסם את המיקרופון",
+"Windows blocks the microphone"
+],
+[
+"הגדרות > פרטיות ואבטחה > מיקרופון > לאפשר לאפליקציות שולחן עבודה",
+"Settings > Privacy & security > Microphone > Let desktop apps access your microphone"
+],
+[
+"הגדרות > פרטיות ואבטחה > מיקרופון",
+"Settings > Privacy & security > Microphone"
+],
+[
+"לא נמצא פלט שמע (רמקולים / אוזניות) במחשב",
+"No audio output (speakers / headphones) found on the PC"
+],
+[
+"לא נמצא פלט שמע (רמקולים / אוזניות",
+"No audio output found (speakers / headphones"
+],
+[
+"מיקרופון + שמע המחשב",
+"Microphone + computer audio"
+],
+[
+"מיקרופון",
+"Microphone"
+],
+[
+"מה שנאמר בחדר",
+"what's said in the room"
+],
+[
+"שמע המחשב",
+"Computer audio"
+],
+[
+"מה שהמחשב משמיע: שיחת וידאו, סרטון, הקלטה שמתנגנת",
+"what the PC plays: a video call, a video, a recording playing"
+],
+[
+"מה שהמחשב משמיע",
+"what the PC plays"
+],
+[
+"שיחת וידאו, סרטון, הקלטה שמתנגנת",
+"a video call, a video, a recording playing"
+],
+[
+"שניהם",
+"Both"
+],
+[
+"שיחת וידאו: הקול שלך והצד השני, כל אחד נשמר בערוץ משלו",
+"video call: your voice and the other side, each kept on its own channel"
+],
+[
+"הקול שלך והצד השני, כל אחד נשמר בערוץ משלו",
+"your voice and the other side, each kept on its own channel"
+],
+[
+"שיחת וידאו",
+"Video call"
+],
+[
+"ממה להקליט?",
+"Record from what?"
+],
+[
+"ממה להקליט",
+"Record from what"
+],
+[
+"בדיקת שמע (2 שנ׳",
+"Sound check (2 s"
+],
+[
+"כל מי שבחדר או בשיחה יודע שמקליטים",
+"Everyone in the room or on the call knows it's being recorded"
+],
+[
+"צריך לאשר שכל הנוכחים יודעים שמקליטים",
+"Confirm that everyone present knows it's being recorded"
+],
+[
+"התחל להקליט",
+"Start recording"
+],
+[
+"ההקלטה נשמרת בדיסק כל 30 שניות, וממשיכה גם אם סוגרים את הדפדפן. בזמן ההקלטה יש פס אדום למעלה, ושם משהים או עוצרים. נעצרת לבד אחרי 4 שעות.",
+"The recording is saved to disk every 30 seconds and goes on even if you close the browser. While recording there's a red bar at the top, where you pause or stop. It stops by itself after 4 hours."
+],
+[
+"התמלול, הדוברים והסיכום נעשים כמו בהקלטה מהטלפון.",
+"The transcript, speakers and summary work as for a phone recording."
+],
+[
+"מקשיב… דבר משהו",
+"Listening… say something"
+],
+[
+"מקשיב… הפעל משהו במחשב",
+"Listening… play something on the PC"
+],
+[
+"מקשיב… דבר והפעל משהו",
+"Listening… speak and play something"
+],
+[
+"הבדיקה לא הצליחה",
+"The check didn't work"
+],
+[
+"המיקרופון לא שמע כלום (מושתק",
+"The microphone heard nothing (muted"
+],
+[
+"שום דבר לא התנגן",
+"nothing was playing"
+],
+[
+"שקט",
+"Quiet"
+],
+[
+"שומע ✓",
+"Hearing ✓"
+],
+[
+"מקליט. עוצרים בפס האדום למעלה.",
+"Recording. Stop it from the red bar at the top."
+],
+[
+"כבר מקליט",
+"Already recording"
+],
+[
+"אין הקלטה עכשיו",
+"Nothing is recording now"
+],
+[
+"פעולה לא מוכרת",
+"Unknown action"
+],
+[
+"מקור לא מוכר",
+"Unknown source"
+],
+[
+"מהמיקרופון: הצד שלך",
+"From the microphone: your side"
+],
+[
+"מהמחשב: הצד השני בשיחה",
+"From the PC: the other side of the call"
+],
+[
+"מהמיקרופון",
+"From the microphone"
+],
+[
+"הצד שלך",
+"your side"
+],
+[
+"מהמחשב",
+"From the PC"
+],
+[
+"הצד השני בשיחה",
+"the other side of the call"
+],
+[
+"הצד השני",
+"the other side"
+],
+[
+"מתמלל",
+"Transcribing"
+],
+[
+"מוכן",
+"Ready"
+],
+[
+"בלי דיבור",
+"No speech"
+],
+[
+"נעצר אוטומטית אחרי",
+"Stopped automatically after"
+],
+[
+"ההקלטה נכשלה",
+"The recording failed"
+],
+[
+"הקול שלך מהמיקרופון והצד השני מהמחשב, כל אחד בערוץ משלו: כך יודעים מי בצד שלך",
+"your voice from the microphone and the other side from the PC, each on its own channel: that's how it knows who is on your side"
+],
+[
+"הקול שלך מהמיקרופון והצד השני מהמחשב, כל אחד בערוץ משלו",
+"your voice from the microphone and the other side from the PC, each on its own channel"
+],
+[
+"כך יודעים מי בצד שלך",
+"that's how it knows who is on your side"
+],
+[
+"רק מה שהמחשב משמיע",
+"Only what the PC plays"
+],
+[
+"כשאין מיקרופון: שומעים את הצד השני בלבד",
+"with no microphone: only the other side is heard"
+],
+[
+"כשאין מיקרופון",
+"with no microphone"
+],
+[
+"שומעים את הצד השני בלבד",
+"only the other side is heard"
+],
+[
+"רק מיקרופון",
+"Microphone only"
+],
+[
+"פגישה בחדר, סביב המחשב",
+"a meeting in the room, around the PC"
+],
+[
+"שמע לא מתחבר ל-Zoom, Teams או Meet: פותחים את השיחה כרגיל, והוא מקליט את מה שהמחשב משמיע ואת המיקרופון. באוזניות הצדדים נשארים נפרדים יותר.",
+"Shema doesn't connect to Zoom, Teams or Meet: open the call as usual, and it records what the PC plays and the microphone. With headphones the two sides stay more separate."
+],
+[
+"שמע לא מתחבר ל-Zoom, Teams או Meet",
+"Shema doesn't connect to Zoom, Teams or Meet"
+],
+[
+"פותחים את השיחה כרגיל, והוא מקליט את מה שהמחשב משמיע ואת המיקרופון. באוזניות הצדדים נשארים נפרדים יותר.",
+"open the call as usual, and it records what the PC plays and the microphone. With headphones the two sides stay more separate."
+],
+[
+"כל המשתתפים יודעים שהפגישה מוקלטת (בשיחת וידאו: אמרתי להם בתחילתה",
+"Everyone taking part knows the meeting is recorded (on a video call: I told them at the start"
+],
+[
+"כל המשתתפים יודעים שהפגישה מוקלטת (בשיחת וידאו",
+"Everyone taking part knows the meeting is recorded (on a video call"
+],
+[
+"אמרתי להם בתחילתה",
+"I told them at the start"
+],
+[
+"התחל פגישה",
+"Start the meeting"
+],
+[
+"התמלול מופיע תוך כדי, באיחור של כחצי דקה עד דקה. בסוף: סיכום, החלטות ומשימות, כל אחת עם השורה שבה נאמרה. הכול נשאר במחשב.",
+"The transcript appears as you go, half a minute to a minute behind. At the end: a summary, decisions and tasks, each with the line where it was said. Everything stays on the PC."
+],
+[
+"התמלול מופיע תוך כדי, באיחור של כחצי דקה עד דקה. בסוף",
+"The transcript appears as you go, half a minute to a minute behind. At the end"
+],
+[
+"סיכום, החלטות ומשימות, כל אחת עם השורה שבה נאמרה. הכול נשאר במחשב.",
+"a summary, decisions and tasks, each with the line where it was said. Everything stays on the PC."
+],
+[
+"רגע חשוב",
+"Key moment"
+],
+[
+"סמן רגע חשוב",
+"Mark a key moment"
+],
+[
+"ההקלטה של השורה הזו כבר לא שמורה (התמלול נשאר).",
+"This line's recording is no longer kept (the transcript stays)."
+],
+[
+"השורה לא נמצאה בתמלול (אולי הוסרה).",
+"The line wasn't found in the transcript (maybe it was removed)."
+],
+[
+"כל הפגישות",
+"All meetings"
+],
+[
+"הפגישה לא נמצאה.",
+"Meeting not found."
+],
+[
+"הפגישה לא נמצאה",
+"Meeting not found"
+],
+[
+"השיחה לא נמצאה",
+"Conversation not found"
+],
+[
+"הוקלט במחשב",
+"Recorded on the PC"
+],
+[
+"הוקלט בטלפון",
+"Recorded on the phone"
+],
+[
+"מי זה?",
+"Who is this?"
+],
+[
+"מי זה",
+"Who is this"
+],
+[
+"הפגישה מושהית",
+"The meeting is paused"
+],
+[
+"סיים פגישה",
+"End meeting"
+],
+[
+"מוקלט עכשיו: כל המשתתפים צריכים לדעת. התמלול מופיע באיחור של כחצי דקה עד דקה (המחשב מתמלל כל",
+"Recording now: everyone taking part needs to know. The transcript appears half a minute to a minute behind (the PC transcribes every"
+],
+[
+"מוקלט עכשיו",
+"Recording now"
+],
+[
+"כל המשתתפים צריכים לדעת. התמלול מופיע באיחור של כחצי דקה עד דקה (המחשב מתמלל כל",
+"everyone taking part needs to know. The transcript appears half a minute to a minute behind (the PC transcribes every"
+],
+[
+"שניות של הקלטה).",
+"seconds of recording)."
+],
+[
+"לחיצה על שם או על שורה = מי זה?",
+"Click a name or a line = who is this?"
+],
+[
+"לחיצה על שם או על שורה = מי זה",
+"Click a name or a line = who is this"
+],
+[
+"הצד שלך · 🔊 הצד השני בשיחה",
+"your side · 🔊 the other side of the call"
+],
+[
+"הצד שלך · 🔊 הצד השני",
+"your side · 🔊 the other side"
+],
+[
+"סומן. הרגע יופיע בתמלול ובסיכום, וההקלטה שלו נשמרת.",
+"Marked. The moment will show in the transcript and the summary, and its recording is kept."
+],
+[
+"לסיים את הפגישה? ההקלטה נעצרת, ואחרי התמלול ייכתבו הסיכום, ההחלטות והמשימות.",
+"End the meeting? Recording stops, and after the transcript the summary, decisions and tasks are written."
+],
+[
+"לסיים את הפגישה",
+"End the meeting"
+],
+[
+"ההקלטה נעצרת, ואחרי התמלול ייכתבו הסיכום, ההחלטות והמשימות.",
+"recording stops, and after the transcript the summary, decisions and tasks are written."
+],
+[
+"⁩). מתמלל את הסוף וכותב סיכום: זה יופיע כאן.",
+"⁩). Transcribing the end and writing a summary: it will appear here."
+],
+[
+"⁩). מתמלל את הסוף וכותב סיכום",
+"⁩). Transcribing the end and writing a summary"
+],
+[
+"זה יופיע כאן.",
+"it will appear here."
+],
+[
+"השורות יופיעו כאן אחרי שהמחשב יתמלל את ההתחלה (כחצי דקה עד דקה).",
+"The lines will appear here once the PC has transcribed the start (half a minute to a minute)."
+],
+[
+"כותב את הסיכום, ההחלטות והמשימות…",
+"Writing the summary, decisions and tasks…"
+],
+[
+"מתוך",
+"of"
+],
+[
+"קטעים. אחר כך נכתב הסיכום.",
+"chunks. Then the summary is written."
+],
+[
+"מחכה לקטעים האחרונים של ההקלטה…",
+"Waiting for the recording's last chunks…"
+],
+[
+"מתחיל לסכם…",
+"Starting the summary…"
+],
+[
+"אפשר לסגור את הדף: הסיכום יחכה כאן. שם שתתקן עכשיו בתמלול ייכנס לסיכום.",
+"You can close the page: the summary will wait here. A name you fix in the transcript now will go into the summary."
+],
+[
+"אפשר לסגור את הדף",
+"You can close the page"
+],
+[
+"הסיכום יחכה כאן. שם שתתקן עכשיו בתמלול ייכנס לסיכום.",
+"the summary will wait here. A name you fix in the transcript now will go into the summary."
+],
+[
+"התמלול עד עכשיו",
+"The transcript so far"
+],
+[
+"שורות",
+"lines"
+],
+[
+"עוד אין שורות.",
+"No lines yet."
+],
+[
+"אין שורות.",
+"No lines."
+],
+[
+"לשורה ›",
+"To the line ›"
+],
+[
+"נאמר ע״י",
+"said by"
+],
+[
+"לא נקבע",
+"Not set"
+],
+[
+"אחראי ומועד מופיעים רק אם נאמרו בפגישה.",
+"An owner and a due date show only if they were said in the meeting."
+],
+[
+"אחראי",
+"Owner"
+],
+[
+"מועד",
+"Due"
+],
+[
+"אמר/ה",
+"said"
+],
+[
+"ביקש/ה",
+"asked"
+],
+[
+"פתוחות מתוך",
+"open of"
+],
+[
+"כל האחראים",
+"All owners"
+],
+[
+"בלי אחראי",
+"No owner"
+],
+[
+"פתוחות",
+"Open"
+],
+[
+"בוצעו",
+"Done"
+],
+[
+"אין משימות בסינון הזה.",
+"No tasks match this filter."
+],
+[
+"לא נמצאו משימות שנאמרו במפורש.",
+"No explicitly stated tasks were found."
+],
+[
+"לא נאמר, ולא ניחשנו.",
+"Not said, and we didn't guess."
+],
+[
+"סומן כבוצע ✓",
+"Marked as done ✓"
+],
+[
+"חזר לפתוחות",
+"Back to open"
+],
+[
+"העתק סיכום",
+"Copy summary"
+],
+[
+"העתק תמלול",
+"Copy transcript"
+],
+[
+"הורד כקובץ טקסט",
+"Download as a text file"
+],
+[
+"לא נשמע דיבור בפגישה הזו.",
+"No speech was heard in this meeting."
+],
+[
+"תקציר",
+"Summary"
+],
+[
+"מטרה",
+"Purpose"
+],
+[
+"אין סיכום (המודל לא היה זמין או שהתמלול קצר מדי). אפשר ללחוץ",
+"No summary (the model wasn't available or the transcript is too short). You can click"
+],
+[
+"מסקנות",
+"Conclusions"
+],
+[
+"נכתב אוטומטית מהתמלול. החלטות ומשימות נשמרות רק כשנמצא ציטוט מדויק בשורה שבה נאמרו.",
+"Written automatically from the transcript. Decisions and tasks are kept only when an exact quote is found in the line where they were said."
+],
+[
+"לא נמצאה החלטה שנאמרה במפורש.",
+"No explicitly stated decision was found."
+],
+[
+"שאלות פתוחות וצעדים הבאים",
+"Open questions and next steps"
+],
+[
+"שאלות פתוחות",
+"Open questions"
+],
+[
+"מתוך הסיכום האוטומטי, בלי ציטוט: כדאי לבדוק בתמלול.",
+"From the automatic summary, without a quote: worth checking in the transcript."
+],
+[
+"מתוך הסיכום האוטומטי, בלי ציטוט",
+"From the automatic summary, without a quote"
+],
+[
+"כדאי לבדוק בתמלול.",
+"worth checking in the transcript."
+],
+[
+"תמלול וציר זמן",
+"Transcript and timeline"
+],
+[
+"ציר הזמן: מי דיבר מתי. לחיצה קופצת לשורה",
+"Timeline: who spoke when. Click to jump to the line"
+],
+[
+"משמיע את השורה · לחיצה על שם = מי זה?",
+"plays the line · click a name = who is this?"
+],
+[
+"משמיע את השורה · לחיצה על שם = מי זה",
+"plays the line · click a name = who is this"
+],
+[
+"הסיכום הועתק. אפשר להדביק בוואטסאפ או במייל.",
+"Summary copied. Paste it in WhatsApp or an email."
+],
+[
+"התמלול הועתק.",
+"Transcript copied."
+],
+[
+"תמלול",
+"Transcript"
+],
+[
+"בפגישה",
+"in the meeting"
+],
+[
+"הסיכום עודכן.",
+"Summary updated."
+],
+[
+"הסיכום נכשל",
+"The summary failed"
+],
+[
+"מכין קובץ…",
+"Preparing a file…"
+],
+[
+"ההורדה נכשלה",
+"The download failed"
+],
+[
+"ההקלטה ירדה",
+"Recording downloaded"
+],
+[
+"דיבור.",
+"of speech."
+],
+[
+"חלק מההקלטות כבר לא נשמרו.",
+"Some of the recordings are no longer kept."
+],
+[
+"הפרקים בקובץ = השעה",
+"The file's chapters = the time of day"
+],
+[
+"שתף את הסאונד של השורה",
+"Share the line's audio"
+],
+[
+"העתק את השורה",
+"Copy the line"
+],
+[
+"התחל קטע מכאן",
+"Start a part here"
+],
+[
+"שתף את השורה, העתק אותה או התחל ממנה קטע",
+"Share the line, copy it, or start a part from it"
+],
+[
+"אפשרויות לשורה",
+"Line options"
+],
+[
+"השורה הועתקה.",
+"Line copied."
+],
+[
+"הקובץ לא נוצר",
+"The file wasn't created"
+],
+[
+"יצירת הקובץ נכשלה",
+"Creating the file failed"
+],
+[
+"הקובץ ירד והטקסט הועתק: אפשר לצרף אותו בוואטסאפ או במייל.",
+"The file downloaded and the text was copied: attach it in WhatsApp or an email."
+],
+[
+"הקובץ ירד והטקסט הועתק",
+"The file downloaded and the text was copied"
+],
+[
+"אפשר לצרף אותו בוואטסאפ או במייל.",
+"attach it in WhatsApp or an email."
+],
+[
+"ההקלטה של הפגישה לא נשמרה (לפי הגדרת שמירת ההקלטות)",
+"The meeting's recording wasn't kept (by the recording-keeping setting)"
+],
+[
+"ההקלטה של השיחה לא נשמרה (לפי הגדרת שמירת ההקלטות)",
+"The conversation's recording wasn't kept (by the recording-keeping setting)"
+],
+[
+"אין דיבור מוקלט בקטע הזה",
+"No recorded speech in this part"
+],
+[
+"אין בפגישה הזו דיבור מוקלט",
+"This meeting has no recorded speech"
+],
+[
+"אין בשיחה הזו דיבור מוקלט",
+"This conversation has no recorded speech"
+],
+[
+"בחירת קטע",
+"Pick a part"
+],
+[
+"לחץ על משפט ההתחלה",
+"Click the first line"
+],
+[
+"עכשיו לחץ על משפט הסוף (או השתמש בשורה אחת",
+"Now click the last line (or use a single line"
+],
+[
+"הקטע נבחר",
+"Part selected"
+],
+[
+"התחלה",
+"Start"
+],
+[
+"סוף",
+"End"
+],
+[
+"5 שנ׳ קודם",
+"5 s earlier"
+],
+[
+"5 שנ׳ אחר כך",
+"5 s later"
+],
+[
+"רק השורה הזו",
+"Just this line"
+],
+[
+"השמע",
+"Play"
+],
+[
+"שתף קובץ שמע",
+"Share an audio file"
+],
+[
+"הורד",
+"Download"
+],
+[
+"הקובץ כולל רק את הדיבור שבקטע. יש בו קולות של אנשים נוספים",
+"The file holds only the speech in the part. It has other people's voices"
+],
+[
+"לפני ששולחים הלאה, ודא שהם מסכימים.",
+"before you pass it on, make sure they agree."
+],
+[
+"ההקלטות של השיחה הזו כבר לא שמורות, אז אפשר רק לסכם.",
+"This conversation's recordings are no longer kept, so you can only summarise."
+],
+[
+"סכם את הקטע",
+"Summarise the part"
+],
+[
+"לא הצלחתי להשמיע את הקטע (אולי ההקלטה כבר לא שמורה).",
+"I couldn't play the part (maybe the recording is no longer kept)."
+],
+[
+"קטע מ",
+"Part of"
+],
+[
+"הפגישה",
+"the meeting"
+],
+[
+"השיחה",
+"the conversation"
+],
+[
+"לא התקבל סיכום",
+"No summary came back"
+],
+[
+"סיכום קטע",
+"Part summary"
+],
+[
+"סיכום הקטע",
+"The part's summary"
+],
+[
+"העתק",
+"Copy"
+],
+[
+"שתף",
+"Share"
+],
+[
+"רק על השורות שבקטע. הסיכום של כל",
+"Only about the lines in the part. The summary of the whole"
+],
+[
+"לא משתנה, וזה לא נשמר.",
+"doesn't change, and this isn't saved."
+],
+[
+"הסיכום של הקטע הועתק. אפשר להדביק בוואטסאפ או במייל.",
+"The part's summary was copied. Paste it in WhatsApp or an email."
+],
+[
+"הסיכום הועתק.",
+"Summary copied."
+],
+[
+"לא נבחר קטע",
+"No part selected"
+],
+[
+"גבולות הקטע לא תקינים",
+"The part's bounds aren't valid"
+],
+[
+"אפשר להזיז גבול עד שתי דקות",
+"A bound can move up to two minutes"
+],
+[
+"המשפט שנבחר לא שייך להקלטה הזו",
+"The chosen line isn't from this recording"
+],
+[
+"הקטע ריק: הסוף לפני ההתחלה",
+"The part is empty: the end is before the start"
+],
+[
+"אין דיבור בקטע הזה",
+"No speech in this part"
+],
+[
+"הקטע קצר מדי לסיכום",
+"The part is too short to summarise"
+],
+[
+"למחיקה",
+"to delete"
+],
+[
+"נבחרו",
+"selected"
+],
+[
+"נמחקה",
+"deleted"
+],
+[
+"פגישה במחשב: שמע מקליט את המיקרופון ואת מה שהמחשב משמיע (למשל שיחת Zoom / Teams / Meet), מתמלל תוך כדי",
+"A meeting on the PC: Shema records the microphone and what the PC plays (for example a Zoom / Teams / Meet call), transcribes as it goes"
+],
+[
+"פגישה במחשב",
+"A meeting on the PC"
+],
+[
+"שמע מקליט את המיקרופון ואת מה שהמחשב משמיע (למשל שיחת Zoom / Teams / Meet), מתמלל תוך כדי",
+"Shema records the microphone and what the PC plays (for example a Zoom / Teams / Meet call), transcribes as it goes"
+],
+[
+"ובסוף כותב סיכום, החלטות ומשימות, כל אחת עם השורה שבה נאמרה. גם פגישות שהוקלטו בטלפון מופיעות כאן.",
+"and at the end writes a summary, decisions and tasks, each with the line where it was said. Meetings recorded on the phone show here too."
+],
+[
+"מחשב",
+"PC"
+],
+[
+"משימות פתוחות",
+"Open tasks"
+],
+[
+"עוד אין פגישות.",
+"No meetings yet."
+],
+[
+"משתתפים",
+"Participants"
+],
+[
+"QR לחיבור המכשיר",
+"QR to connect the device"
+],
+[
+"מורידים את אפליקציית",
+"Download the app"
+],
+[
+"שמע Pro",
+"Shema Pro"
+],
+[
+"העתק קישור",
+"Copy link"
+],
+[
+"סורקים את ה-QR הקטן במצלמה או מחפשים",
+"scan the small QR with the camera or search for"
+],
+[
+"מ-",
+"from"
+],
+[
+"פותחים את האפליקציה בטלפון, לוחצים",
+"Open the app on the phone, tap"
+],
+[
+"חבר למחשב",
+"Connect to PC"
+],
+[
+"וסורקים את ה-QR הגדול. זהו!",
+"and scan the big QR. That's it!"
+],
+[
+"הורדה ב-Google Play",
+"Get it on Google Play"
+],
+[
+"כתובת בבית",
+"Home address"
+],
+[
+"כתובת מבחוץ",
+"Outside address"
+],
+[
+"אין (Tailscale לא מותקן",
+"None (Tailscale isn't installed"
+],
+[
+"הקלטה תגיע רק כשהטלפון בבית",
+"recordings arrive only when the phone is home"
+],
+[
+"קוד גישה",
+"Access code"
+],
+[
+"הטלפון והמחשב צריכים להיות באותה רשת Wi-Fi בבית. הקוד הוא הסיסמה של המחשב שלך: אל תשתף את ה-QR.",
+"The phone and the PC need to be on the same home Wi-Fi. The code is your PC's password: don't share the QR."
+],
+[
+"הטלפון והמחשב צריכים להיות באותה רשת Wi-Fi בבית. הקוד הוא הסיסמה של המחשב שלך",
+"The phone and the PC need to be on the same home Wi-Fi. The code is your PC's password"
+],
+[
+"אל תשתף את ה-QR.",
+"don't share the QR."
+],
+[
+"לא הצלחנו להציג את ה-QR",
+"We couldn't show the QR"
+],
+[
+". סגרו ופתחו שוב את החלון. אם זה חוזר, הריצו שוב את ההתקנה (ShemaSetup.exe).",
+". Close and reopen the window. If it happens again, run the installer again (ShemaSetup.exe)."
+],
+[
+"את ה-QR אפשר לראות רק במחשב שבו",
+"The QR can only be seen on the PC where"
+],
+[
+"מותקן (הוא מכיל את קוד הגישה). פתח שם את",
+"is installed (it holds the access code). Open"
+],
+[
+"ממתין לטלפון… ברגע שהוא מתחבר, ה-QR נסגר לבד.",
+"Waiting for the phone… once it connects, the QR closes by itself."
+],
+[
+"הקישור ל-Google Play הועתק.",
+"The Google Play link was copied."
+],
+[
+"עוד לא התחבר טלפון. ודא שהטלפון והמחשב באותה רשת Wi-Fi, וסרוק שוב.",
+"No phone has connected yet. Make sure the phone and the PC are on the same Wi-Fi, and scan again."
+],
+[
+"ההקלטות מהטלפון יגיעו לכאן ויתומללו. אפשר לסגור את החלון.",
+"Recordings from the phone will arrive here and be transcribed. You can close the window."
+],
+[
+"תקינות",
+"Health"
+],
+[
+"קטעים שנכשלו ב-24 שעות",
+"Chunks failed in 24 hours"
+],
+[
+"בתור לניתוח",
+"Queued for analysis"
+],
+[
+"ניסיונות חוזרים אוטומטיים",
+"Automatic retries"
+],
+[
+"סיבות",
+"Reasons"
+],
+[
+"הכל נותח בלי תקלות.",
+"Everything was analysed without problems."
+],
+[
+"קטע שנכשל בגלל המחשב (חסימה, קובץ ארוך מדי) חוזר לתור לבד, עד 3 פעמים.",
+"A chunk that failed because of the PC (blocked, file too long) goes back in the queue by itself, up to 3 times."
+],
+[
+"מדיניות אבטחה של Windows חסמה קובץ",
+"A Windows security policy blocked a file"
+],
+[
+"שם קובץ/פקודה ארוכים מדי",
+"File name/command too long"
+],
+[
+"טעינת ספרייה נכשלה",
+"Loading a library failed"
+],
+[
+"שגיאת כרטיס מסך",
+"Graphics card error"
+],
+[
+"קובץ ריק",
+"Empty file"
+],
+[
+"קובץ חתוך",
+"Truncated file"
+],
+[
+"אחסון",
+"Storage"
+],
+[
+"ארכיון שמע",
+"Audio archive"
+],
+[
+"דיסק פנוי",
+"Free disk"
+],
+[
+"נשמרים לצמיתות: תמלול, דוברים, תגי צלילים, חתימות קול ושיחות. שמע של צלילים ושל לימוד קול נמחק.",
+"Kept forever: transcripts, speakers, sound tags, voice signatures and conversations. Audio of sounds and of voice teaching is deleted."
+],
+[
+"נשמרים לצמיתות",
+"Kept forever"
+],
+[
+"תמלול, דוברים, תגי צלילים, חתימות קול ושיחות. שמע של צלילים ושל לימוד קול נמחק.",
+"transcripts, speakers, sound tags, voice signatures and conversations. Audio of sounds and of voice teaching is deleted."
+],
+[
+"מודל תמלול",
+"Transcription model"
+],
+[
+"מודל נוכחי",
+"Current model"
+],
+[
+"בדיקה אחרונה",
+"Last check"
+],
+[
+"עוד לא נבדק",
+"Not checked yet"
+],
+[
+"הבאה",
+"next"
+],
+[
+"שגיאות מילים (WER",
+"Word errors (WER"
+],
+[
+"לא נמדד (אין סט זהב",
+"Not measured (no gold set"
+],
+[
+"סט זהב",
+"Gold set"
+],
+[
+"מומלץ לפחות 20 (כפתור ⭐ ליד משפט בשיחה",
+"at least 20 recommended (the ⭐ button next to a line in a conversation"
+],
+[
+"בדיקה כל 3 חודשים",
+"Check every 3 months"
+],
+[
+"פעילה",
+"On"
+],
+[
+"כבויה",
+"Off"
+],
+[
+"הפעל מחדש",
+"Turn back on"
+],
+[
+"מודל חדש מאומץ רק אם הוא טוב ב-10% או יותר על הסט הזהב שלך, בלי הרעה באף סוג הקלטה.",
+"A new model is adopted only if it is 10% or more better on your gold set, with no recording type getting worse."
+],
+[
+"רגיל (המודל המהיר, כמו תמיד",
+"Normal (the fast model, as always"
+],
+[
+"חכם: קטעים חשודים נקראים שוב במודל הגדול",
+"Smart: doubtful chunks are re-read by the big model"
+],
+[
+"קטעים חשודים נקראים שוב במודל הגדול",
+"doubtful chunks are re-read by the big model"
+],
+[
+"חכם",
+"Smart"
+],
+[
+"רק המודל הגדול (להשוואה, איטי",
+"Big model only (for comparison, slow"
+],
+[
+"שני המודלים על הכל (בדיקה בלבד, התמלול לא משתנה",
+"Both models on everything (a test only, the transcript doesn't change"
+],
+[
+"רגיל",
+"Normal"
+],
+[
+"הקשר 0.5 שנ׳",
+"Context 0.5 s"
+],
+[
+"הקשר 0.8 שנ׳",
+"Context 0.8 s"
+],
+[
+"קטעים ארוכים יותר",
+"Longer chunks"
+],
+[
+"חלונות חופפים",
+"Overlapping windows"
+],
+[
+"גם תשובות קצרות מאוד",
+"Very short answers too"
+],
+[
+"זיהוי דיבור שקט",
+"Quiet speech detection"
+],
+[
+"המודל לא בטוח",
+"Model unsure"
+],
+[
+"אולי אין דיבור",
+"Maybe no speech"
+],
+[
+"טקסט חוזר",
+"Repeated text"
+],
+[
+"מהיר מדי",
+"Too fast"
+],
+[
+"דיבור בלי מילים",
+"Speech without words"
+],
+[
+"קטע נפסל",
+"Chunk rejected"
+],
+[
+"זמנים חריגים",
+"Odd timings"
+],
+[
+"שם בלבד",
+"Name only"
+],
+[
+"שם",
+"Name"
+],
+[
+"מקום",
+"Place"
+],
+[
+"מונח טכני",
+"Technical term"
+],
+[
+"חברה/מוצר",
+"Company/product"
+],
+[
+"ראשי תיבות",
+"Acronym"
+],
+[
+"אנגלית",
+"English"
+],
+[
+"שיחת טלפון",
+"Phone call"
+],
+[
+"יבוא",
+"Import"
+],
+[
+"החיתוך הרגיל",
+"The normal cut"
+],
+[
+"החיתוך המשופר (אחרי שהוכח על ההקלטות שלך",
+"The improved cut (after it was proven on your recordings"
+],
+[
+"חיתוך רגיל",
+"Normal cut"
+],
+[
+"חיתוך משופר",
+"Improved cut"
+],
+[
+"חיתוך לא מוכר",
+"Unknown cut"
+],
+[
+"מודל לא מוכר",
+"Unknown model"
+],
+[
+"שגיאות",
+"errors"
+],
+[
+"מה צריך ממך",
+"What's needed from you"
+],
+[
+"להקשיב ל",
+"Listen to"
+],
+[
+"משפטים נוספים ולתקן את הטקסט למה שבאמת נאמר, מילה במילה. זה בערך",
+"more lines and fix the text to what was really said, word for word. That's about"
+],
+[
+". כשהמשפט לא ברור או כמה אנשים מדברים יחד: דלג.",
+". When a line is unclear or several people talk together: skip it."
+],
+[
+". כשהמשפט לא ברור או כמה אנשים מדברים יחד",
+". When a line is unclear or several people talk together"
+],
+[
+"דלג.",
+"skip it."
+],
+[
+"סיימת.",
+"Done."
+],
+[
+"משפטים בסט. אין צורך בעוד, אלא אם תרצה לשפר את המדידה.",
+"lines in the set. No more needed, unless you want a better measurement."
+],
+[
+"מה קורה עם זה",
+"What happens with it"
+],
+[
+"כשיהיו",
+"Once there are"
+],
+[
+"משפטים, המחשב יבדוק לבד אם השיפור שמצאתי בבדיקות (חיתוך הקלטה שמזהה גם דיבור שקט) מתמלל את ההקלטות",
+"lines, the PC will check by itself whether the improvement I found in tests (a recording cut that also catches quiet speech) transcribes"
+],
+[
+"שלך",
+"your"
+],
+[
+"טוב יותר. אם כן, הוא יעבור אליו. אם לא, הכל נשאר כמו שהוא.",
+"recordings better. If so, it switches to it. If not, everything stays as it is."
+],
+[
+"נבדק",
+"Checked"
+],
+[
+"הבדיקה תרוץ בדקות הקרובות, כשהמחשב פנוי.",
+"The check will run in the next few minutes, when the PC is free."
+],
+[
+"מודל",
+"Model"
+],
+[
+". לא צריך לבחור כלום.",
+". You don't need to choose anything."
+],
+[
+"חזור למה שהיה לפני",
+"Go back to how it was"
+],
+[
+"אין כרגע משפטים עם שמע לבדיקה.",
+"No lines with audio to check right now."
+],
+[
+"שמות ומילים שהתמלול טועה בהם (לא חובה",
+"Names and words the transcript gets wrong (optional"
+],
+[
+"כשאתה רואה שהתמלול כותב שם או מונח לא נכון באופן קבוע: כתוב את הנכון, ובטור השני את הטעויות שראית (מופרד בפסיקים).",
+"When the transcript keeps writing a name or term wrong: type the right one, and in the second column the mistakes you saw (comma-separated)."
+],
+[
+"כשאתה רואה שהתמלול כותב שם או מונח לא נכון באופן קבוע",
+"When the transcript keeps writing a name or term wrong"
+],
+[
+"כתוב את הנכון, ובטור השני את הטעויות שראית (מופרד בפסיקים).",
+"type the right one, and in the second column the mistakes you saw (comma-separated)."
+],
+[
+"המחשב יחליף רק את הטעויות האלה בדיוק. מילות שלילה ומספרים לא מוחלפים לעולם.",
+"The PC replaces only these exact mistakes. Negations and numbers are never replaced."
+],
+[
+"נכון",
+"Right"
+],
+[
+"טעויות שראיתי",
+"Mistakes I saw"
+],
+[
+"סוג",
+"Type"
+],
+[
+"שורה",
+"Line"
+],
+[
+"נשמר.",
+"Saved."
+],
+[
+"נשמר",
+"Saved"
+],
+[
+"חזרנו",
+"Reverted"
+],
+[
+"המודל המשני",
+"The secondary model"
+],
+[
+"לא מותקן. התקן אותו קודם.",
+"isn't installed. Install it first."
+],
+[
+"עוד אין אנשים מזוהים. התחל ב",
+"No identified people yet. Start with"
+],
+[
+"מצב רוח בקול",
+"Mood in the voice"
+],
+[
+"מדבר/ת הכי הרבה עם",
+"Talks most with"
+],
+[
+"דוגמאות קול",
+"Voice examples"
+],
+[
+"עוד לא לימדת דוגמאות מהטלפון",
+"You haven't taught examples from the phone yet"
+],
+[
+"הקול שלך לא נשמע ביום הזה (או שהטלפון עוד לא למד אותו: ראה",
+"Your voice wasn't heard on this day (or the phone hasn't learned it yet: see"
+],
+[
+"הקול שלך לא נשמע ביום הזה (או שהטלפון עוד לא למד אותו",
+"Your voice wasn't heard on this day (or the phone hasn't learned it yet"
+],
+[
+"ראה",
+"see"
+],
+[
+"הברות/שנ׳ (הרגיל שלך",
+"syllables/s (your usual"
+],
+[
+"הברות/שנ׳",
+"syllables/s"
+],
+[
+"הדיבור שלי",
+"My speech"
+],
+[
+"זמן דיבור",
+"Talk time"
+],
+[
+"מילים",
+"words"
+],
+[
+"חלק מהדיבור בשיחות",
+"Share of the talk in conversations"
+],
+[
+"מילות מילוי",
+"Filler words"
+],
+[
+"ל-100 מילים",
+"per 100 words"
+],
+[
+"קטיעות",
+"Interruptions"
+],
+[
+"קטעת",
+"You interrupted"
+],
+[
+"נקטעת",
+"You were interrupted"
+],
+[
+"המדדים נמדדים רק על הדיבור שזוהה כשלך. כלי לתצפית עצמית, לא ציון.",
+"These measures use only speech identified as yours. A tool for self-observation, not a score."
+],
+[
+"הקול שלך לא היה בשיחה",
+"Your voice wasn't in the conversation"
+],
+[
+"אזור פרטי",
+"Private area"
+],
+[
+"אזורים פרטיים",
+"Private areas"
+],
+[
+"דוברים רחוקים",
+"Distant speakers"
+],
+[
+"ביקשו לא להיות מוקלטים",
+"Asked not to be recorded"
+],
+[
+"עוד לא נמחק כלום.",
+"Nothing deleted yet."
+],
+[
+"דגימות",
+"samples"
+],
+[
+"אף טלפון עוד לא למד את הקול שלך (באפליקציה",
+"No phone has learned your voice yet (in the app"
+],
+[
+"ללמד את הקול שלי",
+"Teach my voice"
+],
+[
+"עוד לא מספיק",
+"not enough yet"
+],
+[
+"הכלל מחוץ לבית",
+"The rule away from home"
+],
+[
+"לשמור מחוץ לבית רק שיחות שהקול שלך נשמע בהן",
+"Away from home, keep only conversations where your voice is heard"
+],
+[
+"פועל: כל שיחה בחוץ בלי לפחות",
+"On: every conversation outside without at least"
+],
+[
+"פועל",
+"On"
+],
+[
+"כל שיחה בחוץ בלי לפחות",
+"every conversation outside without at least"
+],
+[
+"שנ׳ של הקול שלך נמחקת מהמחשב אחרי הניתוח, והטלפון האישי מקליט בחוץ רק אחרי שלמד את הקול שלך",
+"s of your voice is deleted from the PC after analysis, and the personal phone records outside only after it has learned your voice"
+],
+[
+"דגימות). שיחה שסימנת ⭐ נשמרת תמיד.",
+"samples). A conversation you marked ⭐ is always kept."
+],
+[
+"כבוי (ברירת המחדל): הטלפון האישי מקליט גם בחוץ מהרגע הראשון, בלי ללמד קודם את הקול. האחריות להקליט רק שיחות שאתה משתתף בהן ולקבל הסכמה היא שלך.",
+"Off (the default): the personal phone records outside from the first moment, without learning the voice first. Recording only conversations you take part in, and getting consent, is your responsibility."
+],
+[
+"כבוי (ברירת המחדל",
+"Off (the default"
+],
+[
+"הטלפון האישי מקליט גם בחוץ מהרגע הראשון, בלי ללמד קודם את הקול. האחריות להקליט רק שיחות שאתה משתתף בהן ולקבל הסכמה היא שלך.",
+"the personal phone records outside from the first moment, without learning the voice first. Recording only conversations you take part in, and getting consent, is your responsibility."
+],
+[
+"דוברים לא מזוהים שקטים ב",
+"Unknown speakers quieter by"
+],
+[
+"דציבל ויותר מהקול שלך נחשבים עוברי אורח ונמחקים.",
+"dB or more than your voice count as passers-by and are deleted."
+],
+[
+"נמחק ב-14 הימים האחרונים",
+"Deleted in the last 14 days"
+],
+[
+"שיחה צריכה לפחות",
+"A conversation needs at least"
+],
+[
+"שנ׳ שלך · עוברי אורח מעל",
+"s of you · passers-by above"
+],
+[
+"מי ביקש לא להיות מוקלט",
+"Who asked not to be recorded"
+],
+[
+"הקול שלהם ממשיך להיות מוכר כדי שאפשר יהיה לזהות ולמחוק: כל מה שהם אומרים נמחק מיד, גם בבית, ולא נשמר בעתיד.",
+"Their voice stays known so it can be recognised and deleted: everything they say is deleted at once, at home too, and is never kept."
+],
+[
+"הקול שלהם ממשיך להיות מוכר כדי שאפשר יהיה לזהות ולמחוק",
+"Their voice stays known so it can be recognised and deleted"
+],
+[
+"כל מה שהם אומרים נמחק מיד, גם בבית, ולא נשמר בעתיד.",
+"everything they say is deleted at once, at home too, and is never kept."
+],
+[
+"אף אחד.",
+"No one."
+],
+[
+"הוסף",
+"Add"
+],
+[
+"מקומות",
+"Places"
+],
+[
+"רדיוס",
+"radius"
+],
+[
+"פרטי: נמחק",
+"Private: deleted"
+],
+[
+"פרטי",
+"Private"
+],
+[
+"נמחק",
+"Deleted"
+],
+[
+"אין מקומות. שמות נוספים מתוך שיחה",
+"No places. Names are added from a conversation"
+],
+[
+". אזורי השתקה בטלפון עצמו",
+". Mute zones on the phone itself"
+],
+[
+"באפליקציה ←",
+"in the app →"
+],
+[
+"ייבוא הקלטות",
+"Import recordings"
+],
+[
+"תיקיות במחשב (אחת בכל שורה) שמסתנכרנות מהטלפון: הודעות קוליות מוואטסאפ, הקלטות שיחה. כל קובץ חדש נקרא כשיחה נפרדת. מהטלפון אפשר גם: שיתוף ← שמע.",
+"Folders on the PC (one per line) that sync from the phone: WhatsApp voice messages, call recordings. Each new file is read as a separate conversation. From the phone you can also use Share → Shema."
+],
+[
+"תיקיות במחשב (אחת בכל שורה) שמסתנכרנות מהטלפון",
+"Folders on the PC (one per line) that sync from the phone"
+],
+[
+"הודעות קוליות מוואטסאפ, הקלטות שיחה. כל קובץ חדש נקרא כשיחה נפרדת. מהטלפון אפשר גם",
+"WhatsApp voice messages, call recordings. Each new file is read as a separate conversation. From the phone you can also use"
+],
+[
+"שיתוף ← שמע.",
+"Share → Shema."
+],
+[
+"למחוק לצמיתות את כל מה ש",
+"Permanently delete everything"
+],
+[
+"אמר/ה עד היום, ולא להקליט אותו/ה יותר?",
+"has said so far, and never record them again?"
+],
+[
+"אמר/ה עד היום, ולא להקליט אותו/ה יותר",
+"has said so far, and never record them again"
+],
+[
+"חיפוש בשיחות",
+"Search the conversations"
+],
+[
+"חפש",
+"Search"
+],
+[
+"לפי משמעות",
+"By meaning"
+],
+[
+"סכם את התקופה",
+"Summarise the period"
+],
+[
+"מציג שיחות שמכילות את המילים (בלי מילים: כל שיחות התקופה).",
+"Shows conversations that contain the words (no words: every conversation in the period)."
+],
+[
+"מציג שיחות שמכילות את המילים (בלי מילים",
+"Shows conversations that contain the words (no words"
+],
+[
+"כל שיחות התקופה).",
+"every conversation in the period)."
+],
+[
+"מנסח תשובה קצרה, רק מתוך מה שנאמר (דגם מקומי, בלי ענן).",
+"Writes a short answer only from what was said (a local model, no cloud)."
+],
+[
+"כותב סיכום לכל התקופה שנבחרה.",
+"Writes a summary of the whole chosen period."
+],
+[
+"החלטות והתחייבויות שנאמרו",
+"Decisions and commitments that were said"
+],
+[
+"רק מה שנמצא מילה במילה בתמלול.",
+"Only what is found word for word in the transcript."
+],
+[
+"הצעה של המחשב שעוד לא אישרת: בשיחות בבית הוא צודק בערך בחצי מהמקרים (משחקים ותמלול משובש מבלבלים אותו), אז כדאי להקשיב לפני שמאשרים. מי אמר = השם שעל השורה; מועד מופיע רק אם נאמר.",
+"A suggestion from the PC you haven't approved yet: in conversations at home it's right about half the time (games and garbled transcripts confuse it), so listen before you approve. Who said it = the name on the line; a due date shows only if it was said."
+],
+[
+"הצעה של המחשב שעוד לא אישרת",
+"A suggestion from the PC you haven't approved yet"
+],
+[
+"בשיחות בבית הוא צודק בערך בחצי מהמקרים (משחקים ותמלול משובש מבלבלים אותו), אז כדאי להקשיב לפני שמאשרים. מי אמר = השם שעל השורה; מועד מופיע רק אם נאמר.",
+"in conversations at home it's right about half the time (games and garbled transcripts confuse it), so listen before you approve. Who said it = the name on the line; a due date shows only if it was said."
+],
+[
+"אין כרגע. אחרי כל שיחה המחשב מחפש החלטות, הבטחות ובקשות שנאמרו במפורש.",
+"None right now. After every conversation the PC looks for decisions, promises and requests that were said explicitly."
+],
+[
+"התחייבויות ומשימות",
+"Commitments and tasks"
+],
+[
+"בקשות",
+"Requests"
+],
+[
+"הסר",
+"Remove"
+],
+[
+"כתוב שאלה",
+"Type a question"
+],
+[
+"מחפש…",
+"Searching…"
+],
+[
+"כותב סיכום…",
+"Writing a summary…"
+],
+[
+"סיכום",
+"Summary"
+],
+[
+"אין שיחות מסוכמות בתקופה הזאת",
+"No summarised conversations in this period"
+],
+[
+"גרסה",
+"Version"
+],
+[
+"זמינה",
+"available"
+],
+[
+"מותקנת עכשיו",
+"installed now"
+],
+[
+"מותקנת",
+"installed"
+],
+[
+"של שמע",
+"of Shema"
+],
+[
+". ההקלטות, ההגדרות והחיבור לטלפון נשמרים.",
+". Recordings, settings and the phone connection are kept."
+],
+[
+"להורדה ידנית ›",
+"Manual download ›"
+],
+[
+"העדכון בלחיצה עובד רק מהמסך של המחשב עצמו.",
+"One-click updating works only from the PC's own screen."
+],
+[
+"בהתקנה הזו העדכון ידני",
+"This installation updates manually"
+],
+[
+"מורידים את ShemaSetup.exe מ-shema.agmonp.com ומריצים אותו.",
+"download ShemaSetup.exe from shema.agmonp.com and run it."
+],
+[
+"לוקח דקה-שתיים. השרת נעצר ועולה מחדש לבד; אם משהו לא מצליח, הגרסה הקודמת חוזרת.",
+"Takes a minute or two. The server stops and restarts by itself; if something fails, the previous version comes back."
+],
+[
+"מעדכן…",
+"Updating…"
+],
+[
+"העדכון לא התחיל",
+"The update didn't start"
+],
+[
+"עדכן עכשיו",
+"Update now"
+],
+[
+"השרת מתחלף לגרסה החדשה…",
+"The server is switching to the new version…"
+],
+[
+"עודכן ✓",
+"Updated ✓"
+],
+[
+"שמע עודכן לגרסה",
+"Shema was updated to version"
+],
+[
+"נסה שוב",
+"Try again"
+],
+[
+"העדכון לא הצליח, והגרסה הקודמת חזרה. אפשר לנסות שוב או להוריד ידנית.",
+"The update didn't work, and the previous version is back. You can try again or download it manually."
+],
+[
+"זה לוקח יותר מהצפוי. אפשר לרענן את הדף בעוד כמה דקות.",
+"This is taking longer than expected. Refresh the page in a few minutes."
+],
+[
+"עדכון בלחיצה עובד רק בהתקנה הרגילה. אפשר להוריד את ShemaSetup.exe מ-shema.agmonp.com ולהריץ אותו.",
+"One-click updating works only in the normal installation. You can download ShemaSetup.exe from shema.agmonp.com and run it."
+],
+[
+"אין גרסה חדשה להתקנה",
+"No new version to install"
+],
+[
+"מוריד את הגרסה החדשה…",
+"Downloading the new version…"
+],
+[
+"מתקין… השרת יחזור לבד בעוד דקה-שתיים",
+"Installing… the server will be back by itself in a minute or two"
+],
+[
+"העדכון נכשל",
+"The update failed"
+],
+[
+"רקע",
+"Background"
+],
+[
+"גלגלת או צביטה = זום · גרירה = הזזה · לחיצה על שיחה פותחת אותה",
+"Wheel or pinch = zoom · drag = move · click a conversation to open it"
+],
+[
+"שורת השיחות: צבע = מצב הרוח בקול",
+"Conversations row: colour = mood in the voice"
+],
+[
+"שורת השיחות",
+"Conversations row"
+],
+[
+"צבע = מצב הרוח בקול",
+"colour = mood in the voice"
+],
+[
+"מספר על בלוק = כמה שיחות צמודות (לחיצה מתקרבת אליהן). שורות האנשים: מתי כל אחד דיבר.",
+"A number on a block = how many conversations sit together (click to zoom in). People rows: when each person spoke."
+],
+[
+"מספר על בלוק = כמה שיחות צמודות (לחיצה מתקרבת אליהן). שורות האנשים",
+"A number on a block = how many conversations sit together (click to zoom in). People rows"
+],
+[
+"מתי כל אחד דיבר.",
+"when each person spoke."
+],
+[
+"לחיצה פותחת את השיחה והניתוח",
+"Click to open the conversation and its analysis"
+],
+[
+"לחיצה מתקרבת",
+"Click to zoom in"
+],
+[
+"הקלד שם, או שם חדש…",
+"Type a name, or a new name…"
+],
+[
+"חיפוש בתמלול…",
+"Search the transcript…"
+],
+[
+"למשל: מה אמרנו על בית הספר?",
+"For example: what did we say about school?"
+],
+[
+"מה הצליל? (למשל: הפעמון שלנו)",
+"What's the sound? (for example: our doorbell)"
+],
+[
+"מה חיפשת? למשל: חוזה, רופא, המחיר שדיברנו עליו",
+"What are you looking for? For example: contract, doctor, the price we discussed"
+],
+[
+"שם הפגישה (לא חובה)",
+"Meeting name (optional)"
+],
+[
+"להציג את המסך בעברית",
+"להציג את המסך בעברית"
+],
+[
+"דיבור שלא זוהה מי אמר",
+"Speech with no identified speaker"
+],
+[
+"בוחרים משפט התחלה ומשפט סוף, ומקבלים סיכום וקובץ שמע של החלק הזה בלבד",
+"Pick a first and a last line, and get a summary and an audio file of just that part"
+],
+[
+"בוחרים משפט התחלה ומשפט סוף, ומקבלים סיכום של החלק הזה בלבד",
+"Pick a first and a last line, and get a summary of just that part"
+],
+[
+"הדיסק: תפוס / פנוי",
+"Disk: used / free"
+],
+[
+"הוסף לסט הזהב: מדידת איכות התמלול",
+"Add to the gold set: measuring transcription quality"
+],
+[
+"הקטע האחרון שהגיע מהטלפון",
+"The last chunk that came from the phone"
+],
+[
+"השמע את החלק",
+"Play the part"
+],
+[
+"השמע את השורה",
+"Play the line"
+],
+[
+"התקדמות",
+"Progress"
+],
+[
+"זום החוצה (−)",
+"Zoom out (−)"
+],
+[
+"זום פנימה (+)",
+"Zoom in (+)"
+],
+[
+"חיפוש בתמלול",
+"Search the transcript"
+],
+[
+"חתוך לפני",
+"Cut before"
+],
+[
+"כך נאמר בשיחה",
+"How it was said in the conversation"
+],
+[
+"כל שעות הפעילות",
+"All active hours"
+],
+[
+"כמה אנשים מדברים יחד או לא ברור: לא נלמד מזה ולא נשאל שוב",
+"Several people talking together, or unclear: nothing is learned from it and it won't be asked again"
+],
+[
+"לא החלטה / לא נאמר כך: הסר (אפשר לבטל)",
+"Not a decision / not said like that: remove (can be undone)"
+],
+[
+"לא נכון: הסר (אפשר לבטל)",
+"Wrong: remove (can be undone)"
+],
+[
+"לתקן את המילים שנאמרו, ואם רוצים להוסיף לסט הזהב",
+"Fix the words that were said, and add it to the gold set if you like"
+],
+[
+"מה נאמר בפועל",
+"What was actually said"
+],
+[
+"מההתחלה",
+"From the start"
+],
+[
+"מי אמר את החלק",
+"Who said the part"
+],
+[
+"נגן / השהה",
+"Play / pause"
+],
+[
+"נגן את המשפט",
+"Play the line"
+],
+[
+"נגן",
+"Play"
+],
+[
+"נמצא לפי משמעות דומה, לא לפי אותן מילים: כדאי לבדוק",
+"Found by similar meaning, not the same words: worth checking"
+],
+[
+"סגור (Esc)",
+"Close (Esc)"
+],
+[
+"סינון לפי אחראי",
+"Filter by owner"
+],
+[
+"סינון לפי מצב",
+"Filter by state"
+],
+[
+"סמן כבוצע",
+"Mark as done"
+],
+[
+"סמן שזה נעשה",
+"Mark that it was done"
+],
+[
+"פגישה מוקלטת",
+"Meeting being recorded"
+],
+[
+"פוצל מתוך שורה אחת · לחץ על השורה ← ⋯ עוד כדי לבטל",
+"Split from one line · click the line → ⋯ More to undo"
+],
+[
+"פתח את השיחה שממנה זה נלקח",
+"Open the conversation this came from"
+],
+[
+"ציר הזמן של היום",
+"Today's timeline"
+],
+[
+"ציר הזמן של",
+"Timeline of"
+],
+[
+"קובץ m4a: רק הקטעים שבהם דיברו. הפרקים בקובץ נקראים לפי השעה האמיתית בפגישה",
+"m4a file: only the parts with speech. The file's chapters are named by the real time in the meeting"
+],
+[
+"קובץ m4a: רק הקטעים שבהם דיברו. הפרקים בקובץ נקראים לפי השעה האמיתית בשיחה",
+"m4a file: only the parts with speech. The file's chapters are named by the real time in the conversation"
+],
+[
+"קפוץ לשורה בתמלול והשמע אותה",
+"Jump to the line in the transcript and play it"
+],
+[
+"שאלה",
+"Question"
+],
+[
+"שם הדובר",
+"Speaker name"
+],
+[
+"שמע Pro ב-Google Play",
+"Shema Pro on Google Play"
+],
+[
+"הצעה של המחשב: לאשר או לדחות ברשימה",
+"A suggestion from the PC: approve or reject it in the list"
+],
+[
+"תזכורת לטלפון, רק אם תבקש",
+"A reminder to the phone, only if you ask"
+],
+[
+"אין סט זהב, לכן מודלים לא נבדקו (הוסף משפטים מהמסך).",
+"No gold set, so models weren't checked (add lines from the screen)."
+],
+[
+"חזרנו לחיתוך הקודם.",
+"Went back to the previous cut."
+],
+[
+"אין מודל קודם לחזור אליו",
+"No previous model to go back to"
+],
+[
+"חזרנו למודל התמלול הקודם",
+"Went back to the previous transcription model"
+],
+[
+"יש מודל תמלול נוסף",
+"Another transcription model is available"
+],
+[
+"אפשר להתקין ולבדוק אותו מהמסך.",
+"You can install and test it from the screen."
+],
+[
+"עברנו למודל תמלול",
+"Switched to transcription model"
+],
+[
+"אפשר לחזור מהמסך.",
+"You can go back from the screen."
+],
+[
+"התמלול עבר לחיתוך משופר",
+"Transcription switched to the improved cut"
+],
+[
+"שגיאות מילים",
+"word errors"
+],
+[
+"במקום",
+"instead of"
+],
+[
+"המשפטים שבדקת.",
+"lines you checked."
+],
+[
+"החיתוך הנוכחי נשאר, השיפור לא הוכח על ההקלטות שלך.",
+"the current cut stays; the improvement wasn't proven on your recordings."
+],
+[
+"בקרוב",
+"soon"
+],
+[
+"בודק רישיון ומקום פנוי",
+"Checking the licence and free space"
+],
+[
+"אין חיבור ל-Hugging Face",
+"No connection to Hugging Face"
+],
+[
+"רישיון לא פתוח",
+"Licence isn't open"
+],
+[
+"לא מותקן",
+"not installed"
+],
+[
+"זה לא מודל CTranslate2 (אין model.bin)",
+"This isn't a CTranslate2 model (no model.bin)"
+],
+[
+"אין מספיק מקום: צריך",
+"Not enough space: needs"
+],
+[
+"פנוי",
+"free"
+],
+[
+"מוריד",
+"Downloading"
+],
+[
+"בודק שלמות קבצים",
+"Checking the files"
+],
+[
+"קבצים פגומים",
+"Damaged files"
+],
+[
+"הותקן ונבדק",
+"Installed and checked"
+],
+[
+"עברית",
+"עברית"
+],
+[
+"צריך לעדכן את שמע במחשב כדי לשתף קטע",
+"Update Shema on the PC to share a part"
+],
+[
+"המחשב לא זמין, נסה שוב",
+"The PC isn't available, try again"
+],
+[
+"שגיאת רכישה",
+"Purchase error"
+],
+[
+"שנה",
+"year"
+],
+[
+"נתוני המנוי עדיין בטעינה, אנא נסה שוב בעוד רגע",
+"Subscription details are still loading, please try again in a moment"
+],
+[
+"הטלפון הופעל מחדש",
+"The phone restarted"
+],
+[
+"הפעלה מחדש",
+"Restart"
+],
+[
+"שמע Pro כבוי",
+"Shema Pro is off"
+],
+[
+". הקש כדי להתחיל להקשיב.",
+". Tap to start listening."
+],
+[
+"שיחה עם",
+"Call with"
+],
+[
+"מספר לא ידוע",
+"Unknown number"
+],
+[
+"כנראה",
+"probably"
+],
+[
+"לפי השיחה",
+"from the call"
+],
+[
+"טוען מהמחשב…",
+"Loading from the PC…"
+],
+[
+"המחשב לא זמין. הצפייה בשיחה עובדת כשהטלפון ברשת הבית (או ב-Tailscale).",
+"The PC isn't available. Viewing a conversation works when the phone is on the home network (or on Tailscale)."
+],
+[
+"השיחה לא נמצאה.",
+"Conversation not found."
+],
+[
+"סיכום. הקש להרחבה",
+"Summary. Tap to expand"
+],
+[
+"שתף הקלטה",
+"Share recording"
+],
+[
+"שתף את הקלטת השיחה",
+"Share the conversation's recording"
+],
+[
+"בחר קטע מתוך השיחה: הקש על משפט ההתחלה ועל משפט הסוף",
+"Pick a part of the conversation: tap the first line and the last line"
+],
+[
+"רק הדיבור. כולל קולות של אחרים: ודא שהם מסכימים לפני ששולחים.",
+"Speech only. It includes other people's voices: make sure they agree before you send it."
+],
+[
+"ציר הזמן של השיחה",
+"The conversation's timeline"
+],
+[
+"שורות דוברים. צבוט להגדלה, גרור כדי לזוז, הקש על קטע כדי לשמוע אותו.",
+"Speaker rows. Pinch to zoom, drag to move, tap a stretch to hear it."
+],
+[
+"הקטן",
+"Zoom out"
+],
+[
+"הגדל",
+"Zoom in"
+],
+[
+"כל השיחה",
+"Whole conversation"
+],
+[
+"צבוט או גרור",
+"Pinch or drag"
+],
+[
+"→ הקודם",
+"← Previous"
+],
+[
+"המשפט הקודם של הדובר",
+"The speaker's previous line"
+],
+[
+"הבא ←",
+"Next →"
+],
+[
+"המשפט הבא של הדובר",
+"The speaker's next line"
+],
+[
+"אין תמלול בשיחה הזו.",
+"This conversation has no transcript."
+],
+[
+"אין עוד משפטים אחרי זה",
+"No more lines after this"
+],
+[
+"זה המשפט הראשון",
+"This is the first line"
+],
+[
+"מי זה? ✎",
+"Who is this? ✎"
+],
+[
+"הקש על השם",
+"Tap the name"
+],
+[
+"עריכה ושיתוף של השורה",
+"Edit and share the line"
+],
+[
+". הקש כדי לתקן",
+". Tap to fix"
+],
+[
+"בטל את הפיצול",
+"Undo the split"
+],
+[
+"סומן. לא יישאל שוב.",
+"Marked. It won't be asked again."
+],
+[
+"הפיצול בוטל",
+"Split undone"
+],
+[
+"המחשב לא זמין",
+"The PC isn't available"
+],
+[
+"זה אני",
+"This is me"
+],
+[
+". זיהיתי מחדש עוד",
+". Re-identified"
+],
+[
+"ציר הזמן",
+"Timeline"
+],
+[
+"המחשב לא זמין. ציר הזמן עובד כשהטלפון ברשת הבית (או ב-Tailscale).",
+"The PC isn't available. The timeline works when the phone is on the home network (or on Tailscale)."
+],
+[
+"עוד אין שיחות.",
+"No conversations yet."
+],
+[
+"טוען…",
+"Loading…"
+],
+[
+"שיחות. צבוט להגדלה, גרור כדי לזוז, הקש על שיחה כדי לפתוח.",
+"conversations. Pinch to zoom, drag to move, tap a conversation to open it."
+],
+[
+"צבע השיחה = מצב הרוח בקול (ירוק רגוע · כתום ביניים · אדום מתוח).",
+"Conversation colour = mood in the voice (green calm · orange in between · red tense)."
+],
+[
+"צבוט להגדלה, גרור כדי לזוז, הקש כדי לפתוח.",
+"Pinch to zoom, drag to move, tap to open."
+],
+[
+"השיחות",
+"Conversations"
+],
+[
+"בחירת שיחות למחיקה",
+"Pick conversations to delete"
+],
+[
+"שלום, זה הקול שלי. ככה שמע ילמד לזהות אותי בכל שיחה.",
+"Hello, this is my voice. This is how Shema learns to recognise me in every conversation."
+],
+[
+"הבוקר התעוררתי מוקדם, שתיתי קפה חם ויצאתי לסידורים. בדרך פגשתי שכן, ודיברנו קצת על מזג האוויר ועל החגים שמתקרבים.",
+"This morning I woke up early, had a hot coffee and went out to run errands. On the way I met a neighbour, and we talked a little about the weather and the coming holidays."
+],
+[
+"בערב כיף לי לבשל, לשמוע מוזיקה ולטייל בפארק ליד הבית. בסוף השבוע נסענו לים עם כל המשפחה",
+"In the evening I like to cook, listen to music and walk in the park near home. At the weekend we went to the beach with the whole family"
+],
+[
+"אכלנו ארוחה גדולה, צחקנו הרבה ותכננו את החופשה הבאה.",
+"we had a big meal, laughed a lot and planned the next holiday."
+],
+[
+"אחת, שתיים, שלוש, ארבע, חמש, שש, שבע, שמונה, תשע, עשר.",
+"One, two, three, four, five, six, seven, eight, nine, ten."
+],
+[
+"תן לשמע להכיר את הקול שלך",
+"Let Shema get to know your voice"
+],
+[
+"הקול שלך כבר נלמד ✓. אפשר לקרוא שוב כדי לחזק את הזיהוי (למשל אם הטלפון החליף מקום או כיסוי).",
+"Your voice is already learned ✓. You can read again to strengthen recognition (for example if the phone moved or got a new case)."
+],
+[
+"קרא את הטקסט בקול רם, בקצב רגיל, כ-25 שניות. ככה שמע יידע מתי אתה מדבר, וכל משפט שלך יופיע בשם שלך.",
+"Read the text aloud at a normal pace, about 25 seconds. That's how Shema knows when you're speaking, and every line of yours shows under your name."
+],
+[
+"התחל לקרוא (25 שניות",
+"Start reading (25 seconds"
+],
+[
+"דלג · התחל להקליט בלי זה",
+"Skip · start recording without it"
+],
+[
+"אם תדלג, שמע ילמד את הקול שלך מהשיחות: במסך \"מי זה?\" לחץ \"זה אני\" על משפט שלך.",
+"If you skip, Shema learns your voice from conversations: on the \"Who is this?\" screen, tap \"This is me\" on a line of yours."
+],
+[
+"אפשר גם בלי לקרוא: במסך \"מי זה?\" לחץ \"זה אני\" על משפט שלך, ושמע ילמד מזה.",
+"You can also skip reading: on the \"Who is this?\" screen, tap \"This is me\" on a line of yours, and Shema learns from it."
+],
+[
+"בסדר. שמע מקליט, וילמד את הקול שלך כשתסמן \"זה אני\" במסך \"מי זה?\"",
+"OK. Shema is recording, and will learn your voice when you mark \"This is me\" on the \"Who is this?\" screen"
+],
+[
+"קודם צריך להפעיל את שמע במסך הראשי",
+"First turn Shema on from the main screen"
+],
+[
+"בלי הרשאת מיקרופון אי אפשר ללמוד את הקול",
+"Without microphone permission the voice can't be learned"
+],
+[
+"קרא עכשיו בקול רם, מההתחלה. אם הטקסט נגמר, התחל אותו שוב.",
+"Read aloud now, from the start. If the text runs out, start it again."
+],
+[
+"סיימתי לקרוא",
+"I've finished reading"
+],
+[
+"מפעיל את המיקרופון…",
+"Starting the microphone…"
+],
+[
+"המיקרופון לא נפתח. נסה שוב.",
+"The microphone didn't open. Try again."
+],
+[
+"המיקרופון תפוס (שיחה או אפליקציה אחרת",
+"The microphone is busy (a call or another app"
+],
+[
+"שומע אותך",
+"Hearing you"
+],
+[
+"שנ׳ דיבור",
+"s of speech"
+],
+[
+"דבר בקול רם",
+"Speak aloud"
+],
+[
+"שמעתי רק",
+"I heard only"
+],
+[
+"שניות של דיבור. נסה שוב, בקול רם וקרוב לטלפון.",
+"seconds of speech. Try again, aloud and close to the phone."
+],
+[
+"תודה! ההקלטה נשלחת למחשב, והוא לומד ממנה את הקול שלך.",
+"Thanks! The recording is going to the PC, which learns your voice from it."
+],
+[
+"סגור · זה ימשיך לבד",
+"Close · it carries on by itself"
+],
+[
+"המחשב לא זמין כרגע",
+"The PC isn't available right now"
+],
+[
+"ההקלטה שמורה בטלפון ותישלח כשהמחשב יענה. אפשר לסגור.",
+"The recording is saved on the phone and will be sent when the PC answers. You can close this."
+],
+[
+"שולח למחשב…",
+"Sending to the PC…"
+],
+[
+"ממתינים בתור",
+"waiting in the queue"
+],
+[
+"המחשב עדיין לומד",
+"The PC is still learning"
+],
+[
+"אפשר לסגור. זה יסתיים לבד, והסטטוס יתעדכן בהגדרות.",
+"You can close this. It will finish by itself, and the status will update in Settings."
+],
+[
+"המחשב לומד את הקול שלך…",
+"The PC is learning your voice…"
+],
+[
+"בדרך כלל פחות מדקה",
+"Usually under a minute"
+],
+[
+"הקול שלך נלמד",
+"Your voice is learned"
+],
+[
+"מעכשיו המשפטים שלך יופיעו בשיחות בשם שלך. אם משפט שלך יופיע בלי שם, לחץ \"זה אני\" במסך \"מי זה?\" וזה ישתפר.",
+"From now on your lines will show in conversations under your name. If a line of yours shows without a name, tap \"This is me\" on the \"Who is this?\" screen and it will improve."
+],
+[
+"סיום",
+"Done"
+],
+[
+"ההקשבה נעצרה",
+"Listening stopped"
+],
+[
+"סיכומי פגישות",
+"Meeting summaries"
+],
+[
+"סיכום הפגישה מוכן",
+"The meeting summary is ready"
+],
+[
+"תמלול, סיכום ומשימות",
+"Transcript, summary and tasks"
+],
+[
+"שולח למחשב ואז נכבה",
+"Sending to the PC, then turning off"
+],
+[
+"מושתק עד",
+"Muted until"
+],
+[
+"אירוע פרטי ביומן",
+"Private calendar event"
+],
+[
+"מחוץ לבית",
+"Away from home"
+],
+[
+"מחוץ לבית: צריך ללמד את הקול שלך כדי להקליט בחוץ",
+"Away from home: teach your voice to record outside"
+],
+[
+"מחוץ לבית: עוד לא ידוע אם הקול שלך נלמד",
+"Away from home: not known yet whether your voice is learned"
+],
+[
+"סיכום יום",
+"Day summary"
+],
+[
+"סיכום היום מוכן",
+"The day summary is ready"
+],
+[
+"קולות ללמד",
+"Voices to teach"
+],
+[
+"ניסיון",
+"Trial"
+],
+[
+"התחל להקשיב",
+"Start listening"
+],
+[
+"חפש או שאל",
+"Search or ask"
+],
+[
+"השבוע",
+"This week"
+],
+[
+"השבוע רק התחיל",
+"the week has just started"
+],
+[
+"המחשב לא זמין עכשיו, ועוד אין ניתוח שמור. כשהמחשב יחזור, הניתוח יופיע כאן.",
+"The PC isn't available now, and there's no saved analysis yet. When the PC is back, the analysis will show here."
+],
+[
+"עוד לא שמעתי אותך מדבר",
+"I haven't heard you speak yet"
+],
+[
+"דיברת",
+"You spoke"
+],
+[
+"דק׳ ב",
+"min in"
+],
+[
+"מהדיבור",
+"of the speech"
+],
+[
+"רוב המשפטים ניטרליים",
+"Most lines are neutral"
+],
+[
+"משפטים חיוביים, אף לא אחד שלילי",
+"positive lines, not one negative"
+],
+[
+"חיובי פי",
+"positive, times"
+],
+[
+"מהשלילי",
+"the negative"
+],
+[
+"יותר שלילי מחיובי",
+"more negative than positive"
+],
+[
+"מול",
+"vs"
+],
+[
+"החלטות ומשימות",
+"Decisions and tasks"
+],
+[
+"לניתוח המלא ›",
+"Full analysis ›"
+],
+[
+"הוחלט",
+"Decided"
+],
+[
+"השיחות של היום יופיעו כאן כשהמחשב זמין.",
+"Today's conversations will show here when the PC is available."
+],
+[
+"עוד אין שיחות היום",
+"No conversations today yet"
+],
+[
+"שמע מקשיב. כל שיחה מופיעה כאן כמה דקות אחרי שהיא נגמרת: סיכום, מי דיבר ומה סוכם.",
+"Shema is listening. Each conversation shows here a few minutes after it ends: a summary, who spoke and what was agreed."
+],
+[
+"כל היום וציר הזמן ›",
+"The whole day and the timeline ›"
+],
+[
+"נמחק מהרשימה",
+"Deleted from the list"
+],
+[
+"בחר זמן…",
+"Pick a time…"
+],
+[
+"להזכיר לך?",
+"Remind you?"
+],
+[
+"אזכיר לך",
+"I'll remind you"
+],
+[
+"חיבור למחשב",
+"Connection to the PC"
+],
+[
+"כתובת מרחוק (Tailscale של המחשב",
+"Remote address (the PC's Tailscale"
+],
+[
+"שמור ובדוק חיבור",
+"Save and test the connection"
+],
+[
+"סרוק QR מהמחשב (חיבור מחדש או מחשב חדש",
+"Scan a QR from the PC (reconnect or a new PC"
+],
+[
+"שלח קישור למחשב",
+"Send a link to the PC"
+],
+[
+"הוראות התקנה",
+"Install instructions"
+],
+[
+"הטלפון הזה",
+"This phone"
+],
+[
+"טלפון אישי",
+"Personal phone"
+],
+[
+"טלפון בית",
+"Home phone"
+],
+[
+"שיחות טלפון",
+"Phone calls"
+],
+[
+"פתח את החייגן",
+"Open the dialer"
+],
+[
+"בחר תיקייה",
+"Pick a folder"
+],
+[
+"הקול שלי",
+"My voice"
+],
+[
+"ללמד את הקול שלי (25 שניות",
+"Teach my voice (25 seconds"
+],
+[
+"אזורים פרטיים · הוסף את המקום הנוכחי",
+"Private areas · add the current place"
+],
+[
+"מילים פרטיות ביומן",
+"Private calendar words"
+],
+[
+"הרשאות וסוללה",
+"Permissions and battery"
+],
+[
+"מנוי",
+"Subscription"
+],
+[
+"שמע Pro · מנוי וקוד מתנה",
+"Shema Pro · subscription and gift code"
+],
+[
+"מדיניות פרטיות",
+"Privacy policy"
+],
+[
+"כבה את שמע לגמרי",
+"Turn Shema off completely"
+],
+[
+"לכבות את שמע?",
+"Turn Shema off?"
+],
+[
+"שמע יפסיק להקשיב עד שתפעיל אותו שוב במסך הראשי. אם רצית רק הפסקה, עדיף \"השהה\".",
+"Shema will stop listening until you turn it on again from the main screen. If you only wanted a break, \"Pause\" is better."
+],
+[
+"כבה",
+"Turn off"
+],
+[
+"שלב",
+"Step"
+],
+[
+"ברוך הבא לשמע",
+"Welcome to Shema"
+],
+[
+"שמע מקשיב ברקע ושומר רק קטעים שיש בהם דיבור. ההקלטות נשלחות רק למחשב שלך בבית",
+"Shema listens in the background and keeps only stretches with speech. Recordings go only to your PC at home"
+],
+[
+"ושם הן מתומללות ומסוכמות. שום דבר לא עולה לענן.",
+"where they're transcribed and summarised. Nothing goes to the cloud."
+],
+[
+"לפני שמתחילים: ספר לאנשים סביבך שאתה מקליט.",
+"Before you start: tell the people around you that you're recording."
+],
+[
+"אתה אחראי לקבל את הסכמתם. אסור להקליט שיחה שאינך משתתף בה.",
+"You're responsible for getting their consent. Don't record a conversation you're not part of."
+],
+[
+"כל עוד שמע מקשיב מופיעה התראה קבועה. בכל רגע אפשר ללחוץ בה \"השהה\" או \"עצור\".",
+"While Shema listens, a notification stays on. At any moment you can tap \"Pause\" or \"Stop\" in it."
+],
+[
+"מסכים, בוא נתחיל",
+"I agree, let's start"
+],
+[
+"לא עכשיו",
+"Not now"
+],
+[
+"מדיניות הפרטיות",
+"The privacy policy"
+],
+[
+"מיקרופון והתראה",
+"Microphone and notification"
+],
+[
+"מיקרופון: כדי לשמוע שיחות. נשמרים רק קטעים עם דיבור, והם נשלחים רק למחשב שלך.",
+"Microphone: to hear conversations. Only stretches with speech are kept, and they go only to your PC."
+],
+[
+"התראה: כל עוד שמע מקשיב היא מופיעה, ומשם משהים בלחיצה אחת.",
+"Notification: it shows while Shema listens, and pausing from it takes one tap."
+],
+[
+"אפשר",
+"Allow"
+],
+[
+"להמשיך להקשיב",
+"Keep listening"
+],
+[
+"בלי זה, הטלפון סוגר את שמע אחרי זמן מה כדי לחסוך סוללה, וחלקים מהיום לא מוקלטים.",
+"Without this, the phone closes Shema after a while to save battery, and parts of the day aren't recorded."
+],
+[
+"במסך הבא בחר \"אפשר\".",
+"On the next screen choose \"Allow\"."
+],
+[
+"שמע מתמלל ומסכם במחשב שלך בבית. במחשב, פתח את מסך שמע ולחץ \"חבר טלפון\", ואז סרוק את הקוד.",
+"Shema transcribes and summarises on your PC at home. On the PC, open the Shema screen and click \"Connect a phone\", then scan the code."
+],
+[
+"סרוק QR מהמחשב",
+"Scan the QR from the PC"
+],
+[
+"עוד אין לי את התוכנה במחשב · שלח לי קישור",
+"I don't have the PC software yet · send me a link"
+],
+[
+"איך מתקינים?",
+"How do I install it?"
+],
+[
+"איזה טלפון זה?",
+"Which phone is this?"
+],
+[
+"טלפון אישי יוצא איתך ומקליט גם בחוץ. טלפון בית נשאר בבית ומקליט רק שם.",
+"A personal phone goes out with you and records outside too. A home phone stays at home and records only there."
+],
+[
+"טלפון אישי (שלי",
+"Personal phone (mine"
+],
+[
+"שמע ילמד את הקול שלך",
+"Shema will learn your voice"
+],
+[
+"קרא בקול טקסט קצר (25 שניות), וכל משפט שלך יופיע בשם שלך. אפשר גם אחר כך, מההגדרות.",
+"Read a short text aloud (25 seconds), and every line of yours shows under your name. You can also do it later, from Settings."
+],
+[
+"ללמד עכשיו",
+"Teach now"
+],
+[
+"אחר כך",
+"Later"
+],
+[
+"כבה ייבוא שיחות",
+"Turn off call import"
+],
+[
+"ייבא הקלטות שיחה אוטומטית",
+"Import call recordings automatically"
+],
+[
+"אנדרואיד לא נותן לאף אפליקציה לשמוע שיחת טלפון. אפשר להפעיל הקלטת שיחות בחייגן של הטלפון, ושמע ייקח כל הקלטה חדשה לניתוח במחשב (מי דיבר, תמלול, סיכום).",
+"Android doesn't let any app hear a phone call. You can turn on call recording in the phone's dialer, and Shema will take each new recording for analysis on the PC (who spoke, transcript, summary)."
+],
+[
+"חסרה הרשאה לקרוא קבצי שמע. לחץ שוב על הכפתור.",
+"Permission to read audio files is missing. Tap the button again."
+],
+[
+"פעיל · יובאו",
+"On · imported"
+],
+[
+"שיחות · אחרונה",
+"calls · latest"
+],
+[
+"פעיל · עוד לא נמצאה הקלטת שיחה. ודא שבחייגן מופעל \"הקלטת שיחות אוטומטית\" (הגדרות החייגן ← הקלטת שיחות).",
+"On · no call recording found yet. Make sure \"Automatic call recording\" is on in the dialer (dialer settings → Call recording)."
+],
+[
+"אם ההקלטות נשמרות בתיקייה אחרת, לחץ \"בחר תיקייה\".",
+"If recordings are saved in another folder, tap \"Pick a folder\"."
+],
+[
+"נמצאו",
+"Found"
+],
+[
+"הקלטות שיחה, נשלחות לניתוח",
+"call recordings, sent for analysis"
+],
+[
+"בחייגן: ⋮ ← הגדרות ← הקלטת שיחות ← הקלט את כל השיחות",
+"In the dialer: ⋮ → Settings → Call recording → Record all calls"
+],
+[
+"לא נפתח בוחר התיקיות",
+"The folder picker didn't open"
+],
+[
+"פעיל ✓",
+"On ✓"
+],
+[
+"פעיל 🎁",
+"On 🎁"
+],
+[
+"ניסיון · עוד",
+"Trial · left:"
+],
+[
+"שדרוג",
+"Upgrade"
+],
+[
+"מנוי: Pro פעיל",
+"Subscription: Pro active"
+],
+[
+"מנוי: ניסיון, עוד",
+"Subscription: trial, left:"
+],
+[
+"ימים · הירשם או קוד מתנה",
+"days · subscribe or use a gift code"
+],
+[
+"מנוי: שדרג ל-Pro · קוד מתנה",
+"Subscription: upgrade to Pro · gift code"
+],
+[
+"הזמן מישהו להתנסות בשמע",
+"Invite someone to try Shema"
+],
+[
+"שמע Pro פועל מקומית לחלוטין יחד עם המחשב שלך בבית — ללא ענן ובפרטיות מוחלטת.",
+"Shema Pro runs entirely locally with your PC at home — no cloud, fully private."
+],
+[
+"מה מקבלים במנוי Pro",
+"What you get with Pro"
+],
+[
+"תמלול עברית מדויק וללא הגבלת דקות",
+"Accurate Hebrew transcription with no minute limit"
+],
+[
+"סיכומי שיחות חכמים, משימות וציר זמן אישי",
+"Smart conversation summaries, tasks and a personal timeline"
+],
+[
+"זיהוי דוברים חכם ולימוד קולות",
+"Smart speaker recognition and voice teaching"
+],
+[
+"אפס ענן — כל המידע וההקלטות נשארים אצלך",
+"Zero cloud — all data and recordings stay with you"
+],
+[
+"מחיר מנוי שנתי",
+"Yearly subscription price"
+],
+[
+"/ שנה (פחות מ-₪8.5 לחודש). ניתן לבטל בכל עת דרך Google Play.",
+"/ year (under ₪8.5 a month). Cancel any time through Google Play."
+],
+[
+"תקופת הניסיון כבר פעילה: נשארו עוד",
+"Your trial is already on: days left:"
+],
+[
+"ימים. לא צריך לעשות כלום.",
+". Nothing to do."
+],
+[
+"אפשר להירשם עכשיו או בסוף הניסיון.",
+"You can subscribe now or at the end of the trial."
+],
+[
+"יש לי קוד מתנה",
+"I have a gift code"
+],
+[
+"רוצה שגם מישהו אחר יכיר את שמע? הזמן אותו להתנסות",
+"Want someone else to meet Shema too? Invite them to try it"
+],
+[
+"שמע Pro — זיכרון קולי אישי",
+"Shema Pro — a personal voice memory"
+],
+[
+"הירשם עכשיו",
+"Subscribe now"
+],
+[
+"הירשם ל-Pro",
+"Subscribe to Pro"
+],
+[
+"שחזר רכישות",
+"Restore purchases"
+],
+[
+"בודק מנוי קיים מול Google Play...",
+"Checking for an existing subscription with Google Play..."
+],
+[
+"1. שלח את קוד הטלפון שלך למי שנותן לך את המתנה",
+"1. Send your phone code to whoever is giving you the gift"
+],
+[
+"שלח את קוד הטלפון",
+"Send the phone code"
+],
+[
+"קוד הטלפון שלי בשמע Pro",
+"My phone code in Shema Pro"
+],
+[
+"2. קיבלת קוד מתנה? העתק את ההודעה והדבק אותה כאן",
+"2. Got a gift code? Copy the message and paste it here"
+],
+[
+"קוד מתנה",
+"Gift code"
+],
+[
+"הפעל",
+"Activate"
+],
+[
+"הקוד הזה נוצר לטלפון אחר. שלח את קוד הטלפון שלך",
+"This code was made for another phone. Send your phone code"
+],
+[
+"ובקש קוד חדש.",
+"and ask for a new code."
+],
+[
+"התוקף של הקוד הזה כבר עבר.",
+"This code has expired."
+],
+[
+"המתנה לטלפון הזה בוטלה.",
+"The gift for this phone was cancelled."
+],
+[
+"זה לא קוד מתנה תקין. ודא שהעתקת את כל ההודעה.",
+"This isn't a valid gift code. Make sure you copied the whole message."
+],
+[
+"ללא הגבלת זמן",
+"with no time limit"
+],
+[
+"שמע Pro פתוח!",
+"Shema Pro is unlocked!"
+],
+[
+"שמע Pro במתנה",
+"Shema Pro as a gift"
+],
+[
+"המתנה שייכת לטלפון הזה בלבד.",
+"The gift belongs to this phone only."
+],
+[
+"מעולה",
+"Great"
+],
+[
+"שתף את שמע",
+"Share Shema"
+],
+[
+"הורדת שמע למחשב (ללא ענן",
+"Download Shema for the PC (no cloud"
+],
+[
+"פותחים את הקישור במחשב Windows, לוחצים \"הורד את שמע למחשב\" ומפעילים את הקובץ שירד.",
+"Open the link on a Windows PC, click \"Download Shema for the PC\" and run the downloaded file."
+],
+[
+"כיצד לחבר את שמע למחשב ב-3 צעדים",
+"Connecting Shema to the PC in 3 steps"
+],
+[
+"1. שלח לעצמך את הקישור ופתח אותו במחשב Windows.",
+"1. Send yourself the link and open it on a Windows PC."
+],
+[
+"2. לחץ \"הורד את שמע למחשב\" והפעל את ShemaSetup.exe (ההתקנה מתקינה את מודלי ה-AI המקומיים).",
+"2. Click \"Download Shema for the PC\" and run ShemaSetup.exe (it installs the local AI models)."
+],
+[
+"3. בסיום יפתח מסך שמע בדפדפן. לחץ על 'חבר טלפון' וסרוק את קוד ה-QR עם האפליקציה הזו.",
+"3. When it's done, the Shema screen opens in the browser. Click 'Connect a phone' and scan the QR code with this app."
+],
+[
+"הכל עובד ברשת הביתית ללא שום שרת ענן!",
+"Everything works on the home network with no cloud server at all!"
+],
+[
+"התקנת תוכנת המחשב",
+"Installing the PC software"
+],
+[
+"הבנתי",
+"Got it"
+],
+[
+"שמע Pro מקליט ברקע קטעי דיבור בלבד כדי לתמלל, לזהות דוברים ולסכם את השיחות שלך.",
+"Shema Pro records only stretches of speech in the background to transcribe, identify speakers and summarise your conversations."
+],
+[
+"ההקלטות והעיבוד נעשים בטלפון ובמחשב האישי שלך בלבד.",
+"Recording and processing happen only on your phone and your own PC."
+],
+[
+"שום הקלטה, תמלול או מידע אישי אינם נשלחים לענן של שמע או לצד שלישי.",
+"No recording, transcript or personal information is sent to a Shema cloud or to any third party."
+],
+[
+"כל עוד שמע מקשיב מופיעה התראה קבועה, וממנה אפשר להשהות או לעצור.",
+"While Shema listens a notification stays on, and you can pause or stop from it."
+],
+[
+"אתה אחראי ליידע את האנשים סביבך ולקבל את הסכמתם. אסור להקליט שיחה שאינך משתתף בה.",
+"You're responsible for telling the people around you and getting their consent. Don't record a conversation you're not part of."
+],
+[
+"האם לאשר את הפעלת המיקרופון?",
+"Allow the microphone?"
+],
+[
+"האזנה לקולך והגנה על הפרטיות",
+"Listening to your voice, and protecting privacy"
+],
+[
+"אני מסכים/ה",
+"I agree"
+],
+[
+"שמע מקשיב ברקע ושומר רק קטעים שיש בהם דיבור. השקט והרעש נזרקים כבר בטלפון.",
+"Shema listens in the background and keeps only stretches with speech. Silence and noise are thrown away on the phone."
+],
+[
+"ההקלטות נשלחות רק למחשב שלך, בבית (או דרך Tailscale). שם הן מתומללות ומנותחות.",
+"Recordings go only to your PC, at home (or through Tailscale). That's where they're transcribed and analysed."
+],
+[
+"שום דבר לא עולה לענן, ואין לנו שרת.",
+"Nothing goes to the cloud, and we have no server."
+],
+[
+"לפני שמתחילים: ספר לבני הבית שאתה מקליט. הקלטה של שיחה שאינך משתתף בה עלולה להיות אסורה בחוק.",
+"Before you start: tell the people at home that you're recording. Recording a conversation you're not part of may be against the law."
+],
+[
+"אפשר תמיד: השהה, פרטי לשעה, אזורים פרטיים, או כבה.",
+"Always available: pause, private for an hour, private areas, or turn off."
+],
+[
+"ברוך הבא לשמע Pro",
+"Welcome to Shema Pro"
+],
+[
+"סרוק את ה-QR שבמסך שמע במחשב (📱 חבר טלפון",
+"Scan the QR on the Shema screen on the PC (📱 Connect a phone"
+],
+[
+"זה לא QR של שמע. פתח במחשב את המסך של שמע ← 📱 חבר טלפון.",
+"This isn't a Shema QR. On the PC open the Shema screen → 📱 Connect a phone."
+],
+[
+"לחבר את הטלפון למחשב הזה?",
+"Connect the phone to this PC?"
+],
+[
+"ההקלטות יישלחו רק אל",
+"Recordings will be sent only to"
+],
+[
+"חבר רק למחשב שלך.",
+"Connect only to your own PC."
+],
+[
+"חבר",
+"Connect"
+],
+[
+"מחובר. בודק את המחשב…",
+"Connected. Checking the PC…"
+],
+[
+"טלפון אישי: מקליט גם בחוץ",
+"Personal phone: records outside too"
+],
+[
+"טלפון בית: מקליט רק בבית",
+"Home phone: records only at home"
+],
+[
+"הוסף את המקום הנוכחי כאזור פרטי",
+"Add the current place as a private area"
+],
+[
+"יומן: מילים שמשתיקות",
+"Calendar: words that mute"
+],
+[
+"יומן: ההרשאה ניתנה ✓",
+"Calendar: permission given ✓"
+],
+[
+"יומן: לתת הרשאה",
+"Calendar: give permission"
+],
+[
+"המיקום עוד לא ידוע (צריך הרשאת מיקום והאזנה פעילה",
+"Location isn't known yet (needs location permission and listening on"
+],
+[
+"שם המקום (עבודה, רופא...",
+"Place name (work, doctor..."
+],
+[
+"אזור פרטי: אין הקלטה ברדיוס 150 מ׳",
+"Private area: no recording within 150 m"
+],
+[
+"אין אזורים פרטיים",
+"No private areas"
+],
+[
+"הקש כדי למחוק",
+"Tap to delete"
+],
+[
+"אירוע ביומן עם אחת המילים האלה = לא מקליט (מופרדות בפסיק",
+"A calendar event with one of these words = not recording (comma-separated"
+],
+[
+"ההקשבה כבויה, אין מה לסמן. הפעל קודם.",
+"Listening is off, there's nothing to mark. Turn it on first."
+],
+[
+"הרגע סומן. נשמרות",
+"Moment marked. Keeping"
+],
+[
+"דקות לפני ואחרי, והשיחה לא תימחק.",
+"minutes before and after, and the conversation won't be deleted."
+],
+[
+"בלי מיקרופון שמע לא יכול להקשיב",
+"Without the microphone Shema can't listen"
+],
+[
+"בלי מצלמה: הגדרות ← הזן ידנית את הכתובת והקוד מהמסך במחשב",
+"Without the camera: Settings → type the address and code from the PC screen"
+],
+[
+"התראות",
+"Notifications"
+],
+[
+"החרגה מחיסכון בסוללה",
+"Exempt from battery saving"
+],
+[
+"מיקום (רק לאזורים פרטיים ולזיהוי בית",
+"Location (only for private areas and recognising home"
+],
+[
+"עוד לא מחובר למחשב. בלי מחשב אין תמלול.",
+"Not connected to a PC yet. Without a PC there's no transcription."
+],
+[
+"אין הרשאת מיקרופון.",
+"No microphone permission."
+],
+[
+"הטלפון עלול לסגור את שמע כדי לחסוך סוללה, וחלק מהיום לא יוקלט.",
+"The phone may close Shema to save battery, and part of the day won't be recorded."
+],
+[
+"תקן",
+"Fix"
+],
+[
+"המחשב לא עונה.",
+"The PC isn't answering."
+],
+[
+"קטעים מחכים בטלפון ויישלחו כשיתחבר.",
+"chunks are waiting on the phone and will be sent when it connects."
+],
+[
+"מה לעשות",
+"What to do"
+],
+[
+"המחשב לא עונה",
+"The PC isn't answering"
+],
+[
+"ההקלטות שמורות בטלפון ולא ילכו לאיבוד.",
+"Recordings are saved on the phone and won't be lost."
+],
+[
+"ודא שהמחשב דלוק ושמע פועל בו.",
+"Make sure the PC is on and Shema is running on it."
+],
+[
+"בבית: הטלפון והמחשב באותה רשת Wi-Fi.",
+"At home: the phone and the PC are on the same Wi-Fi."
+],
+[
+"בחוץ: Tailscale פועל בטלפון ובמחשב.",
+"Outside: Tailscale is running on the phone and the PC."
+],
+[
+"המשך להקשיב",
+"Resume listening"
+],
+[
+"מחובר מרחוק",
+"Connected remotely"
+],
+[
+"נשלח למחשב",
+"Sent to the PC"
+],
+[
+"שע׳",
+"h"
+],
+[
+"מושהה · לא מקליט",
+"Paused · not recording"
+],
+[
+"שומע דיבור…",
+"Hearing speech…"
+],
+[
+"שום דבר לא מוקלט",
+"Nothing is recorded"
+],
+[
+"שום דבר לא מוקלט עד שתמשיך",
+"Nothing is recorded until you resume"
+],
+[
+"משפטים מחכים לשם",
+"lines waiting for a name"
+],
+[
+"היום נשלחו למחשב",
+"Sent to the PC today:"
+],
+[
+"דיבור",
+"speech"
+],
+[
+"לא מחובר. סרוק את ה-QR שבמסך שמע במחשב.",
+"Not connected. Scan the QR on the Shema screen on the PC."
+],
+[
+"מחובר למחשב ברשת הביתית",
+"Connected to the PC on the home network"
+],
+[
+"מחובר למחשב דרך Tailscale",
+"Connected to the PC through Tailscale"
+],
+[
+"המחשב עונה",
+"The PC answers"
+],
+[
+"קטעים ממתינים",
+"chunks waiting"
+],
+[
+"פרטים ›",
+"Details ›"
+],
+[
+"טלפון בית: מקליט רק ברשת הביתית",
+"Home phone: records only on the home network"
+],
+[
+"הקול שלך נלמד ✓",
+"Your voice is learned ✓"
+],
+[
+"דוגמאות",
+"examples"
+],
+[
+"מתחיל להכיר אותך",
+"Starting to know you"
+],
+[
+"לא חובה: שמע לומד את הקול שלך גם כשאתה מסמן \"זה אני\" במסך \"מי זה?\". קריאה קצרה (25 שניות) רק מאיצה את זה.",
+"Optional: Shema also learns your voice when you mark \"This is me\" on the \"Who is this?\" screen. A short reading (25 seconds) only speeds it up."
+],
+[
+"עוד לא ידוע (המחשב לא ענה עדיין",
+"Not known yet (the PC hasn't answered yet"
+],
+[
+"ללמד שוב",
+"Teach again"
+],
+[
+"קריאה קצרה (25 שניות) · לא חובה",
+"A short reading (25 seconds) · optional"
+],
+[
+"השבוע רק התחיל ועוד לא נשמע בו דיבור, לכן מוצג השבוע הקודם.",
+"The week has just started and no speech was heard yet, so last week is shown."
+],
+[
+"היום עוד לא נשמע דיבור, לכן מוצג היום הקודם.",
+"No speech was heard today yet, so the previous day is shown."
+],
+[
+"יום",
+"Day"
+],
+[
+"שבוע",
+"Week"
+],
+[
+"› הקודם",
+"‹ Previous"
+],
+[
+"הבא ‹",
+"Next ›"
+],
+[
+"אין עדיין ניתוח לתקופה הזו",
+"No analysis for this period yet"
+],
+[
+"צריך לחבר את שמע למחשב כדי לקבל ניתוח.",
+"Connect Shema to a PC to get an analysis."
+],
+[
+"המחשב לא זמין עכשיו, ואין ניתוח שמור לתקופה הזו. כשהמחשב יחזור, הניתוח יופיע כאן לבד.",
+"The PC isn't available now, and there's no saved analysis for this period. When the PC is back, the analysis will show here by itself."
+],
+[
+"לא נשמע דיבור בשבוע הזה",
+"No speech was heard this week"
+],
+[
+"לא נשמע דיבור ביום הזה",
+"No speech was heard on this day"
+],
+[
+"כששמע מקשיב, השיחות מנותחות במחשב ומופיעות כאן. אפשר לעבור לתקופה קודמת עם \"הקודם\".",
+"While Shema listens, conversations are analysed on the PC and show here. You can go to an earlier period with \"Previous\"."
+],
+[
+"פרטים נוספים (נושאים, משימות, פגישות) יופיעו אחרי עדכון של תוכנת שמע במחשב.",
+"More details (topics, tasks, meetings) will show after the Shema software on the PC is updated."
+],
+[
+"חדש",
+"New"
+],
+[
+"כמו קודם",
+"Same as before"
+],
+[
+"יותר ב",
+"more by"
+],
+[
+"פחות ב",
+"less by"
+],
+[
+"במספרים",
+"In numbers"
+],
+[
+"הוקלטו",
+"Recorded"
+],
+[
+"רגעים שסימנת",
+"Moments you marked"
+],
+[
+"משימות ובקשות",
+"Tasks and requests"
+],
+[
+"לעומת",
+"vs"
+],
+[
+"זמן הקלטה",
+"Recording time"
+],
+[
+"פעמים · קטעו אותך",
+"times · you were interrupted"
+],
+[
+"מצב רוח ואנרגיה לאורך השבוע",
+"Mood and energy through the week"
+],
+[
+"גובה = זמן שיחה · צבע = הטון בקולות (ירוק חיובי, אדום מתוח",
+"Height = talk time · colour = tone of the voices (green positive, red tense"
+],
+[
+"היום העמוס",
+"The busiest day"
+],
+[
+"האווירה ב",
+"The mood in"
+],
+[
+"איך דיברתי",
+"How I spoke"
+],
+[
+"מזמן הדיבור בשיחות שלך",
+"of the talk time in your conversations"
+],
+[
+"הטון של המשפטים ינותח במחשב בלילה.",
+"The tone of the lines will be analysed on the PC overnight."
+],
+[
+"משפטים חיוביים מול",
+"positive lines vs"
+],
+[
+"שליליים",
+"negative"
+],
+[
+"לפי גוטמן, בקשר טוב יש פי 5 משפטים חיוביים מהשליליים.",
+"According to Gottman, a good relationship has 5 times as many positive lines as negative ones."
+],
+[
+"שאלות",
+"Questions"
+],
+[
+"% מהמשפטים",
+"% of the lines"
+],
+[
+"הרמת קול",
+"Raised voice"
+],
+[
+"פעם",
+"time"
+],
+[
+"פעמים",
+"times"
+],
+[
+"הביטויים שלך",
+"Your phrases"
+],
+[
+"חיוביות ב",
+"Positivity in"
+],
+[
+"הימים האחרונים",
+"the last days"
+],
+[
+"השבועות האחרונים",
+"the last weeks"
+],
+[
+"נושאים מרכזיים",
+"Main topics"
+],
+[
+"דיברת הכי הרבה עם",
+"You talked most with"
+],
+[
+"חיובי",
+"positive"
+],
+[
+"השמות שעלו הכי הרבה",
+"Names that came up most"
+],
+[
+"פחות ▴",
+"Less ▴"
+],
+[
+"החלטות, משימות ומה שנשאר פתוח",
+"Decisions, tasks and what's still open"
+],
+[
+"שאלות פתוחות מפגישות",
+"Open questions from meetings"
+],
+[
+"רגעים וציטוטים",
+"Moments and quotes"
+],
+[
+"נגיעה פותחת את השיחה",
+"Tap to open the conversation"
+],
+[
+"רגעים",
+"Moments"
+],
+[
+"ניתוחים שמורים בטלפון",
+"Analyses saved on the phone"
+],
+[
+"השבוע שעבר",
+"Last week"
+],
+[
+"מוצג מידע שמור · עודכן לאחרונה",
+"Showing saved data · last updated"
+],
+[
+"הקלט פגישה חדשה",
+"Record a new meeting"
+],
+[
+"הסיכום בהכנה במחשב…",
+"The summary is being prepared on the PC…"
+],
+[
+"לא נשמע בה דיבור",
+"No speech was heard in it"
+],
+[
+"ממתין לסיכום מהמחשב",
+"Waiting for the summary from the PC"
+],
+[
+"פגישות קודמות",
+"Earlier meetings"
+],
+[
+"בחירת פגישות למחיקה",
+"Pick meetings to delete"
+],
+[
+"טוען את הפגישות…",
+"Loading the meetings…"
+],
+[
+"עוד אין פגישות",
+"No meetings yet"
+],
+[
+"פגישה שתקליט תופיע כאן עם כותרת ושורה על מה דיברו, אחרי שהמחשב יסכם אותה.",
+"A meeting you record will show here with a title and a line about what was discussed, once the PC has summarised it."
+],
+[
+"המחשב לא זמין עכשיו. כשיחזור, הפגישות יופיעו כאן.",
+"The PC isn't available now. When it's back, the meetings will show here."
+],
+[
+"‹ כל הפגישות",
+"‹ All meetings"
+],
+[
+"פגישה חדשה",
+"New meeting"
+],
+[
+"לחץ התחל כשהפגישה מתחילה, וסיים כשהיא נגמרת. המחשב מתמלל, ואחרי כמה דקות תקבל כאן סיכום, החלטות, משימות ותמלול מלא, מוכנים לשליחה.",
+"Tap Start when the meeting starts, and End when it's over. The PC transcribes, and a few minutes later you get a summary, decisions, tasks and a full transcript here, ready to send."
+],
+[
+"ההקלטה רצה גם מחוץ לבית וגם כשההקשבה מושתקת, עד שתלחץ סיים. ספר למשתתפים שהפגישה מוקלטת.",
+"Recording runs outside the home and while listening is muted too, until you tap End. Tell the participants the meeting is being recorded."
+],
+[
+"אם לא תיתן שם, שמע ייתן לפגישה כותרת קצרה לפי הסיכום.",
+"If you don't name it, Shema gives the meeting a short title from the summary."
+],
+[
+"בלי הרשאת מיקרופון אי אפשר להקליט",
+"Without microphone permission it can't record"
+],
+[
+"הפגישה מוקלטת",
+"The meeting is being recorded"
+],
+[
+"סיים פגישה וקבל סיכום",
+"End the meeting and get a summary"
+],
+[
+"אפשר לנעול את המסך ולצאת מהאפליקציה: ההקלטה ממשיכה. אפשר לסיים גם מההתראה בווילון.",
+"You can lock the screen and leave the app: recording carries on. You can also end it from the notification."
+],
+[
+"המיקרופון תפוס (שיחת טלפון?) · ממשיך כשיתפנה",
+"The microphone is busy (a phone call?) · it continues when free"
+],
+[
+"שומע דיבור ●",
+"Hearing speech ●"
+],
+[
+"מסיים…",
+"Ending…"
+],
+[
+"בודק…",
+"Checking…"
+],
+[
+"ההקלטות שמורות בטלפון",
+"The recordings are saved on the phone"
+],
+[
+"ממתינות). הן יישלחו כשהמחשב יענה, ותקבל התראה כשהסיכום מוכן. אפשר לסגור את המסך.",
+"waiting). They'll be sent when the PC answers, and you'll get a notification when the summary is ready. You can close this screen."
+],
+[
+"שולח את ההקלטות למחשב…",
+"Sending the recordings to the PC…"
+],
+[
+"ממתינות בטלפון",
+"waiting on the phone"
+],
+[
+"אין חיבור למחשב",
+"No connection to the PC"
+],
+[
+"מנסה שוב… (צריך להיות ברשת הבית או מחובר דרך Tailscale",
+"Trying again… (needs the home network or Tailscale"
+],
+[
+"ממתין למחשב…",
+"Waiting for the PC…"
+],
+[
+"לא נשמע דיבור בפגישה הזו",
+"No speech was heard in this meeting"
+],
+[
+"כותב סיכום ומשימות…",
+"Writing the summary and tasks…"
+],
+[
+"עוד רגע",
+"Just a moment"
+],
+[
+"מתמלל במחשב…",
+"Transcribing on the PC…"
+],
+[
+"שלח סיכום",
+"Send summary"
+],
+[
+"שלח עם תמלול",
+"Send with transcript"
+],
+[
+"רק הקטעים שבהם דיברו. הפרקים בקובץ נקראים לפי השעה בפגישה. ההקלטה כוללת קולות של אחרים: ודא שהם מסכימים לפני ששולחים.",
+"Only the parts with speech. The file's chapters are named by the time in the meeting. The recording includes other people's voices: make sure they agree before you send it."
+],
+[
+"המחשב לא הצליח לכתוב סיכום (מודל הסיכום לא זמין?). התמלול למטה שלם.",
+"The PC couldn't write a summary (is the summary model unavailable?). The transcript below is complete."
+],
+[
+"תמלול מלא",
+"Full transcript"
+],
+[
+"הסתר תמלול",
+"Hide transcript"
+],
+[
+"הצג תמלול",
+"Show transcript"
+],
+[
+"בחר קטע מתוך הפגישה: הקש על משפט ההתחלה ועל משפט הסוף",
+"Pick a part of the meeting: tap the first line and the last line"
+],
+[
+"סכם שוב",
+"Summarise again"
+],
+[
+"הסיכום והמשימות נכתבו אוטומטית מהתמלול. כדאי לעבור עליהם לפני שליחה.",
+"The summary and tasks were written automatically from the transcript. Look them over before you send."
+],
+[
+"סיכום פגישה",
+"Meeting summary"
+],
+[
+"שלח את סיכום הפגישה",
+"Send the meeting summary"
+],
+[
+"שתף את הקלטת הפגישה",
+"Share the meeting recording"
+],
+[
+"הסיכום והתמלול הועתקו",
+"Summary and transcript copied"
+],
+[
+"מבקש מהמחשב לסכם שוב…",
+"Asking the PC to summarise again…"
+],
+[
+"ההקלטה של השורה כבר לא שמורה",
+"This line's recording is no longer kept"
+],
+[
+"הנגינה נכשלה",
+"Playback failed"
+],
+[
+"המחשב לא זמין: המחיקה לא בוצעה",
+"The PC isn't available: nothing was deleted"
+],
+[
+"תשובה לא מובנת מהמחשב",
+"An answer from the PC that couldn't be read"
+],
+[
+"תזכורות שביקשת",
+"Reminders you asked for"
+],
+[
+"תזכורת שביקשת",
+"A reminder you asked for"
+],
+[
+"הזכר מחר",
+"Remind me tomorrow"
+],
+[
+"פתח את השיחה",
+"Open the conversation"
+],
+[
+"חיפוש ושאלות",
+"Search and questions"
+],
+[
+"הכל מחושב במחשב. כאן רק מציגים.",
+"Everything is worked out on the PC. This only shows it."
+],
+[
+"חפש בשיחות, או שאל שאלה",
+"Search the conversations, or ask a question"
+],
+[
+"המחשב לא זמין. החיפוש עובד כשהטלפון ברשת הבית והמחשב ער.",
+"The PC isn't available. Search works when the phone is on the home network and the PC is awake."
+],
+[
+"תשובה לא תקינה מהמחשב",
+"An invalid answer from the PC"
+],
+[
+"טוען שיחות…",
+"Loading conversations…"
+],
+[
+"מנסח תשובה מתוך השיחות… (עד חצי דקה",
+"Writing an answer from the conversations… (up to half a minute"
+],
+[
+"כותב סיכום… (עד חצי דקה",
+"Writing a summary… (up to half a minute"
+],
+[
+"תשובה",
+"Answer"
+],
+[
+"לא נמצאו שיחות בתקופה הזאת.",
+"No conversations found in this period."
+],
+[
+"מי דיבר…",
+"Who spoke…"
+],
+[
+"מי דיבר",
+"Who spoke"
+],
+[
+"נשמר, המחשב לא זמין",
+"Saved, the PC isn't available"
+],
+[
+"דק׳ מהתקופה הקודמת",
+"min from the previous period"
+],
+[
+"אין דיבור בתקופה הזאת.",
+"No speech in this period."
+],
+[
+"חיובי מהרגיל",
+"more positive than usual"
+],
+[
+"מתוח מהרגיל",
+"more tense than usual"
+],
+[
+"דק׳ מהקודם",
+"min vs before"
+],
+[
+"רגש בקול (רק כשהמודל בטוח",
+"Emotion in the voice (only when the model is sure"
+],
+[
+"% מהדיבור עוד לא זוהה לאדם. כל שם שתלמד משפר את כל השאר.",
+"% of the speech isn't matched to a person yet. Every name you teach improves the rest."
+],
+[
+"הרגשות והטון הם הערכה של מודל, לא קביעה. השוואה ל\"רגיל\" של אותו אדם חשובה יותר מהמספר עצמו.",
+"Emotions and tone are a model's estimate, not a verdict. The comparison with the same person's \"usual\" matters more than the number itself."
+],
+[
+"בטל את בחירת הקטע",
+"Cancel the part selection"
+],
+[
+"השמע את הקטע",
+"Play the part"
+],
+[
+"שתף את הקטע",
+"Share the part"
+],
+[
+"כולל קולות של אחרים: ודא שהם מסכימים לפני ששולחים.",
+"Includes other people's voices: make sure they agree before you send it."
+],
+[
+"5 שניות מוקדם יותר",
+"5 seconds earlier"
+],
+[
+"5 שניות מאוחר יותר",
+"5 seconds later"
+],
+[
+"בחר משפט של דיבור (לא קטע רקע",
+"Pick a spoken line (not a background stretch"
+],
+[
+"התחלה וסוף",
+"Start and end"
+],
+[
+"הסוף לא יכול לבוא לפני ההתחלה",
+"The end can't come before the start"
+],
+[
+"הקש על משפט ההתחלה",
+"Tap the first line"
+],
+[
+"עכשיו הקש על משפט הסוף",
+"Now tap the last line"
+],
+[
+"הקש על משפט כדי להזיז גבול",
+"Tap a line to move a bound"
+],
+[
+"ההקלטה של הקטע כבר לא שמורה",
+"The part's recording is no longer kept"
+],
+[
+"המחשב מסכם",
+"The PC is summarising"
+],
+[
+"משפטים… זה יכול לקחת דקה או שתיים.",
+"lines… this can take a minute or two."
+],
+[
+"המחשב לא זמין (או שצריך לעדכן בו את שמע). נסה שוב כשהטלפון ברשת הבית.",
+"The PC isn't available (or Shema on it needs updating). Try again when the phone is on the home network."
+],
+[
+"לא נשמר כסיכום של הפגישה",
+"Not saved as the meeting's summary"
+],
+[
+"לא נשמר כסיכום של השיחה",
+"Not saved as the conversation's summary"
+],
+[
+"נכתב אוטומטית מהתמלול של הקטע.",
+"Written automatically from the part's transcript."
+],
+[
+"נשלח לניתוח במחשב",
+"Sent for analysis on the PC"
+],
+[
+". יישלח כשתפעיל את שמע Pro",
+". It will be sent when you turn Shema Pro on"
+],
+[
+"לא הצלחתי לקרוא את הקובץ",
+"I couldn't read the file"
+],
+[
+"הלימוד עובד כשהטלפון ברשת הבית והמחשב ער.",
+"Teaching works when the phone is on the home network and the PC is awake."
+],
+[
+"נלמדו עכשיו",
+"learned just now"
+],
+[
+"ממתינים ללימוד",
+"waiting to be taught"
+],
+[
+"סיימת ללמד ✓",
+"Done teaching ✓"
+],
+[
+"אין עוד קולות שצריך ללמד כרגע. משפטים חדשים יופיעו כאן כשיהיו.",
+"No more voices to teach right now. New lines will show here."
+],
+[
+"ההקלטה כבר נמחקה?",
+"Was the recording already deleted?"
+],
+[
+"מנגן…",
+"Playing…"
+],
+[
+"שמע שוב",
+"Play again"
+],
+[
+". הקש לנסות שוב",
+". Tap to try again"
+],
+[
+"שומר ומעדכן…",
+"Saving and updating…"
+],
+[
+"סמן רגע",
+"Mark a moment"
+],
+[
+"הרגע סומן",
+"Moment marked"
+],
+[
+"ההקשבה כבויה",
+"Listening is off"
+],
+[
+"שמע מושהה",
+"Shema is paused"
+],
+[
+"השהה את שמע",
+"Pause Shema"
+],
+[
+"שלח לשמע Pro",
+"Send to Shema Pro"
+],
+[
+"פרטי עכשיו",
+"Private now"
+],
+[
+"תקלות והתראות",
+"Problems and alerts"
+],
+[
+"פרטי לשעה",
+"Private for an hour"
+],
+[
+"שמע: המיקרופון נתקע",
+"Shema: the microphone got stuck"
+],
+[
+"לא הגיע שמע שתי דקות. פותח את ההקלטה מחדש.",
+"No audio for two minutes. Restarting the recording."
+],
+[
+"המחשב לא זמין כבר",
+"The PC has been unavailable for"
+],
+[
+"MB) ממתינים בטלפון. הם יישלחו כשהמחשב יענה.",
+"MB) waiting on the phone. They'll be sent when the PC answers."
+],
+[
+"שולח למחשב",
+"Sending to the PC"
+],
+[
+"ייכבה בסיום",
+"turns off when done"
+],
+[
+"הקש כדי לראות · הסיכום יגיע אחרי שתסיים",
+"Tap to view · the summary comes after you finish"
+],
+[
+"נשמרות",
+"Keeping"
+],
+[
+"דקות לפני ואחרי",
+"minutes before and after"
+],
+[
+"ממתין לשליחה",
+"waiting to send"
+],
+[
+"קטעי דיבור",
+"speech chunks"
+],
+[
+"שם הפגישה (לא חובה",
+"Meeting name (optional"
+],
+[
+"גובה = זמן שיחה · צבע = הטון בקולות (ירוק חיובי, אדום מתוח)",
+"Height = talk time · colour = tone of the voices (green positive, red tense)"
+],
+[
+"☀ ערכת צבעים בהירה",
+"☀ Light colours"
+],
+[
+"🌙 ערכת צבעים כהה רכה",
+"🌙 Soft dark colours"
+]
+]

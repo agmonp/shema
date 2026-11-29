@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">שמע Pro</string>
+    <!-- names Android shows outside the app (share sheet, quick-settings tiles): they follow the phone's language (values-en) -->
+    <string name="share_label">שלח לשמע Pro</string>
+    <string name="tile_mark">סמן רגע</string>
+    <string name="tile_private">פרטי עכשיו</string>
     <string name="subscription_yearly_id">shema_pro_yearly</string>
     <!-- the landing page: the one place that links to the PC installer (ShemaSetup.exe) and the privacy policy -->
     <string name="desktop_download_url" translatable="false">https://shema.agmonp.com/</string>

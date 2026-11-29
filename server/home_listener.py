@@ -1843,8 +1843,17 @@ SUMMARY_TASK = f"""אתה מסכם שיחה שהוקלטה בבית. כתוב ב
  "moments": ["עד 3 משפטים בולטים, מצוטטים מילה במילה מהתמלול"]}}"""
 
 
+LANG_EN_NOTE = ("\n\nIMPORTANT: this household speaks English and reads Shema in English. Write every free-text value "
+                "in the JSON in English (topics, summaries, moods, descriptions, tasks, answers). Keep the JSON keys "
+                "exactly as given, keep values that must come from a fixed list exactly as listed, and quote spoken "
+                "words exactly as they were said.")
+
+
 def _ollama_json(system, user, num_ctx=8192, models=None):
     import ollama
+    import asr_models
+    if asr_models.lang_of(config()) == "en":         # 2026-11-29: the household's language decides the output's
+        system = system + LANG_EN_NOTE
     cl = ollama.Client(host=os.getenv("OLLAMA_HOST", "http://127.0.0.1:11434"), timeout=300)
     last = None
     first = SUMMARY_MODEL or config().get("summary_model") or "gemma3:4b"
@@ -3733,6 +3742,11 @@ def api(path, qs):
             return health(c)
         if path == "/home/api/asr":
             return asr_info()
+        if path == "/home/api/language":              # 2026-11-29: the household's language + whether its model is here
+            import asr_models
+            st = asr_models.status()
+            return {"language": st["language"], "primary": st["primary"], "ready": bool(st["installed"].get(st["primary"])),
+                    "install": st["install"], "gb": asr_models.KNOWN.get(st["primary"], {}).get("gb")}
         if path == "/home/api/asr_quality":
             return asr_quality_lists(c)
         if path == "/home/api/live":
@@ -3913,7 +3927,8 @@ class Handler(BaseHTTPRequestHandler):
                       "/home/api/privacy_set", "/home/api/gold", "/home/api/fix_text", "/home/api/asr_check", "/home/api/teach_skip",
                       "/home/api/asr_settings", "/home/api/asr_glossary", "/home/api/asr_rollback", "/home/api/asr_install",
                       "/home/api/asr_nominate", "/home/api/forget_phone", "/home/api/split", "/home/api/unsplit",
-                      "/home/api/pc_rec", "/home/api/decision", "/home/api/task_remind", "/home/api/delete_items", "/home/api/update"):
+                      "/home/api/pc_rec", "/home/api/decision", "/home/api/task_remind", "/home/api/delete_items", "/home/api/update",
+                      "/home/api/language"):
             phone_ok = u.path in ("/home/api/label", "/home/api/task", "/home/api/task_remind", "/home/api/delete_items", "/home/api/decision","/home/api/teach_skip", "/home/api/split", "/home/api/unsplit")       # teaching + task checking also from the paired phone
             if not (self._authed() if phone_ok else self._local()):
                 return self._send(403, {"error": "only from this PC" if not phone_ok else "bad token"})
@@ -3974,6 +3989,24 @@ class Handler(BaseHTTPRequestHandler):
                     if r.get("ok") and WORKER:
                         WORKER.reload = True
                     return self._send(200, r)
+                if u.path == "/home/api/language":           # the household's language: transcription + summaries
+                    import asr_models
+                    lg = str(b.get("language") or "")
+                    if lg not in asr_models.LANGS:
+                        return self._send(400, {"ok": False, "msg": "שפה לא מוכרת"})
+                    cfg = config()
+                    cfg["language"] = lg
+                    tmp = CONFIG.with_suffix(".tmp")
+                    tmp.write_text(json.dumps(cfg, indent=1, ensure_ascii=False), encoding="utf-8")
+                    tmp.replace(CONFIG)
+                    if WORKER:
+                        WORKER.reload = True                 # the next recording loads this language's model
+                    pri, _ = asr_models.models_for(cfg)
+                    started = None
+                    if not asr_models.local_path(pri):       # the user asked for this language: fetch its model now
+                        started = asr_models.install_async(pri)
+                    log(f"household language -> {lg} (model {pri}{', downloading' if started else ''})")
+                    return self._send(200, {"ok": True, "language": lg, "primary": pri, "downloading": bool(started)})
                 if u.path == "/home/api/asr_install":       # an explicit download: only the models this screen offers
                     import asr_models
                     m = str(b.get("model") or "")
@@ -4074,6 +4107,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, (PROJ / "ui" / "qrcode.js").read_bytes(), "text/javascript; charset=utf-8")
         if u.path == "/home/daytl.js":                     # the zoomable day timeline
             return self._send(200, (PROJ / "ui" / "daytl.js").read_bytes(), "text/javascript; charset=utf-8")
+        if u.path == "/home/i18n.js":                      # the screen in English (Hebrew stays the default)
+            return self._send(200, (PROJ / "ui" / "i18n.js").read_bytes(), "text/javascript; charset=utf-8")
         if u.path == "/home/app.apk":                      # install on the phone over the home Wi-Fi
             apk = apk_path()
             if not apk:

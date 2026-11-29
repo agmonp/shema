@@ -35,10 +35,10 @@ class EnrollActivity : Activity() {
     }
     private val ui = Handler(Looper.getMainLooper())
     private val col = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B"); val sage = Color.parseColor("#86BBA8")
-        val rose = Color.parseColor("#E48A7F"); val rec = Color.parseColor("#E5484D")
+        val bg = Pal.bg; val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val accentInk = Pal.accentInk; val sage = Pal.sage
+        val rose = Pal.rose; val rec = Color.parseColor("#E5484D")
     }
     private var dp = 1f
     private lateinit var body: LinearLayout
@@ -66,10 +66,11 @@ class EnrollActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
         first = intent?.getBooleanExtra("first", false) ?: false
         body = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setPadding(px(18), px(22), px(18), px(28))
         }
         setContentView(ScrollView(this).apply { setBackgroundColor(col.bg); addView(body) })
@@ -125,7 +126,7 @@ class EnrollActivity : Activity() {
 
     private fun skip() {
         Prefs.setFlag(this, "enroll_later")
-        Toast.makeText(this, "בסדר. שמע מקליט, וילמד את הקול שלך כשתסמן \"זה אני\" במסך \"מי זה?\"", Toast.LENGTH_LONG).show()
+        Lang.toast(this, "בסדר. שמע מקליט, וילמד את הקול שלך כשתסמן \"זה אני\" במסך \"מי זה?\"", Toast.LENGTH_LONG).show()
         finish()
     }
 
@@ -135,7 +136,7 @@ class EnrollActivity : Activity() {
         }
         if (!ListenService.on && !MainActivity.canRecord(this)) {
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
-            Toast.makeText(this, "קודם צריך להפעיל את שמע במסך הראשי", Toast.LENGTH_LONG).show()
+            Lang.toast(this, "קודם צריך להפעיל את שמע במסך הראשי", Toast.LENGTH_LONG).show()
             finish(); return
         }
         before = ListenService.enrolled
@@ -147,7 +148,7 @@ class EnrollActivity : Activity() {
 
     override fun onRequestPermissionsResult(rc: Int, perms: Array<out String>, res: IntArray) {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) begin()
-        else Toast.makeText(this, "בלי הרשאת מיקרופון אי אפשר ללמוד את הקול", Toast.LENGTH_LONG).show()
+        else Lang.toast(this, "בלי הרשאת מיקרופון אי אפשר ללמוד את הקול", Toast.LENGTH_LONG).show()
     }
 
     private fun showReading() {
@@ -168,7 +169,7 @@ class EnrollActivity : Activity() {
             val now = System.currentTimeMillis()
             if (until < beganAt + 1000) {                    // the service has not taken this reading yet
                 left.text = "${ListenService.ENROLL_SECONDS}"; heard.text = "מפעיל את המיקרופון…"
-                if (now - beganAt > 8000) { phase = "ready"; render(); Toast.makeText(this, "המיקרופון לא נפתח. נסה שוב.", Toast.LENGTH_LONG).show(); return }
+                if (now - beganAt > 8000) { phase = "ready"; render(); Lang.toast(this, "המיקרופון לא נפתח. נסה שוב.", Toast.LENGTH_LONG).show(); return }
                 ui.postDelayed({ tick() }, 200); return
             }
             if (until <= now) {

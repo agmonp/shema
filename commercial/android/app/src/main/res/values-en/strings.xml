@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English names Android shows outside the app, on a phone set to English. Inside the app the language is the
+     app's own choice (Settings, Lang.kt). -->
+<resources>
+    <string name="app_name">Shema Pro</string>
+    <string name="share_label">Send to Shema Pro</string>
+    <string name="tile_mark">Mark a moment</string>
+    <string name="tile_private">Private now</string>
+</resources>

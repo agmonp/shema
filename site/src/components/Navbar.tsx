@@ -22,8 +22,20 @@ export default function Navbar() {
           <span className="hairline hidden rounded-full px-2 py-px text-[10px] font-medium tracking-[.14em] text-bone/70 sm:inline">PRO</span>
         </a>
 
-        <div className={`transition-all duration-500 ${past ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
-          <DownloadButtons size="sm" className="!flex-nowrap !gap-2" />
+        <div className="flex items-center gap-2">
+          <div className={`transition-all duration-500 ${past ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
+            <DownloadButtons size="sm" className="!flex-nowrap !gap-2" />
+          </div>
+          {/* English page (en.html); ?lang=en remembers the choice, see the script at the top of index.html */}
+          <a
+            href="en.html?lang=en"
+            lang="en"
+            dir="ltr"
+            hrefLang="en"
+            className="hairline shrink-0 rounded-full px-3 py-1.5 text-[13px] font-medium text-bone/80 transition-colors hover:text-bone"
+          >
+            English
+          </a>
         </div>
       </nav>
     </header>

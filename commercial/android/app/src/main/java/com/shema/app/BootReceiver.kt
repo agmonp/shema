@@ -20,6 +20,7 @@ import android.os.SystemClock
  *  1.0.17-1.0.20 were flagged through Reminders.rearm (lambdas + a thread) and a MainActivity::class intent. */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
+        Lang.init(c)
         // alarms do not survive a restart / update: ReminderReceiver re-arms them
         val rearm = Intent(REARM).setComponent(ComponentName(c.packageName, "com.shema.app.ReminderReceiver"))
         c.getSystemService(AlarmManager::class.java).set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 60_000,
@@ -36,13 +37,13 @@ class BootReceiver : BroadcastReceiver() {
          *  code into MainActivity -> startForegroundService(ListenService) and flags it (1.0.17 / 1.0.18). */
         fun askToStart(c: Context, why: String = "הטלפון הופעל מחדש") {
             val nm = c.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-            nm.createNotificationChannel(NotificationChannel("restart", "הפעלה מחדש", NotificationManager.IMPORTANCE_HIGH))
+            nm.createNotificationChannel(NotificationChannel("restart", Lang.t("הפעלה מחדש"), NotificationManager.IMPORTANCE_HIGH))
             val launch = c.packageManager.getLaunchIntentForPackage(c.packageName) ?: return
             val open = PendingIntent.getActivity(c, 0, launch, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             nm.notify(2, Notification.Builder(c, "restart")
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("שמע Pro כבוי")
-                .setContentText("$why. הקש כדי להתחיל להקשיב.")
+                .setContentTitle(Lang.t("שמע Pro כבוי"))
+                .setContentText(Lang.t("$why. הקש כדי להתחיל להקשיב."))
                 .setContentIntent(open).setAutoCancel(true).build())
         }
     }

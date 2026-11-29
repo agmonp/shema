@@ -37,9 +37,9 @@ import kotlin.concurrent.thread
 class TeachActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private val col = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val accent = Color.parseColor("#EAA45E")
-        val accentInk = Color.parseColor("#1B130B"); val sage = Color.parseColor("#86BBA8"); val rose = Color.parseColor("#E48A7F")
+        val bg = Pal.bg; val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val accent = Pal.accent
+        val accentInk = Pal.accentInk; val sage = Pal.sage; val rose = Pal.rose
     }
     private var dp = 1f
     private lateinit var body: LinearLayout
@@ -68,9 +68,10 @@ class TeachActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
         body = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setPadding(px(18), px(22), px(18), px(28))
         }
         setContentView(ScrollView(this).apply { setBackgroundColor(col.bg); addView(body) })
@@ -183,9 +184,9 @@ class TeachActivity : Activity() {
         val more = button("⋯ עוד") { }
         more.setOnClickListener { v ->
             PopupMenu(this, v).apply {
-                menu.add(0, 1, 0, "📺 טלוויזיה / רדיו / שיר")
-                menu.add(0, 2, 1, "👥 כמה אנשים מדברים כאן")
-                menu.add(0, 3, 2, "❔ לא ניתן לזהות")
+                menu.add(0, 1, 0, Lang.t("📺 טלוויזיה / רדיו / שיר"))
+                menu.add(0, 2, 1, Lang.t("👥 כמה אנשים מדברים כאן"))
+                menu.add(0, 3, 2, Lang.t("❔ לא ניתן לזהות"))
                 setOnMenuItemClickListener { m ->
                     when (m.itemId) { 1 -> label(it, "__tv__", null); 2 -> skipAs(it, "multi"); else -> skipAs(it, "unclear") }
                     true

@@ -65,15 +65,15 @@ class TimelineView(ctx: Context) : View(ctx) {
     private val plotW get() = max(1f, plotR - plotL)
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2 * dp; color = Color.parseColor("#F4EDE5") }
-    private val grid = Paint().apply { color = Color.parseColor("#1CFFECD6"); strokeWidth = 1 * dp }
-    private val bgPaint = Paint().apply { color = Color.parseColor("#25201C") }
-    private val hatch = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#8C8FB3E0"); strokeWidth = 2 * dp; pathEffect = DashPathEffect(floatArrayOf(4 * dp, 3 * dp), 0f) }
+    private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2 * dp; color = Pal.ink }
+    private val grid = Paint().apply { color = Pal.line; strokeWidth = 1 * dp }
+    private val bgPaint = Paint().apply { color = Pal.surface2 }
+    private val hatch = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Pal.skyA; strokeWidth = 2 * dp; pathEffect = DashPathEffect(floatArrayOf(4 * dp, 3 * dp), 0f) }
     private val text = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 12 * dp; isFakeBoldText = true }
-    private val small = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 10.5f * dp; color = Color.parseColor("#958A7D") }
-    private val blockText = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11 * dp; color = Color.parseColor("#1B130B"); isFakeBoldText = true }
-    private val playPaint = Paint().apply { color = Color.parseColor("#E48A7F"); strokeWidth = 2 * dp }
-    private val edgePaint = Paint().apply { color = Color.parseColor("#EAA45E"); strokeWidth = 2 * dp }
+    private val small = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 10.5f * dp; color = Pal.faint }
+    private val blockText = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11 * dp; color = Pal.accentInk; isFakeBoldText = true }
+    private val playPaint = Paint().apply { color = Pal.rose; strokeWidth = 2 * dp }
+    private val edgePaint = Paint().apply { color = Pal.accent; strokeWidth = 2 * dp }
     private val r = RectF()
 
     fun setData(l: List<Lane>, s: List<Seg>, start: Double, end: Double, minSpanS: Double) {
@@ -121,7 +121,7 @@ class TimelineView(ctx: Context) : View(ctx) {
     override fun onDraw(c: Canvas) {
         val end = viewStart + viewSpan
         // plot background + grid
-        r.set(plotL, 0f, plotR, lanes.size * laneH); fill.color = Color.parseColor("#25201C")
+        r.set(plotL, 0f, plotR, lanes.size * laneH); fill.color = Pal.surface2
         c.drawRoundRect(r, 8 * dp, 8 * dp, bgPaint)
         val step = STEPS.firstOrNull { viewSpan / it <= max(3f, plotW / (64 * dp)) } ?: 10800.0
         var g = Math.ceil(viewStart / step) * step
@@ -136,7 +136,7 @@ class TimelineView(ctx: Context) : View(ctx) {
         range?.let { (a, b) ->                                 // the chosen part, under the blocks
             if (b >= viewStart && a <= end) {
                 val x0 = max(plotL, x(a)); val x1 = min(plotR, x(b))
-                fill.color = Color.parseColor("#2EEAA45E"); r.set(x0, 0f, max(x1, x0 + 1f), lanes.size * laneH); c.drawRect(r, fill)
+                fill.color = Pal.accentC; r.set(x0, 0f, max(x1, x0 + 1f), lanes.size * laneH); c.drawRect(r, fill)
                 if (a >= viewStart) c.drawLine(x(a), 0f, x(a), lanes.size * laneH, edgePaint)
                 if (b <= end && b > a) c.drawLine(x(b), 0f, x(b), lanes.size * laneH, edgePaint)
             }
@@ -146,7 +146,7 @@ class TimelineView(ctx: Context) : View(ctx) {
             val top = laneTop(i)
             if (i > 0) c.drawLine(plotL, top, plotR, top, grid)
             val dim = selLane >= 0 && selLane != i && ln.kind == SPEAKER
-            text.color = if (selLane == i) Color.parseColor("#F4EDE5") else ln.color
+            text.color = if (selLane == i) Pal.ink else ln.color
             text.alpha = if (dim) 110 else 255
             val lab = TextUtils.ellipsize(ln.label, text, labW - 10 * dp, TextUtils.TruncateAt.END).toString()
             c.drawText(lab, width - 4 * dp - text.measureText(lab), top + laneH / 2 + 4 * dp, text)

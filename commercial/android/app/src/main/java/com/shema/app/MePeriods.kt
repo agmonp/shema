@@ -41,7 +41,9 @@ object MePeriods {
     /** a date range keeps its order inside Hebrew text ("25/10–31/10", not "31/10–25/10") */
     fun ltr(s: String) = "⁦$s⁩"
 
-    fun heDay(d: LocalDate) = "יום " + listOf("שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון")[d.dayOfWeek.value - 1]
+    // (weekday names aren't in the dictionary: "שני" is also a first name)
+    fun heDay(d: LocalDate) = if (Lang.en) listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[d.dayOfWeek.value - 1]
+        else "יום " + listOf("שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת", "ראשון")[d.dayOfWeek.value - 1]
 
     /**
      * One saved period: {"kind","start","me2","period","me"} -- the PC's answers as they came (me2 = the owner's server

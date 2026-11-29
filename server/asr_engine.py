@@ -26,7 +26,7 @@ import numpy as np
 
 import asr_quality as Q
 import asr_segment as S
-from asr_models import PRIMARY, SECONDARY, Models, is_oom, log
+from asr_models import PRIMARY, SECONDARY, Models, is_oom, lang_of, log, models_for
 
 SR = 16000
 # Decoding knobs. The defaults are production; the environment overrides exist for asr_bench experiments only
@@ -53,9 +53,11 @@ def hallucination(text):
 def settings(cfg):
     a = dict(cfg.get("asr") or {})
     mode = a.get("mode") if a.get("mode") in MODES else "legacy"
+    pri, sec = models_for(cfg)                    # 2026-11-29: Hebrew -> ivrit-ai, English -> OpenAI's weights
     return {"mode": mode,
-            "primary": cfg.get("whisper_model") or PRIMARY,
-            "secondary": a.get("secondary_model") or SECONDARY,
+            "lang": lang_of(cfg),
+            "primary": pri,
+            "secondary": sec,
             "seg_name": a.get("segmentation") or "legacy",
             "seg": S.settings(a.get("segmentation"), a.get("seg")),
             "keep": a.get("keep_secondary") or "auto",
@@ -109,7 +111,7 @@ class Engine:
     def _decode(self, model_name, clip, prompt):
         m = self.models.get(model_name)
         segs, _ = m.transcribe(clip, vad_filter=False, beam_size=BEAM, word_timestamps=True,
-                               condition_on_previous_text=False, language="he", initial_prompt=prompt)
+                               condition_on_previous_text=False, language=self.st.get("lang", "he"), initial_prompt=prompt)
         return list(segs)          # the generator decodes lazily: materialise here so errors surface here
 
     def _read(self, model_name, audio, a0, b0, prompt, win):

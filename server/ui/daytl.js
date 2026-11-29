@@ -51,7 +51,10 @@ window.DayTL = (function () {
 .dtl-tip{position:fixed;z-index:20;pointer-events:none;background:var(--surface3);border:1px solid var(--line2,var(--line));border-radius:10px;padding:6px 10px;font-size:13px;max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.45);direction:rtl}
 .dtl-tip .t{color:var(--faint);font-size:12px;direction:ltr;unicode-bidi:isolate}
 .dtl-leg{color:var(--faint);font-size:12px;margin-top:6px}
-@media (max-width:640px){.dtl{--dtl-lab:58px}.dtl-hint{display:none}.dtl-labs{font-size:11px}}`;
+@media (max-width:640px){.dtl{--dtl-lab:58px}.dtl-hint{display:none}.dtl-labs{font-size:11px}}
+html[dir=ltr] .dtl{direction:ltr;--dtl-lab:96px}
+html[dir=ltr] .dtl-tip{direction:ltr}
+@media (max-width:640px){html[dir=ltr] .dtl{--dtl-lab:78px}}`;
   const STATE = {};
   const MIN_SPAN = 300;              // 5 minutes is the closest zoom
   const STEPS = [60, 300, 600, 900, 1800, 3600, 7200, 10800];
@@ -131,7 +134,7 @@ window.DayTL = (function () {
           ${sounds.length ? `<div class="sub" style="--h:${H.sd}px">צלילים</div>` : ''}</div>
         <div class="dtl-plot" tabindex="0" aria-label="ציר הזמן של היום"><div class="dtl-grid"></div><div class="dtl-lanes"></div></div></div>
       <div class="dtl-axis"></div>
-      <div class="dtl-leg">שורת השיחות: צבע = מצב הרוח בקול — <span style="color:var(--sage)">רגוע/חיובי</span> · <span style="color:var(--accent)">ביניים</span> · <span style="color:var(--rose)">מתוח</span>; מספר על בלוק = כמה שיחות צמודות (לחיצה מתקרבת אליהן). שורות האנשים: מתי כל אחד דיבר.</div></div>`;
+      <div class="dtl-leg">שורת השיחות: צבע = מצב הרוח בקול — <span style="color:var(--sage)">רגוע/חיובי</span> · <span style="color:var(--accent-tx)">ביניים</span> · <span style="color:var(--rose)">מתוח</span>; מספר על בלוק = כמה שיחות צמודות (לחיצה מתקרבת אליהן). שורות האנשים: מתי כל אחד דיבר.</div></div>`;
     const plot = el.querySelector('.dtl-plot'), lanesEl = el.querySelector('.dtl-lanes'), grid = el.querySelector('.dtl-grid'),
       axis = el.querySelector('.dtl-axis'), ov = el.querySelector('.dtl-ov'), rng = el.querySelector('.dtl-rng'),
       bIn = el.querySelector('[data-z=in]'), bOut = el.querySelector('[data-z=out]'), bAll = el.querySelector('[data-z=all]');

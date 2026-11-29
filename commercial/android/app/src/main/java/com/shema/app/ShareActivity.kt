@@ -18,6 +18,7 @@ import java.util.Locale
 class ShareActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         val uris = mutableListOf<Uri>()
         when (intent?.action) {
             Intent.ACTION_SEND -> (intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM))?.let { uris += it }
@@ -37,8 +38,8 @@ class ShareActivity : Activity() {
             n++
         } catch (e: Exception) { }
         if (n > 0) {
-            Toast.makeText(this, if (ListenService.on) "נשלח לניתוח במחשב ($n)" else "נשמר ($n). יישלח כשתפעיל את שמע Pro", Toast.LENGTH_LONG).show()
-        } else Toast.makeText(this, "לא הצלחתי לקרוא את הקובץ", Toast.LENGTH_LONG).show()
+            Lang.toast(this, if (ListenService.on) "נשלח לניתוח במחשב ($n)" else "נשמר ($n). יישלח כשתפעיל את שמע Pro", Toast.LENGTH_LONG).show()
+        } else Lang.toast(this, "לא הצלחתי לקרוא את הקובץ", Toast.LENGTH_LONG).show()
         finish()
     }
 }

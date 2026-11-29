@@ -8,7 +8,8 @@ import android.service.quicksettings.TileService
 class MarkTile : TileService() {
     override fun onStartListening() {
         qsTile?.apply {
-            label = "סמן רגע"
+            Lang.init(this@MarkTile)
+            label = Lang.t("סמן רגע")
             state = if (ListenService.on) Tile.STATE_INACTIVE else Tile.STATE_UNAVAILABLE
             updateTile()
         }
@@ -17,8 +18,8 @@ class MarkTile : TileService() {
     override fun onClick() {
         if (ListenService.on) {
             startService(Intent(this, ListenService::class.java).setAction(ListenService.ACTION_MARK))
-            android.widget.Toast.makeText(this, "⭐ הרגע סומן", android.widget.Toast.LENGTH_SHORT).show()
-        } else android.widget.Toast.makeText(this, "ההקשבה כבויה", android.widget.Toast.LENGTH_SHORT).show()
+            Lang.toast(this, "⭐ הרגע סומן", android.widget.Toast.LENGTH_SHORT).show()
+        } else Lang.toast(this, "ההקשבה כבויה", android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -26,7 +27,8 @@ class MarkTile : TileService() {
 class PrivateTile : TileService() {
     override fun onStartListening() {
         qsTile?.apply {
-            label = if (ListenService.pausedNow) "שמע מושהה" else "השהה את שמע"
+            Lang.init(this@PrivateTile)
+            label = Lang.t(if (ListenService.pausedNow) "שמע מושהה" else "השהה את שמע")
             state = when { !ListenService.on -> Tile.STATE_UNAVAILABLE; ListenService.pausedNow -> Tile.STATE_ACTIVE; else -> Tile.STATE_INACTIVE }
             updateTile()
         }
@@ -38,7 +40,7 @@ class PrivateTile : TileService() {
         startService(Intent(this, ListenService::class.java).setAction(ListenService.ACTION_TOGGLE))
         qsTile?.apply {
             state = if (nowPaused) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-            label = if (nowPaused) "שמע מושהה" else "השהה את שמע"
+            label = Lang.t(if (nowPaused) "שמע מושהה" else "השהה את שמע")
             updateTile()
         }
     }

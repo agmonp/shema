@@ -49,7 +49,11 @@ def asr_prompt(cfg=None):
     """Recurring words (names, professional terms; the user edits "asr_terms" in config.json) nudge
     Whisper toward the right spelling, in Hebrew or in Latin letters."""
     import asr_correct
-    terms = asr_correct.prompt_terms(cfg or home_config())    # asr_terms + glossary terms (asr_correct.py)
+    import asr_models
+    cfg = cfg or home_config()
+    terms = asr_correct.prompt_terms(cfg)    # asr_terms + glossary terms (asr_correct.py)
+    if asr_models.lang_of(cfg) == "en":      # a Hebrew word in the hint pulls an English decoder toward Hebrew
+        terms = [t for t in terms if not any("֐" <= ch <= "׿" for ch in t)]
     return ", ".join(terms[:60]) if terms else None      # no header word: "מונחים:" leaked into the transcript (test 2026-10-09)
 SOUND_KEEP = {  # AudioSet label -> our tag (home life)
     "Laughter": "צחוק", "Baby laughter": "צחוק", "Giggle": "צחוק", "Chuckle, chortle": "צחוק",
@@ -129,7 +133,7 @@ class Brain:
         conditioning on the previous text carries the confusion forward. asr_engine.py does the work (the benchmark
         runs the same code); self.asr.trace keeps which model read which window and what looked suspicious."""
         words, _ = self.asr.transcribe(audio, prompt=asr_prompt(), raw=raw)
-        return words, "he"
+        return words, self.asr.st.get("lang", "he")
 
     def voice_vec(self, wave):
         e = [self.VE.embed(self.ex[k], wave) for k in ("eres2netv2", "titanet")]
@@ -214,9 +218,11 @@ def media_of(B, audio, c, away=False):
     # Only strong evidence counts:
     if voice >= 0.5:
         return None                  # close to a known voice
-    if latin >= 0.6 and not away:
+    he_home = (getattr(getattr(B, "asr", None), "st", None) or {}).get("lang", "he") == "he"
+    if latin >= 0.6 and not away and he_home:
         return "טלוויזיה"            # Whisper wrote English words: English speech = a show in this home
-                                     # (away from home English is people, so the rule is off)
+                                     # (away from home English is people, so the rule is off; and in an English
+                                     # household English is the family itself)
     if sing >= 0.3 and music >= 0.4:
         return "שיר"
     if tv >= 0.4 and voice < 0.35:

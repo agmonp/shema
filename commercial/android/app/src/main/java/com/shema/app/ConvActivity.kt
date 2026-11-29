@@ -36,10 +36,10 @@ import kotlin.concurrent.thread
 class ConvActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private val col = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B"); val rose = Color.parseColor("#E48A7F")
-        val sky = Color.parseColor("#8FB3E0"); val unk = Color.parseColor("#6F665C")
+        val bg = Pal.bg; val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val accentInk = Pal.accentInk; val rose = Pal.rose
+        val sky = Pal.sky; val unk = Pal.unk
     }
     private val palette = listOf("#EAA45E", "#86BBA8", "#8FB3E0", "#E48A7F", "#C9A3E6", "#D8C37A").map { Color.parseColor(it) }
     // 2026-10-20 review: the sure cases (the voice, or you said so) need no tag on every line; only the guesses say so
@@ -71,7 +71,7 @@ class ConvActivity : Activity() {
         text = t; textSize = size; setTextColor(color); if (bold) typeface = Typeface.DEFAULT_BOLD }
     private fun chip(t: String, onClick: () -> Unit) = TextView(this).apply {
         text = t; textSize = 13f; setTextColor(col.ink); gravity = Gravity.CENTER
-        background = round(col.surface2, 14, Color.parseColor("#33FFECD6")); setPadding(px(12), px(7), px(12), px(7))
+        background = round(col.surface2, 14, Pal.line2); setPadding(px(12), px(7), px(12), px(7))
         minHeight = px(36); isClickable = true; setOnClickListener { onClick() }
     }
     private fun sod(iso: String): Double = try {
@@ -84,6 +84,7 @@ class ConvActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
         convId = intent.getIntExtra("id", 0); startAt = intent.getDoubleExtra("at", -1.0)
         seg = Segment(this, "conv", convId.toString(), { lines }, { hasAudio }, {
@@ -94,7 +95,7 @@ class ConvActivity : Activity() {
         intent.getIntExtra("notif", 0).takeIf { it != 0 }?.let {           // opened from a reminder's button: it is read
             (getSystemService(NOTIFICATION_SERVICE) as android.app.NotificationManager).cancel(it) }
         root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setBackgroundColor(col.bg); setPadding(px(14), px(16), px(14), 0)
         }
         setContentView(root)
@@ -106,7 +107,7 @@ class ConvActivity : Activity() {
     override fun onDestroy() { seg.stop(); clip.stop(); ui.removeCallbacksAndMessages(null); super.onDestroy() }
 
     private fun paintSegChip() = segChip?.let { c ->
-        c.background = round(if (seg.active) col.surface else col.surface2, 14, if (seg.active) col.accent else Color.parseColor("#33FFECD6"))
+        c.background = round(if (seg.active) col.surface else col.surface2, 14, if (seg.active) col.accent else Pal.line2)
         c.setTextColor(if (seg.active) col.accent else col.ink)
     }
 
@@ -144,7 +145,7 @@ class ConvActivity : Activity() {
 
         // header
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
-        top.addView(text("→", 24f, col.dim).apply { contentDescription = "חזרה"; setPadding(px(4), 0, px(12), 0); isClickable = true; setOnClickListener { finish() } })
+        top.addView(text(Lang.back, 24f, col.dim).apply { contentDescription = "חזרה"; setPadding(px(4), 0, px(12), 0); isClickable = true; setOnClickListener { finish() } })
         val st = conv.optString("start"); val en = conv.optString("end")
         val head = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         head.addView(text(conv.optString("topic").takeIf { it.isNotBlank() && it != "null" } ?: "שיחה", 18f, bold = true).apply { maxLines = 2 })
@@ -203,7 +204,7 @@ class ConvActivity : Activity() {
         root.addView(tl)
 
         // speakers: tap = stand out in both; ‹ › jump between that speaker's lines
-        chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_RTL }
+        chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; layoutDirection = Lang.dir }
         for ((i, k) in laneNames.withIndex()) {
             val mins = if (k == "~") "" else " · ${((talk[k] ?: 0.0) / 60).let { if (it >= 1) "%.0f דק׳".format(it) else "%.0f שנ׳".format(it * 60) }}"
             chips.addView(chip((if (k == "?") "לא מזוהה" else if (k == "~") "📺 רקע" else k.split(" ")[0]) + mins) { toggleLane(i) }.apply {
@@ -255,7 +256,7 @@ class ConvActivity : Activity() {
         tl.selLane = if (tl.selLane == li) -1 else li
         for (i in 0 until chips.childCount) (chips.getChildAt(i) as? TextView)?.let { c ->
             val on = c.tag == tl.selLane
-            c.background = round(if (on) col.surface else col.surface2, 14, if (on) col.accent else Color.parseColor("#33FFECD6"))
+            c.background = round(if (on) col.surface else col.surface2, 14, if (on) col.accent else Pal.line2)
         }
         jumpRow.visibility = if (tl.selLane >= 0) View.VISIBLE else View.GONE
         rows.notifyDataSetChanged()
@@ -268,7 +269,7 @@ class ConvActivity : Activity() {
         var i = from + dir
         while (i in lines.indices && (li >= 0 && laneOf[keyOf(lines[i])] != li)) i += dir
         if (i in lines.indices) select(i, play = true, scrollList = true)
-        else Toast.makeText(this, if (dir > 0) "אין עוד משפטים אחרי זה" else "זה המשפט הראשון", Toast.LENGTH_SHORT).show()
+        else Lang.toast(this, if (dir > 0) "אין עוד משפטים אחרי זה" else "זה המשפט הראשון", Toast.LENGTH_SHORT).show()
     }
 
     private val tick = object : Runnable {
@@ -294,7 +295,7 @@ class ConvActivity : Activity() {
                 playState = s
                 rows.notifyDataSetChanged()
                 if (s == "playing") { ui.removeCallbacks(tick); ui.post(tick) }
-                if (s != "loading" && s != "playing" && s != "done") Toast.makeText(this, s, Toast.LENGTH_SHORT).show()
+                if (s != "loading" && s != "playing" && s != "done") Lang.toast(this, s, Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -307,7 +308,7 @@ class ConvActivity : Activity() {
         override fun getItemId(p: Int) = p.toLong()
         override fun getView(p: Int, v: View?, parent: ViewGroup?): View {
             val row = (v as? LinearLayout) ?: LinearLayout(this@ConvActivity).apply {
-                orientation = LinearLayout.HORIZONTAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+                orientation = LinearLayout.HORIZONTAL; layoutDirection = Lang.dir
                 setPadding(px(8), px(8), px(8), px(8)); minimumHeight = px(48)
                 addView(LinearLayout(this@ConvActivity).apply { orientation = LinearLayout.VERTICAL
                     addView(text("", 14f, bold = true)); addView(text("", 11f, col.faint)) }, LinearLayout.LayoutParams(px(84), ViewGroup.LayoutParams.WRAP_CONTENT))
@@ -315,7 +316,7 @@ class ConvActivity : Activity() {
                     addView(LinearLayout(this@ConvActivity).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
                         addView(text("", 11f, col.faint).apply { textDirection = View.TEXT_DIRECTION_LTR })
                         addView(text("⋯", 11f, col.dim).apply {           // edit who said it / share this line
-                            background = round(Color.TRANSPARENT, 6, Color.parseColor("#33FFECD6")); setPadding(px(6), 0, px(6), 0)
+                            background = round(Color.TRANSPARENT, 6, Pal.line2); setPadding(px(6), 0, px(6), 0)
                             gravity = Gravity.CENTER; minWidth = px(30); minHeight = px(22) },
                             LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = px(6) })
                         addView(View(this@ConvActivity), LinearLayout.LayoutParams(0, 1, 1f))
@@ -344,8 +345,8 @@ class ConvActivity : Activity() {
             val dim = tl.selLane >= 0 && laneOf[k] != tl.selLane
             row.alpha = if (dim) 0.45f else 1f
             row.background = when (mk) {
-                Segment.START, Segment.END, Segment.BOTH -> round(Color.parseColor("#29EAA45E"), 10, col.accent)
-                Segment.IN -> round(Color.parseColor("#1AEAA45E"), 10)
+                Segment.START, Segment.END, Segment.BOTH -> round(Pal.accentA, 10, col.accent)
+                Segment.IN -> round(Pal.accentB, 10)
                 else -> if (p == sel && !seg.active) round(col.surface, 10, col.accent) else null
             }
             return row
@@ -357,7 +358,7 @@ class ConvActivity : Activity() {
         if (p !in lines.indices) return
         val u = lines[p]
         select(p, play = true, scrollList = false)
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(20), px(8), px(20), 0); layoutDirection = View.LAYOUT_DIRECTION_RTL }
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(20), px(8), px(20), 0); layoutDirection = Lang.dir }
         box.addView(text("״${u.optString("text").take(200)}״", 15f))
         val cands = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, px(8), 0, 0) }
         box.addView(cands)
@@ -388,24 +389,24 @@ class ConvActivity : Activity() {
         }
         field.setOnItemClickListener { _, _, _, _ -> typed() }
         field.setOnEditorActionListener { _, a, _ -> if (a == EditorInfo.IME_ACTION_DONE) { typed(); true } else false }
-        d = AlertDialog.Builder(this).setTitle("מי אמר את זה?").setView(box)
+        d = LDialog(this).setTitle("מי אמר את זה?").setView(box)
             .setPositiveButton("שמור", null).setNeutralButton("⋯ עוד", null).setNegativeButton("סגור", null).show()
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener { typed() }
         var splitOf = u.optInt("split_of")
         d.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { v ->
             PopupMenu(this, v).apply {
-                menu.add(0, 1, 0, if (mediaOf(u) != null) "🗣 זה לא ${mediaOf(u)}: מישהו מדבר" else "📺 טלוויזיה / רדיו / שיר")
-                menu.add(0, 2, 1, "👥 כמה אנשים מדברים כאן")
-                menu.add(0, 3, 2, "❔ לא ניתן לזהות")
-                if (splitOf > 0) menu.add(0, 4, 3, "↺ בטל את הפיצול")
+                menu.add(0, 1, 0, Lang.t(if (mediaOf(u) != null) "🗣 זה לא ${mediaOf(u)}: מישהו מדבר" else "📺 טלוויזיה / רדיו / שיר"))
+                menu.add(0, 2, 1, Lang.t("👥 כמה אנשים מדברים כאן"))
+                menu.add(0, 3, 2, Lang.t("❔ לא ניתן לזהות"))
+                if (splitOf > 0) menu.add(0, 4, 3, Lang.t("↺ בטל את הפיצול"))
                 setOnMenuItemClickListener { m ->
                     d.dismiss()
                     when (m.itemId) {
                         1 -> label(u, JSONObject().put("speaker", if (mediaOf(u) != null) "__person__" else "__tv__"))
                         2, 3 -> thread { Net.call(this@ConvActivity, "POST", "/home/api/teach_skip", JSONObject().put("utt_id", u.getInt("id")).put("reason", if (m.itemId == 2) "multi" else "unclear")) }
-                            .also { Toast.makeText(this@ConvActivity, "סומן. לא יישאל שוב.", Toast.LENGTH_SHORT).show() }
+                            .also { Lang.toast(this@ConvActivity, "סומן. לא יישאל שוב.", Toast.LENGTH_SHORT).show() }
                         4 -> thread { val r = Net.call(this@ConvActivity, "POST", "/home/api/unsplit", JSONObject().put("utt_id", u.getInt("id")))
-                            ui.post { Toast.makeText(this@ConvActivity, if (r != null) "הפיצול בוטל" else "המחשב לא זמין", Toast.LENGTH_SHORT).show(); load(true) } }
+                            ui.post { Lang.toast(this@ConvActivity, if (r != null) "הפיצול בוטל" else "המחשב לא זמין", Toast.LENGTH_SHORT).show(); load(true) } }
                     }
                     true
                 }
@@ -439,14 +440,14 @@ class ConvActivity : Activity() {
 
     private fun label(u: JSONObject, body: JSONObject) {
         body.put("utt_id", u.getInt("id"))
-        Toast.makeText(this, "שומר…", Toast.LENGTH_SHORT).show()
+        Lang.toast(this, "שומר…", Toast.LENGTH_SHORT).show()
         thread {
             val r = Net.call(this, "POST", "/home/api/label", body, 120000)?.let { try { JSONObject(it) } catch (e: Exception) { null } }
             ui.post {
                 if (isDestroyed) return@post
-                if (r == null || !r.optBoolean("ok")) { Toast.makeText(this, "לא נשמר: ${r?.optString("msg") ?: "המחשב לא זמין"}", Toast.LENGTH_LONG).show(); return@post }
+                if (r == null || !r.optBoolean("ok")) { Lang.toast(this, "לא נשמר: ${r?.optString("msg") ?: "המחשב לא זמין"}", Toast.LENGTH_LONG).show(); return@post }
                 if (body.has("new_name")) people = JSONArray()
-                Toast.makeText(this, "למדתי: ${r.optString("name")}" + (if (r.optInt("renamed") > 0) ". זיהיתי מחדש עוד ${r.optInt("renamed")}" else ""), Toast.LENGTH_SHORT).show()
+                Lang.toast(this, "למדתי: ${r.optString("name")}" + (if (r.optInt("renamed") > 0) ". זיהיתי מחדש עוד ${r.optInt("renamed")}" else ""), Toast.LENGTH_SHORT).show()
                 load(true)                                    // the timeline and the lines follow the fix
                 ui.postDelayed({ if (!isDestroyed) load(true) }, 6000)   // similar lines are re-named in the background
             }

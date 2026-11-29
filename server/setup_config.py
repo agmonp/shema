@@ -23,6 +23,8 @@ def main():
     ap.add_argument("--owner", default="", help="the owner's name (the main voice)")
     ap.add_argument("--remote", default="", help="this PC's Tailscale IPv4, if any")
     ap.add_argument("--port", type=int, default=0, help="the server's port (the background task passes none)")
+    ap.add_argument("--language", choices=["he", "en"], default="",
+                    help="the household's language (the installer passes Windows' display language; kept once set)")
     ap.add_argument("--show", action="store_true", help="print owner_name and exit")
     a = ap.parse_args()
     CONFIG.parent.mkdir(parents=True, exist_ok=True)
@@ -36,6 +38,8 @@ def main():
     cfg.setdefault("paused_until", None)
     cfg.setdefault("owner", "owner")
     cfg.setdefault("whisper_model", DEFAULT_MODEL)
+    if a.language:                                     # a first install sets it; an update keeps the user's choice
+        cfg.setdefault("language", a.language)
     cfg["device"] = a.device
     cfg["asr_compute"] = a.compute
     cfg["summary_model"] = a.summary

@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+// language choice: an explicit ?lang= is remembered. This page never redirects.
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q) {
+      try { localStorage.setItem('shema.site.lang', /^(he|iw)/i.test(q) ? 'he' : 'en'); } catch (e) {}
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090c15">
+<meta name="description" content="Shema Pro: a private voice memory. Hebrew and English transcription, speaker recognition, conversation summaries and tasks, all on your own computer, with no cloud.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shema">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="he_IL">
+<meta property="og:url" content="https://shema.agmonp.com/en.html">
+<meta property="og:title" content="Shema: a private voice memory. Download for your computer and phone">
+<meta property="og:description" content="Record on your phone, transcribe Hebrew and English on your own computer, with no cloud. One installer for Windows, plus Shema Pro on Google Play.">
+<meta property="og:image" content="https://raw.githubusercontent.com/agmonp/shema/main/docs/pc-day.png">
+<meta property="og:image:width" content="1100">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Shema on the computer: a daily summary and a timeline of conversations">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shema.agmonp.com/en.html">
+<link rel="alternate" hreflang="he" href="https://shema.agmonp.com/">
+<link rel="alternate" hreflang="en" href="https://shema.agmonp.com/en.html">
+<link rel="icon" type="image/svg+xml" href="shema-icon.svg">
+<title>Shema Pro: a private voice memory | Transcription and conversation summaries without the cloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #090c15;
+  --bg-card: #121726;
+  --ink: #f5f7ff;
+  --muted: #a5adc1;
+  --line: rgba(255, 255, 255, 0.12);
+  --mint: #76f4c5;
+  --purple: #b79bff;
+  --blue: #83b5ff;
+  --gold: #f6c86e;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.7 Heebo, Arial, sans-serif;
+  overflow-x: hidden;
+}
+::selection { background: #a18eff; color: #10101b; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+img { max-width: 100%; }
+.container { max-width: 1200px; width: calc(100% - 44px); margin: auto; }
+.noise {
+  position: fixed; inset: 0; pointer-events: none; opacity: .15; z-index: 8;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.16' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+header {
+  height: 82px; position: sticky; top: 0; z-index: 10;
+  background: rgba(9, 12, 21, 0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 900; letter-spacing: -1px; }
+.mark {
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #9d87ff, #65e5c3); color: #111526; font-size: 24px;
+  box-shadow: 0 0 28px rgba(146, 136, 255, 0.45);
+}
+.pro-pill {
+  font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+  background: linear-gradient(135deg, #76f4c5, #83b5ff); color: #0d1220;
+  letter-spacing: 0.5px; vertical-align: middle; margin-left: 4px;
+}
+.links { display: flex; gap: 30px; color: #c9cede; font-size: 15px; }
+.links a:hover { color: #fff; }
+.nav-end { display: flex; align-items: center; gap: 14px; }
+.lang-link { font-size: 14px; color: #c9cede; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.lang-link:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.btn {
+  display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px;
+  padding: 13px 26px; font-weight: 700; transition: transform .25s, background .25s, box-shadow .25s;
+  cursor: pointer; text-align: center;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn.primary {
+  background: linear-gradient(110deg, #d3c4ff, #91e8dd); border: 0; color: #151628;
+  box-shadow: 0 9px 35px rgba(165, 140, 254, 0.35);
+}
+.btn.primary:hover { box-shadow: 0 12px 45px rgba(173, 152, 255, 0.55); }
+.btn.outline { background: rgba(255, 255, 255, 0.06); }
+.btn.outline:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.4); }
+.btn.gold {
+  background: linear-gradient(110deg, #ffe194, #ffbf42); border: 0; color: #211904;
+  box-shadow: 0 9px 35px rgba(255, 191, 66, 0.3); font-weight: 800;
+}
+.btn.gold:hover { box-shadow: 0 12px 45px rgba(255, 191, 66, 0.5); }
+.nav-cta { font-size: 13px; padding: 10px 20px; }
+[hidden] { display: none !important; }
+.btn.big { font-size: 19px; padding: 18px 34px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.mark img { width: 38px; height: 38px; display: block; border-radius: 12px; }
+.mark.logo { background: none; box-shadow: 0 0 28px rgba(234, 164, 94, 0.35); }
+
+/* download block */
+.get { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 34px 0 10px; }
+.get .alt { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+.dlmeta { font-size: 13px; color: #8d98af; min-height: 1.4em; direction: ltr; }
+.play-badge {
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 12px;
+  background: #000; border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; line-height: 1.15; text-align: left;
+}
+.play-badge:hover { border-color: #fff; }
+.play-badge svg { width: 26px; height: 26px; flex: none; }
+.play-badge small { display: block; font-size: 11px; color: #c9cede; }
+.play-badge b { font-size: 17px; font-weight: 700; direction: ltr; }
+.smartscreen {
+  max-width: 560px; margin: 16px auto 0; font-size: 13.5px; color: #a5adc1; line-height: 1.6;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; background: rgba(255, 255, 255, 0.04);
+}
+.smartscreen b { color: #e2e8f5; }
+.start-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+.start-steps li {
+  list-style: none; background: linear-gradient(155deg, #1b2030, #111622); border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 10px;
+}
+.start-steps li:before {
+  counter-increment: s; content: counter(s); font-size: 40px; font-weight: 900; line-height: 1;
+  background: linear-gradient(#cbbaff, #70e7c7); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.start-steps h3 { margin: 0; font-size: 21px; }
+.start-steps p { margin: 0; color: #aab3c6; font-size: 15px; }
+.start-steps .btn, .start-steps .play-badge { align-self: flex-start; margin-top: auto; }
+.start-steps .btn { font-size: 14px; padding: 10px 18px; }
+
+.hero { position: relative; min-height: 800px; padding: 100px 0 75px; isolation: isolate; overflow: hidden; }
+.glow { position: absolute; pointer-events: none; z-index: -1; filter: blur(30px); border-radius: 50%; }
+.glow.a { width: 680px; height: 680px; background: radial-gradient(circle, rgba(119, 86, 219, 0.35) 0, transparent 65%); top: -235px; right: 20%; }
+.glow.b { width: 800px; height: 660px; background: radial-gradient(circle, rgba(44, 183, 160, 0.2) 0, transparent 70%); top: 270px; left: -350px; }
+.hero-content { text-align: center; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06); border-radius: 100px; padding: 7px 18px;
+  color: #d7d0f5; font-size: 13px; font-weight: 700; letter-spacing: .4px;
+}
+.dot { height: 8px; width: 8px; flex: none; background: #7ef0c1; border-radius: 50%; box-shadow: 0 0 12px #7ef0c1; }
+.hero h1 { font-size: clamp(52px, 7.5vw, 100px); line-height: 1.12; letter-spacing: -4px; margin: 28px 0 20px; font-weight: 900; }
+.gradient { background: linear-gradient(96deg, #ffffff, #c0adff 45%, #88e9d3); color: transparent; background-clip: text; -webkit-background-clip: text; }
+.lead { max-width: 730px; margin: 0 auto; color: #b5bcd0; font-size: clamp(18px, 2vw, 22px); line-height: 1.85; }
+.hero-actions { margin: 34px 0 18px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.subnote { font-size: 14px; color: #9da7bc; margin-top: 14px; }
+.subnote a { color: var(--mint); text-decoration: underline; }
+.signal {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 4px;
+  height: 140px; margin: 24px auto -15px; direction: ltr; max-width: 950px;
+  mask-image: linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent);
+}
+.signal span {
+  display: block; width: 3px; min-width: 3px; height: var(--h);
+  background: linear-gradient(180deg, #a79bff, #88eacb); border-radius: 10px;
+  opacity: .7; animation: wave 2.6s ease-in-out infinite; animation-delay: var(--delay);
+}
+@keyframes wave { 0%, 100% { transform: scaleY(.55); opacity: .32; } 50% { transform: scaleY(1.1); opacity: .94; } }
+.showcase {
+  max-width: 1100px; margin: auto; border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 22px; padding: 10px; background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6), 0 0 100px rgba(99, 93, 255, 0.15);
+  transform: perspective(1300px) rotateX(3deg); transform-origin: top center;
+}
+.screen { border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; overflow: hidden; background: #141926; }
+.window { display: flex; align-items: center; justify-content: space-between; padding: 9px 16px; color: #9da7bc; background: #111724; font-size: 12px; direction: ltr; }
+.circles { display: flex; gap: 7px; }
+.circles i { height: 9px; width: 9px; background: rgba(255, 255, 255, 0.25); border-radius: 50%; }
+.showcase img { display: block; width: 100%; height: auto; }
+.caption { text-align: center; color: #818ba5; font-size: 13px; margin: 20px 0 0; }
+.trust { display: flex; gap: 24px; justify-content: center; align-items: center; flex-wrap: wrap; color: #b5bcd0; font-size: 14px; margin: 35px auto 0; }
+.trust span { display: inline-flex; align-items: center; gap: 7px; }
+.trust b { color: var(--mint); }
+
+section { padding: 110px 0; }
+.section-tag { font-size: 12px; letter-spacing: 2px; color: var(--mint); font-weight: 800; text-transform: uppercase; }
+.section-head { max-width: 760px; margin-bottom: 46px; }
+.section-head.center { text-align: center; margin: 0 auto 50px; }
+.section-head h2 { font-size: clamp(34px, 4.5vw, 56px); line-height: 1.22; letter-spacing: -2px; margin: 18px 0; }
+.section-head p { color: var(--muted); font-size: 18px; margin: 0; }
+
+.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.feature {
+  background: linear-gradient(155deg, #1b2030, #111622); border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 32px; border-radius: 22px; position: relative; overflow: hidden; min-height: 230px;
+  transition: transform .3s, border-color .3s;
+}
+.feature:hover { transform: translateY(-5px); border-color: rgba(164, 151, 255, 0.6); }
+.feature .ic {
+  font-size: 26px; width: 52px; height: 52px; display: grid; place-items: center;
+  background: rgba(175, 164, 255, 0.12); border: 1px solid rgba(161, 155, 255, 0.25);
+  border-radius: 14px; margin-bottom: 22px;
+}
+.feature h3 { font-size: 21px; margin: 0 0 10px; }
+.feature p { color: #aab3c6; margin: 0; font-size: 15px; line-height: 1.7; }
+.feature.wide { grid-column: span 2; background: radial-gradient(circle at 0% 10%, #42306b 0, transparent 58%), #151928; }
+
+.split { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 60px; }
+.panel { background: linear-gradient(140deg, #20233a, #101623); border: 1px solid var(--line); border-radius: 24px; padding: 12px; box-shadow: 0 40px 75px rgba(0, 0, 0, 0.45); }
+.panel img { width: 100%; display: block; border-radius: 16px; }
+.bigcopy h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.23; letter-spacing: -2px; margin: 12px 0 22px; }
+.bigcopy p { font-size: 17px; color: #abb6c9; }
+.check { padding: 0; list-style: none; }
+.check li { padding: 9px 0; color: #d4dded; font-size: 16px; }
+.check li:before { content: "✓"; color: var(--mint); margin-right: 12px; font-weight: bold; }
+
+.highlight { background: linear-gradient(180deg, #121829, #0d111e); border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.gallery article { border: 1px solid var(--line); background: #171d2b; border-radius: 18px; padding: 12px; overflow: hidden; transition: transform .3s; }
+.gallery article:hover { transform: translateY(-5px); }
+.gallery img { width: 100%; border-radius: 10px; display: block; }
+.gallery h3 { font-size: 18px; margin: 16px 10px 4px; }
+.gallery p { font-size: 14px; margin: 0 10px 14px; color: #9aa8be; }
+.gallery.phones img { max-width: 300px; margin: 0 auto; }
+
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step { border-top: 1px solid #4a5568; padding: 25px 8px; }
+.step b { font-size: 46px; line-height: 1; background: linear-gradient(#cbbaff, #70e7c7); background-clip: text; -webkit-background-clip: text; color: transparent; font-weight: 900; }
+.step h3 { font-size: 20px; margin: 16px 0 8px; }
+.step p { color: #a0adc2; font-size: 14px; line-height: 1.65; }
+
+/* Pricing Section */
+.pricing-card {
+  max-width: 600px; margin: auto; background: radial-gradient(ellipse at top, #2b254a 0%, #121626 70%);
+  border: 1px solid rgba(183, 155, 255, 0.35); border-radius: 28px; padding: 48px 40px;
+  text-align: center; box-shadow: 0 35px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(183, 155, 255, 0.12);
+  position: relative; overflow: hidden;
+}
+.pricing-badge {
+  display: inline-block; background: linear-gradient(135deg, #76f4c5, #83b5ff); color: #0d1220;
+  padding: 6px 16px; border-radius: 100px; font-weight: 800; font-size: 13px; margin-bottom: 24px;
+}
+.price-tag { margin: 20px 0; }
+.price-amount { font-size: 64px; font-weight: 900; letter-spacing: -2px; color: #fff; line-height: 1; }
+.price-period { color: #a8b3c9; font-size: 18px; margin: 0 4px; }
+.price-sub { color: var(--gold); font-size: 15px; font-weight: 600; margin-top: 8px; }
+.price-features { text-align: left; margin: 34px auto; max-width: 440px; list-style: none; padding: 0; }
+.price-features li { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #e2e8f5; font-size: 16px; }
+.price-features li:before { content: "✓"; color: var(--mint); margin-right: 12px; font-weight: bold; }
+.trial-badge {
+  background: rgba(118, 244, 197, 0.12); border: 1px solid rgba(118, 244, 197, 0.3);
+  color: var(--mint); padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 600; margin-bottom: 28px;
+}
+
+.privacy {
+  position: relative; text-align: center; border: 1px solid rgba(152, 232, 200, 0.25);
+  border-radius: 30px; background: radial-gradient(ellipse at center top, rgba(39, 84, 77, 0.5), transparent 65%), #141c27;
+  padding: 70px 40px; overflow: hidden;
+}
+.privacy .lock { font-size: 46px; }
+.privacy h2 { font-size: clamp(34px, 4vw, 52px); margin: 18px 0 12px; letter-spacing: -2px; }
+.privacy p { color: #b6c9c4; max-width: 680px; margin: 0 auto 26px; font-size: 18px; }
+.pills { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; }
+.pills span { border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 50px; padding: 8px 16px; font-size: 14px; background: rgba(255, 255, 255, 0.07); }
+
+.faq { max-width: 850px; margin: auto; }
+details { border-bottom: 1px solid var(--line); padding: 24px 0; }
+summary { cursor: pointer; font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary:after { content: "+"; color: var(--mint); font-size: 25px; line-height: 1; }
+details[open] summary:after { content: "−"; }
+details p { color: #aeb8ca; margin: 14px 0 0; max-width: 720px; font-size: 16px; line-height: 1.75; }
+
+.final-cta { text-align: center; position: relative; background: radial-gradient(ellipse at center, rgba(60, 55, 106, 0.4), transparent 70%); padding-bottom: 120px; }
+.final-cta h2 { font-size: clamp(42px, 6.5vw, 76px); line-height: 1.1; letter-spacing: -3px; margin: 15px 0 24px; }
+.final-cta p { font-size: 19px; color: #b8bfd4; margin-bottom: 32px; }
+
+footer { border-top: 1px solid var(--line); padding: 30px 0; color: #8b95a9; font-size: 14px; }
+footer .container { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+.footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-links a:hover { color: #fff; }
+
+.reveal { opacity: 0; transform: translateY(27px); transition: opacity .75s, transform .75s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 850px) {
+  header { height: 70px; }
+  .links { display: none; }
+  .hero { padding-top: 80px; min-height: 0; }
+  .hero h1 { letter-spacing: -2px; }
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .split { grid-template-columns: 1fr; gap: 35px; }
+  .reverse .panel { order: -1; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .flow { grid-template-columns: repeat(2, 1fr); }
+  .start-steps { grid-template-columns: 1fr; padding: 0; }
+  section { padding: 75px 0; }
+}
+@media (max-width: 560px) {
+  .container { width: calc(100% - 32px); }
+  .nav-cta { padding: 8px 14px; font-size: 12px; }
+  .nav-end { gap: 8px; }
+  .lang-link { padding: 5px 10px; font-size: 13px; }
+  .brand { font-size: 22px; }
+  .hero { padding-top: 60px; }
+  .hero h1 { font-size: 48px; letter-spacing: -2px; }
+  .hero-actions .btn, .get > .btn { width: 100%; }
+  .btn.big { font-size: 17px; padding: 16px 20px; }
+  .signal { height: 95px; margin: 5px auto -6px; }
+  .showcase { transform: none; border-radius: 12px; padding: 5px; }
+  .screen { border-radius: 9px; }
+  .features, .gallery, .flow { grid-template-columns: 1fr; }
+  .feature.wide { grid-column: auto; }
+  .pricing-card { padding: 34px 22px; }
+  .price-amount { font-size: 50px; }
+  .privacy { padding: 50px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+
+<header>
+  <nav class="container">
+    <a class="brand" href="#top" aria-label="Shema Pro, back to the top of the page">
+      <span class="mark logo"><img src="shema-icon.svg" alt=""></span> Shema <span class="pro-pill">PRO</span>
+    </a>
+    <div class="links">
+      <a href="#start">Get started</a>
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Price</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-end">
+      <a class="lang-link" href="index.html?lang=he" lang="he" dir="rtl" hreflang="he">עברית</a>
+      <a class="btn nav-cta primary" href="#download">⬇ Download</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="glow a"></div>
+    <div class="glow b"></div>
+    <div class="container hero-content">
+      <span class="eyebrow"><span class="dot"></span> Private voice memory · Hebrew and English transcribed at home · 14-day free trial</span>
+      <h1>Life happens.<br><span class="gradient">Shema remembers.</span></h1>
+      <p class="lead">
+        <strong style="color:#f4f4ff">Shema</strong> is a private voice memory: your phone records, your computer transcribes Hebrew and English and writes the summaries, and everything stays with you at home, with no cloud.
+      </p>
+
+      <div class="get" id="download">
+        <a class="btn primary big" id="playBig" hidden href="https://play.google.com/store/apps/details?id=app.shema.listener" target="_blank" rel="noopener">
+          📱 Get Shema Pro on Google Play
+        </a>
+        <a class="btn primary big" id="pcBtn" href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe">
+          ⬇ Download Shema for your computer (Windows)
+        </a>
+        <div class="dlmeta" id="dlmeta">One installer · for Windows 10 and 11 (64-bit)</div>
+        <div class="alt" id="playSmall">
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=app.shema.listener" target="_blank" rel="noopener" aria-label="Shema Pro on Google Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19l15.5-9.5z" fill="#76f4c5"/></svg>
+            <span><small>For Android phones, on</small><b>Google Play</b></span>
+          </a>
+        </div>
+      </div>
+      <p class="smartscreen" id="smartscreen">
+        The file isn't signed yet, so you'll see two warnings you can safely get past:<br>
+        In the Edge browser ("isn't commonly downloaded"): <b>⋯</b> → <b>Keep</b> → <b>Show more</b> → <b>Keep anyway</b>.<br>
+        In Windows ("Windows protected your PC"): <b>More info</b> → <b>Run anyway</b>.<br>
+        The installer downloads the transcription models (a few GB) and takes a few minutes. It follows your computer's language.
+        <a href="https://github.com/agmonp/shema#code-signing-policy" target="_blank" rel="noopener" style="text-decoration:underline">Code signing policy</a>
+      </p>
+
+      <p class="subnote">
+        Try everything free for 14 days · then just ₪99.90 a year (less than ₪8.50 a month)
+      </p>
+    </div>
+
+    <div class="signal" id="signal" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="showcase">
+        <div class="screen">
+          <div class="window">
+            <div class="circles"><i></i><i></i><i></i></div>
+            <span>Shema Pro · Today's memory</span>
+          </div>
+          <img src="https://raw.githubusercontent.com/agmonp/shema/main/docs/pc-day.png" alt="Screenshot of Shema Pro with a daily summary and a timeline" fetchpriority="high">
+        </div>
+      </div>
+      <p class="caption">Shema Pro on a home computer · transcription and summaries made locally</p>
+
+      <div class="trust">
+        <span><b>●</b> Accurate Hebrew and English transcription</span>
+        <span><b>●</b> Smart speaker recognition</span>
+        <span><b>●</b> AI summaries and tasks</span>
+        <span><b>●</b> Privacy with no cloud</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting started -->
+  <section id="start" class="highlight">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-tag">GETTING STARTED</span>
+        <h2>How do I start?<br><span class="gradient">Three steps.</span></h2>
+      </div>
+      <ol class="start-steps">
+        <li class="reveal">
+          <h3>Install on your computer</h3>
+          <p>Download <b>ShemaSetup.exe</b> and double-click it. The installer sets everything up by itself, and at the end the Shema screen opens.</p>
+          <a class="btn primary" href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe">⬇ Download for Windows</a>
+        </li>
+        <li class="reveal">
+          <h3>Install on your phone</h3>
+          <p>Install <b>Shema Pro</b> from Google Play on your Android phone. 14-day free trial.</p>
+          <a class="play-badge" href="https://play.google.com/store/apps/details?id=app.shema.listener" target="_blank" rel="noopener" aria-label="Shema Pro on Google Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19l15.5-9.5z" fill="#76f4c5"/></svg>
+            <span><small>Get it on</small><b>Google Play</b></span>
+          </a>
+        </li>
+        <li class="reveal">
+          <h3>Connect with a QR code</h3>
+          <p>On the Shema screen on your computer, click <b>📱 Connect a phone</b>. In the app, tap "Connect to PC" and scan the QR code. That's it.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-tag">MORE THAN TRANSCRIPTION</span>
+        <h2>Not just what was said.<br><span class="gradient">What's worth remembering.</span></h2>
+        <p>Something small said today can be the most important thing tomorrow. Shema gives it context, meaning, and a way back to it.</p>
+      </div>
+
+      <div class="features">
+        <div class="feature wide reveal">
+          <div class="ic">✦</div>
+          <h3>Ask your memory</h3>
+          <p>"What did we decide about the trip?" "When did I promise to send that document?" Ask in plain words and get precise answers from the conversations saved on your computer.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="ic">✍</div>
+          <h3>Accurate transcription</h3>
+          <p>Speech becomes readable, searchable text, with no per-minute charges. Hebrew is transcribed with ivrit.ai's model, made for spoken Hebrew, and English with OpenAI's Whisper turbo.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="ic">◉</div>
+          <h3>Who said what? Speaker recognition</h3>
+          <p>Teach Shema the voices you know in a few taps, and it labels who said each sentence automatically in later conversations.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="ic">☷</div>
+          <h3>AI summaries and tasks</h3>
+          <p>A title, the main points, commitments and tasks: AI running on your computer gives you a clear summary instead of hours of listening.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="ic">♫</div>
+          <h3>The feel of a conversation</h3>
+          <p>Who talked how much, interruptions and background sounds, so you understand the context of the moment.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="ic">★</div>
+          <h3>Mark important moments</h3>
+          <p>Tap "Mark a moment ⭐" on your phone to protect that part of the conversation from automatic cleanup and keep it for good.</p>
+        </div>
+
+        <div class="feature reveal">
+          <div class="ic">⌕</div>
+          <h3>A smart daily timeline</h3>
+          <p>The whole day at a glance: conversations, speakers, a summary of the day and a view of longer periods.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlight Split -->
+  <section class="highlight">
+    <div class="container split">
+      <div class="bigcopy reveal">
+        <span class="section-tag">PERSONAL MEMORY</span>
+        <h2>Conversations become<br><span class="gradient">a clear picture.</span></h2>
+        <p>Every conversation has a beginning, people, topics, a mood and insights. Shema Pro lets you see both the big picture and the exact sentence.</p>
+        <ul class="check">
+          <li>A full transcript with speaker names and precise timestamps</li>
+          <li>A short summary, topic tags and action items</li>
+          <li>See who talked how much through the conversation</li>
+          <li>Full control to review and fix who said what</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <img loading="lazy" src="https://raw.githubusercontent.com/agmonp/shema/main/docs/pc-conversation.png" alt="A conversation view with the transcript and a summary">
+      </div>
+    </div>
+  </section>
+
+  <!-- New: a part of a recording (app 1.0.24 + PC 1.0.17) -->
+  <section id="segment">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">NEW · PART OF A RECORDING</span>
+        <h2>Just the part that matters.<br><span class="gradient">A summary and an audio file for one part.</span></h2>
+        <p>On your phone, pick a start sentence and an end sentence inside a conversation or meeting, nudge each edge by 5 seconds, and get a summary of just that part, plus an audio file of it to send. The summary of the whole conversation stays as it is.</p>
+      </div>
+      <div class="gallery phones">
+        <article class="reveal">
+          <img loading="lazy" src="https://raw.githubusercontent.com/agmonp/shema/main/docs/phone-segment-pick.png" alt="Choosing a part of a conversation: the start and end sentences are highlighted, with a bar showing its length and ±5 second buttons">
+          <h3>✂ Pick a part</h3>
+          <p>Tap the first sentence and the last sentence. See how long it is, play it, and move each edge by 5 seconds.</p>
+        </article>
+        <article class="reveal">
+          <img loading="lazy" src="https://raw.githubusercontent.com/agmonp/shema/main/docs/phone-segment-summary.png" alt="A summary of only the chosen part, with the speakers' names">
+          <h3>A summary of just that part</h3>
+          <p>The same kind of summary you get for a whole conversation, with the speakers' names, but only for the sentences in that part. Copy it or share it.</p>
+        </article>
+        <article class="reveal">
+          <img loading="lazy" src="https://raw.githubusercontent.com/agmonp/shema/main/docs/phone-line-share.png" alt="The 'who said this' window, with sharing the audio of that line">
+          <h3>🎧 Share even one sentence</h3>
+          <p>From any line in the transcript: fix who said it, share its audio, or start a part from it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screens Gallery -->
+  <section id="screens">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-tag">TAKE A LOOK</span>
+        <h2>Screens that bring<br><span class="gradient">your moments back.</span></h2>
+        <p>A look at Shema's screens on your computer and on your phone.</p>
+      </div>
+
+      <div class="gallery">
+        <article class="reveal">
+          <img loading="lazy" src="https://raw.githubusercontent.com/agmonp/shema/main/docs/pc-search.png" alt="The search and questions screen">
+          <h3>Search and ask in plain words</h3>
+          <p>Free search, filtering by date, and questions about anything that was said before.</p>
+        </article>
+        <article class="reveal">
+          <img loading="lazy" src="https://raw.githubusercontent.com/agmonp/shema/main/docs/pc-teach.png" alt="The voice teaching screen">
+          <h3>Teach Shema who is talking</h3>
+          <p>Pick the speaker of a short sentence, and Shema gradually learns your voices.</p>
+        </article>
+        <article class="reveal">
+          <img loading="lazy" src="https://raw.githubusercontent.com/agmonp/shema/main/docs/pc-people.png" alt="The people and speakers screen">
+          <h3>People and connections</h3>
+          <p>A view of speaking time, who you talk with, and trends over time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Flow -->
+  <section id="how" class="highlight">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-tag">ZERO CLOUD ARCHITECTURE</span>
+        <h2>From the moment it's said<br><span class="gradient">to the moment you remember.</span></h2>
+        <p>Your Android phone records and filters, and your Windows computer at home processes and stores. Zero cloud servers.</p>
+      </div>
+
+      <div class="flow">
+        <div class="step reveal">
+          <b>01</b>
+          <h3>Easy setup on your computer</h3>
+          <p>Download one installer, ShemaSetup.exe, and double-click it. All the models download and set themselves up automatically. The installer follows your computer's language.</p>
+        </div>
+        <div class="step reveal">
+          <b>02</b>
+          <h3>Connect your phone with a QR code</h3>
+          <p>Install Shema Pro from Google Play and scan the QR code on your computer screen to pair the two securely. The app follows your phone's language.</p>
+        </div>
+        <div class="step reveal">
+          <b>03</b>
+          <h3>Smart listening and filtering</h3>
+          <p>The phone detects speech on its own, filters out noise and silence, and sends the voice clips straight to your home computer over your local network.</p>
+        </div>
+        <div class="step reveal">
+          <b>04</b>
+          <h3>Local AI transcribes and summarizes</h3>
+          <p>Your computer transcribes Hebrew and English, recognizes speakers, and creates summaries and tasks you can open right away from any browser or from your phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-tag">TRANSPARENT PRICING</span>
+        <h2>An unbeatable price.<br><span class="gradient">No hidden cloud costs.</span></h2>
+        <p>Instead of paying by the minute, or paying hundreds to international cloud companies, there's one yearly subscription at a price anyone can afford.</p>
+      </div>
+
+      <div class="pricing-card reveal">
+        <div class="pricing-badge">THE FULL PLAN · SHEMA PRO</div>
+
+        <div class="price-tag">
+          <span class="price-period">₪</span><span class="price-amount">99.90</span>
+          <span class="price-period">/ year</span>
+        </div>
+        <div class="price-sub">Less than ₪8.50 a month!</div>
+
+        <div style="margin: 22px 0 26px;">
+          <div class="trial-badge">✨ A full 14-day free trial, no commitment</div>
+        </div>
+
+        <ul class="price-features">
+          <li>No limit on minutes or hours of transcription</li>
+          <li>Hebrew transcription with ivrit.ai, English with OpenAI's Whisper turbo</li>
+          <li>Smart speaker recognition, with voices learned on your own computer</li>
+          <li>Conversation summaries, task lists and AI questions</li>
+          <li>Zero cloud: all your recordings and data stay with you at home</li>
+          <li>Free download of the computer software (Windows)</li>
+          <li>Full privacy control, private places and one-tap deletion</li>
+        </ul>
+
+        <a class="btn gold" style="width: 100%; font-size: 17px; padding: 16px;" href="https://play.google.com/store/apps/details?id=app.shema.listener" target="_blank" rel="noopener">
+          📱 Start your 14-day trial on Google Play
+        </a>
+        <div style="font-size: 13px; color: #8d98af; margin-top: 14px;">The subscription and payment are handled directly and securely by Google Play</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section id="privacy">
+    <div class="container">
+      <div class="privacy reveal">
+        <div class="lock">🔒</div>
+        <span class="section-tag">PRIVATE BY DESIGN</span>
+        <h2>Your life.<br><span class="gradient">Your data.</span></h2>
+        <p>
+          Shema has no cloud servers, so there's no worry about your personal information leaking. Recordings, transcripts, voice signatures and summaries are kept only on your own computer.
+        </p>
+        <div class="pills">
+          <span>⏸ "Private for an hour" button</span>
+          <span>⌖ Private places, by location</span>
+          <span>⊘ Don't record people who ask not to be</span>
+          <span>⌫ Delete recordings with one tap</span>
+          <span>⌂ 100% local processing</span>
+        </div>
+        <div style="margin-top: 28px;">
+          <a href="privacy-en.html" class="btn outline" style="font-size: 14px;">Read the full privacy policy →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="highlight">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="section-tag">GOOD TO KNOW</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>What do I need to run Shema Pro?</summary>
+          <p>
+            An Android phone (Android 10 or newer) and a Windows 10/11 computer (64-bit) with at least 15 GB of free disk space.
+            An NVIDIA graphics card with 8 GB of memory or more is recommended for the fastest results, but transcription and processing also work on the computer's processor (CPU).
+          </p>
+        </details>
+
+        <details>
+          <summary>Which languages does Shema understand?</summary>
+          <p>
+            Shema transcribes Hebrew and English. Hebrew uses ivrit.ai's model, made for spoken Hebrew, and English uses OpenAI's Whisper turbo.
+            The installer and the phone app follow your computer's and your phone's language.
+          </p>
+        </details>
+
+        <details>
+          <summary>Are recordings or transcripts sent to any cloud server?</summary>
+          <p>
+            <strong>No, never.</strong> All speech clips go straight from your phone to your own computer over your home network.
+            All the AI models (transcription, speaker recognition, sound detection and summaries) run locally on your computer.
+            Shema doesn't run any cloud server that collects data.
+          </p>
+        </details>
+
+        <details>
+          <summary>How does the subscription work, and how does the free trial work?</summary>
+          <p>
+            Shema Pro is a low-cost yearly subscription of ₪99.90 a year (less than ₪8.50 a month).
+            When you download it from Google Play you get a full 14-day free trial with no commitment.
+            You can cancel at any time from your Google Play account without being charged.
+          </p>
+        </details>
+
+        <details>
+          <summary>What happens when I'm away from home or my computer is off?</summary>
+          <p>
+            When the computer isn't available, the phone keeps the filtered speech clips in a secure queue on the phone, and sends them to the computer as soon as the connection is back.
+            You can also set up a secure remote connection with the free Tailscale app, so it syncs even when you're away from home.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I install and set it up the first time?</summary>
+          <p>
+            In 3 easy steps:<br>
+            1. Install the Shema Pro app on your phone from Google Play.<br>
+            2. On your Windows computer, download <a href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe" style="color:var(--mint);text-decoration:underline">ShemaSetup.exe</a> and double-click it.<br>
+            3. Scan the QR code shown on the computer with your phone to connect them, then teach Shema your voice with a few short sentences!
+          </p>
+        </details>
+
+        <details>
+          <summary>Where do I delete recordings and transcripts?</summary>
+          <p>
+            You're always in control: on the Shema screen on your computer you can delete specific conversations, or set automatic deletion by date in the "Disk space" tab.
+            You can also delete the whole data folder, or uninstall the software in one click.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="final-cta">
+    <div class="container reveal">
+      <span class="eyebrow"><span class="dot"></span> Shema Pro · a personal, private voice memory</span>
+      <h2>Some things<br><span class="gradient">are worth remembering.</span></h2>
+      <p>Give your conversations and important moments a place to stay. At home with you, with no cloud.</p>
+
+      <div class="hero-actions">
+        <a href="https://play.google.com/store/apps/details?id=app.shema.listener" class="btn primary" target="_blank" rel="noopener">
+          📱 Start your 14-day trial on Google Play
+        </a>
+        <a href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe" class="btn outline">
+          ⬇ Download Shema for your computer (Windows)
+        </a>
+      </div>
+      <p class="subnote">
+        Please record legally and respectfully. Recordings can contain personal and sensitive information.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Shema Pro · Made by Agmon Porat · All rights reserved.</span>
+    <div class="footer-links">
+      <a href="privacy-en.html">Privacy policy</a>
+      <a href="privacy-en.html#data-deletion">Deleting your data</a>
+      <a href="https://github.com/agmonp/shema/issues" target="_blank" rel="noopener">Contact and support</a>
+      <a href="https://github.com/agmonp/shema#code-signing-policy" target="_blank" rel="noopener" style="opacity:.6">Code signing policy</a>
+      <a href="https://github.com/agmonp/shema" target="_blank" rel="noopener" style="opacity:.6">Source code</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Android phone: the store first, the PC download second
+if (/Android/i.test(navigator.userAgent)) {
+  document.getElementById('playBig').hidden = false;
+  document.getElementById('playSmall').hidden = true;
+  document.getElementById('smartscreen').hidden = true;
+  const pc = document.getElementById('pcBtn');
+  pc.className = 'btn outline';
+  pc.textContent = '💻 Download for your computer (Windows)';
+}
+// version and size of the newest installer, when GitHub answers (the button works without it)
+fetch('https://api.github.com/repos/agmonp/shema/releases/latest')
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(rel => {
+    const a = (rel.assets || []).find(x => x.name === 'ShemaSetup.exe');
+    if (!a) return;
+    const mb = (a.size / 1048576).toFixed(1);
+    document.getElementById('dlmeta').textContent =
+      `Version ${rel.tag_name.replace(/^v/, '')} · ${mb} MB · for Windows 10 and 11 (64-bit)`;
+  })
+  .catch(() => {});
+
+const signal = document.getElementById('signal');
+for (let i = 0; i < 128; i++) {
+  const s = document.createElement('span');
+  const envelope = .18 + .82 * Math.pow(Math.abs(Math.sin(i * .15) * Math.sin(i * .079 + 1)), .75);
+  s.style.setProperty('--h', Math.round(9 + envelope * (22 + 105 * Math.abs(Math.sin(i * .39)))) + 'px');
+  s.style.setProperty('--delay', (-i * .021) + 's');
+  signal.appendChild(s);
+}
+const observer = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  }
+}, { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(e => observer.observe(e));
+if (!('IntersectionObserver' in window)) {
+  document.querySelectorAll('.reveal').forEach(e => e.classList.add('visible'));
+}
+</script>
+</body>
+</html>

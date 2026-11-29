@@ -37,6 +37,7 @@
     <uses-permission android:name="android.permission.READ_CALENDAR" />
 
     <application
+        android:name=".App"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:theme="@style/Home"
@@ -77,7 +78,7 @@
         <activity
             android:name=".ShareActivity"
             android:exported="true"
-            android:label="שלח לשמע Pro"
+            android:label="@string/share_label"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:excludeFromRecents="true">
             <intent-filter>
@@ -96,7 +97,7 @@
         <service
             android:name=".MarkTile"
             android:exported="true"
-            android:label="סמן רגע"
+            android:label="@string/tile_mark"
             android:icon="@drawable/ic_stat"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
@@ -107,7 +108,7 @@
         <service
             android:name=".PrivateTile"
             android:exported="true"
-            android:label="פרטי עכשיו"
+            android:label="@string/tile_private"
             android:icon="@drawable/ic_stat"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>

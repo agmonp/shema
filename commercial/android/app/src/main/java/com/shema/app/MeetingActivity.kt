@@ -89,10 +89,10 @@ class MeetingActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private lateinit var picker: Picker
     private val col = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B"); val sage = Color.parseColor("#86BBA8")
-        val rose = Color.parseColor("#E48A7F"); val rec = Color.parseColor("#E5484D"); val off = Color.parseColor("#6F665C")
+        val bg = Pal.bg; val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val accentInk = Pal.accentInk; val sage = Pal.sage
+        val rose = Pal.rose; val rec = Color.parseColor("#E5484D"); val off = Pal.unk
     }
     private var dp = 1f
     private lateinit var body: LinearLayout
@@ -129,9 +129,10 @@ class MeetingActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
         body = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setPadding(px(18), px(22), px(18), px(96))
         }
         host = FrameLayout(this)
@@ -200,7 +201,7 @@ class MeetingActivity : Activity() {
         } + local.map { m ->
             Row(m.optString("id"), m.optString("title").ifEmpty { "פגישה" }, "ממתין לסיכום מהמחשב", m.optLong("start"), m.optLong("end") - m.optLong("start"))
         }).sortedByDescending { it.start }
-        if (listFresh == false && at > 0) { gap(10); body.addView(text("📦 " + MePeriods.savedNotice(at), 13f, col.accent)) }
+        if (listFresh == false && at > 0) { gap(10); body.addView(text("📦 " + MePeriods.savedNotice(at), 13f, Pal.accentTx)) }
         gap(22)
         picker.clear()
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
@@ -254,7 +255,7 @@ class MeetingActivity : Activity() {
     private fun showForm() {
         showing = ""
         body.removeAllViews()
-        body.addView(text("‹ כל הפגישות", 14f, col.accent, true).apply {
+        body.addView(text("‹ כל הפגישות", 14f, Pal.accentTx, true).apply {
             isClickable = true; setPadding(0, 0, 0, px(10)); setOnClickListener { form = false; startTitle = ""; render() } })
         body.addView(text("📋 פגישה חדשה", 24f, bold = true))
         gap(6)
@@ -280,7 +281,7 @@ class MeetingActivity : Activity() {
         }
         if (!ListenService.on && !MainActivity.canRecord(this)) {   // not allowed to switch the microphone on from here
             startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
-            Toast.makeText(this, "קודם צריך להפעיל את שמע במסך הראשי", Toast.LENGTH_LONG).show()
+            Lang.toast(this, "קודם צריך להפעיל את שמע במסך הראשי", Toast.LENGTH_LONG).show()
             finish(); return
         }
         val id = "m" + System.currentTimeMillis()
@@ -292,7 +293,7 @@ class MeetingActivity : Activity() {
 
     override fun onRequestPermissionsResult(rc: Int, perms: Array<out String>, res: IntArray) {
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) begin(startTitle)
-        else Toast.makeText(this, "בלי הרשאת מיקרופון אי אפשר להקליט", Toast.LENGTH_LONG).show()
+        else Lang.toast(this, "בלי הרשאת מיקרופון אי אפשר להקליט", Toast.LENGTH_LONG).show()
     }
 
     // ------------------------------------------------------------ recording
@@ -499,8 +500,8 @@ class MeetingActivity : Activity() {
                 setSpan(android.text.style.StyleSpan(Typeface.BOLD), 1, flag.length + 3, 0)
             }
             r.background = when (m) {
-                Segment.START, Segment.END, Segment.BOTH -> GradientDrawable().apply { setColor(Color.parseColor("#29EAA45E")); cornerRadius = px(10).toFloat(); setStroke(px(1), col.accent) }
-                Segment.IN -> round(Color.parseColor("#1AEAA45E"), 10)
+                Segment.START, Segment.END, Segment.BOTH -> GradientDrawable().apply { setColor(Pal.accentA); cornerRadius = px(10).toFloat(); setStroke(px(1), col.accent) }
+                Segment.IN -> round(Pal.accentB, 10)
                 else -> null
             }
         }
@@ -510,7 +511,7 @@ class MeetingActivity : Activity() {
     private fun section(head: String, items: List<String>, bullets: Boolean = true) {
         if (items.isEmpty()) return
         val c = card()
-        c.addView(text(head, 14f, col.accent, true))
+        c.addView(text(head, 14f, Pal.accentTx, true))
         for (s in items) c.addView(text((if (bullets) "• " else "") + s, 16f).apply { setPadding(0, px(6), 0, 0) })
         body.addView(c)
         gap(10)
@@ -536,7 +537,7 @@ class MeetingActivity : Activity() {
 
     private fun copy(j: JSONObject) {
         (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("סיכום פגישה", shareText(j, true)))
-        Toast.makeText(this, "הסיכום והתמלול הועתקו", Toast.LENGTH_SHORT).show()
+        Lang.toast(this, "הסיכום והתמלול הועתקו", Toast.LENGTH_SHORT).show()
     }
 
     private fun resummarise() {

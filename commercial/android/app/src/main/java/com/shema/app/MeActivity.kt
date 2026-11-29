@@ -33,9 +33,9 @@ import kotlin.concurrent.thread
 class MeActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private val col = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val sage = Color.parseColor("#86BBA8"); val rose = Color.parseColor("#E48A7F")
+        val bg = Pal.bg; val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val sage = Pal.sage; val rose = Pal.rose
     }
     private var dp = 1f
     private lateinit var body: LinearLayout
@@ -57,12 +57,12 @@ class MeActivity : Activity() {
     }
     private fun chip(t: String, on: Boolean = false, onClick: (() -> Unit)?) = TextView(this).apply {
         text = t; textSize = 14f; setTextColor(if (on) col.accent else col.ink); gravity = Gravity.CENTER
-        background = round(col.surface2, 14, if (on) col.accent else Color.parseColor("#33FFECD6"))
+        background = round(col.surface2, 14, if (on) col.accent else Pal.line2)
         setPadding(px(12), px(7), px(12), px(7))
         if (onClick != null) { isClickable = true; setOnClickListener { onClick() } } else alpha = 0.35f
     }
     private fun card() = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL; background = round(col.surface, 18, Color.parseColor("#1CFFECD6"))
+        orientation = LinearLayout.VERTICAL; background = round(col.surface, 18, Pal.line)
         setPadding(px(16), px(14), px(16), px(14))
     }
     private fun LinearLayout.gap(h: Int) = addView(View(this@MeActivity), LinearLayout.LayoutParams(1, px(h)))
@@ -73,12 +73,13 @@ class MeActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
         kind = if (intent?.getStringExtra("kind") == "day") "day" else "week"
         start = MePeriods.start(kind, LocalDate.now())
         autoBack = true
         body = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setPadding(px(18), px(22), px(18), px(40))
         }
         setContentView(ScrollView(this).apply { setBackgroundColor(col.bg); addView(body) })
@@ -150,7 +151,7 @@ class MeActivity : Activity() {
 
         val r = result
         movedNote?.let { body.gap(8); body.addView(text(it, 13f, col.faint)) }
-        if (r?.fromCache == true) { body.gap(8); body.addView(text("📦 " + MePeriods.savedNotice(r.fetchedMs), 13f, col.accent)) }
+        if (r?.fromCache == true) { body.gap(8); body.addView(text("📦 " + MePeriods.savedNotice(r.fetchedMs), 13f, Pal.accentTx)) }
         if (r == null || r.json == null) {
             body.gap(14)
             val c = card()
@@ -247,7 +248,7 @@ class MeActivity : Activity() {
         c.gap(4)
         c.addView(text("גובה = זמן שיחה · צבע = הטון בקולות (ירוק חיובי, אדום מתוח)", 12f, col.faint))
         c.gap(8)
-        val names = listOf("א", "ב", "ג", "ד", "ה", "ו", "ש")
+        val names = if (Lang.en) listOf("S", "M", "T", "W", "T", "F", "S") else listOf("א", "ב", "ג", "ד", "ה", "ו", "ש")
         val chart = object : View(this) {
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             override fun onDraw(cv: Canvas) {

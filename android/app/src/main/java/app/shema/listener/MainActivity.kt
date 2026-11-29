@@ -90,7 +90,7 @@ class MainActivity : Activity() {
     private val c = object {
         val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815")
         val surface2 = Color.parseColor("#25201C"); val ink = Color.parseColor("#F4EDE5")
-        val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
+        val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#9C9184")
         val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B")
         val sage = Color.parseColor("#86BBA8"); val rose = Color.parseColor("#E48A7F")
         val rec = Color.parseColor("#E5484D"); val off = Color.parseColor("#6F665C")

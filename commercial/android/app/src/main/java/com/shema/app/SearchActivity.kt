@@ -35,10 +35,10 @@ import kotlin.concurrent.thread
 class SearchActivity : Activity() {
     private val ui = Handler(Looper.getMainLooper())
     private val col = object {
-        val bg = Color.parseColor("#13100E"); val surface = Color.parseColor("#1C1815"); val surface2 = Color.parseColor("#25201C")
-        val ink = Color.parseColor("#F4EDE5"); val dim = Color.parseColor("#B1A597"); val faint = Color.parseColor("#958A7D")
-        val accent = Color.parseColor("#EAA45E"); val accentInk = Color.parseColor("#1B130B")
-        val sage = Color.parseColor("#86BBA8"); val rose = Color.parseColor("#E48A7F"); val sky = Color.parseColor("#8FB3E0")
+        val bg = Pal.bg; val surface = Pal.surface; val surface2 = Pal.surface2
+        val ink = Pal.ink; val dim = Pal.dim; val faint = Pal.faint
+        val accent = Pal.accent; val accentInk = Pal.accentInk
+        val sage = Pal.sage; val rose = Pal.rose; val sky = Pal.sky
     }
     private var dp = 1f
     private var range = "today"
@@ -69,9 +69,10 @@ class SearchActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        Lang.attach(this)
         dp = resources.displayMetrics.density
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; layoutDirection = View.LAYOUT_DIRECTION_RTL
+            orientation = LinearLayout.VERTICAL; layoutDirection = Lang.dir
             setPadding(px(16), px(20), px(16), px(28))
         }
         root.addView(text("חיפוש ושאלות", 22f, bold = true))
@@ -185,7 +186,7 @@ class SearchActivity : Activity() {
 
     private fun showSummary(j: JSONObject) {
         val c = card()
-        c.addView(text("סיכום · ${j.optInt("conversations")} שיחות", 16f, col.accent, true))
+        c.addView(text("סיכום · ${j.optInt("conversations")} שיחות", 16f, Pal.accentTx, true))
         c.addView(text(j.optString("summary"), 16f), )
         val hl = j.optJSONArray("highlights") ?: JSONArray()
         for (i in 0 until hl.length()) c.add(text("• " + hl.getString(i), 14f, col.dim), 6)
@@ -241,7 +242,7 @@ class SearchActivity : Activity() {
         var feel = false                                  // tone / emotion only where the PC has it (not in Shema Pro)
         statsBox.addView(gap(14))
         val c = card()
-        c.addView(text("מי דיבר" + if (cached) " (נשמר, המחשב לא זמין)" else "", 16f, col.accent, true))
+        c.addView(text("מי דיבר" + if (cached) " (נשמר, המחשב לא זמין)" else "", 16f, Pal.accentTx, true))
         val before = if (j.isNull("minutes_before")) "" else {
             val d = j.optDouble("minutes") - j.optDouble("minutes_before")
             " · " + (if (d >= 0) "+" else "") + "%.0f".format(d) + " דק׳ מהתקופה הקודמת"
