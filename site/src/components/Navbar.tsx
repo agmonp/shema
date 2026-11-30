@@ -25,7 +25,9 @@ export default function Navbar() {
         </a>
 
         <div className="flex items-center gap-2">
-          <div className={`transition-all duration-500 ${past ? 'visible translate-y-0 opacity-100' : 'invisible -translate-y-2 opacity-0'}`}>
+          {/* on phones the two compact buttons and the language link don't fit together (375px):
+              the language link shows at the top, the buttons once the hero's buttons are gone */}
+          <div className={`transition-all duration-500 ${past ? 'visible translate-y-0 opacity-100' : 'invisible hidden -translate-y-2 opacity-0 sm:block'}`}>
             <DownloadButtons size="sm" className="!flex-nowrap !gap-2" />
           </div>
           {/* the other language's page; ?lang= remembers the choice, see the script at the top of index.html / en.html */}
@@ -34,7 +36,7 @@ export default function Navbar() {
             lang={EN ? 'he' : 'en'}
             dir={EN ? 'rtl' : 'ltr'}
             hrefLang={EN ? 'he' : 'en'}
-            className="hairline shrink-0 rounded-full px-3 py-1.5 text-[13px] font-medium text-bone/80 transition-colors hover:text-bone"
+            className={`hairline shrink-0 rounded-full px-3 py-1.5 text-[13px] font-medium text-bone/80 transition-colors hover:text-bone ${past ? 'hidden sm:inline' : ''}`}
           >
             {EN ? 'עברית' : 'English'}
           </a>
