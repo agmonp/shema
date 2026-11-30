@@ -1196,7 +1196,7 @@
     ["להסיר את המפתח", "Remove the key"],
     ["מפתח מנוי מהאתר", "Subscription key from the website"],
     ["להפעיל", "Activate"],
-    ["אחרי התשלום באתר המפתח מגיע במייל. נבדק מול האתר פעם ביום, ועובד גם שבוע בלי אינטרנט.", "After paying on the website the key arrives by email. It is checked once a day and keeps working for a week without internet."],
+    ["אחרי התשלום באתר, Polar שולחים מייל: לוחצים בו על Access purchase ומעתיקים את המפתח (מתחיל באותיות SHEMA). נבדק מול האתר פעם ביום, ועובד גם שבוע בלי אינטרנט.", "After paying on the website you get an email from Polar: click Access purchase in it and copy the key (it starts with SHEMA). It is checked once a day and keeps working for a week without internet."],
     ["המנוי הופעל ✓", "Subscription activated ✓"],
     ["אין חיבור לאתר המנויים. נסה שוב בעוד רגע.", "Can't reach the subscription site. Try again in a moment."],
     ["המפתח לא נמצא או לא פעיל", "The key wasn't found or isn't active"],

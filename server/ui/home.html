@@ -2572,7 +2572,7 @@ function planCard(p){
   const key = !p.store ? "" : p.key_set && p.key_status === "granted"
     ? `<div class="setrow"><span class="legend" style="margin:0">מפתח מהאתר: …${esc(p.key_tail)}</span><button class="ghost" id="keyrm">להסיר את המפתח</button></div>`
     : `<div class="setrow"><input id="keyin" placeholder="מפתח מנוי מהאתר" aria-label="מפתח מנוי מהאתר" autocomplete="off" spellcheck="false"><button class="go" id="keygo">להפעיל</button></div>
-       <div class="legend">אחרי התשלום באתר המפתח מגיע במייל. נבדק מול האתר פעם ביום, ועובד גם שבוע בלי אינטרנט.</div>`;
+       <div class="legend">אחרי התשלום באתר, Polar שולחים מייל: לוחצים בו על Access purchase ומעתיקים את המפתח (מתחיל באותיות SHEMA). נבדק מול האתר פעם ביום, ועובד גם שבוע בלי אינטרנט.</div>`;
   return `<div class="card plan" id="plancard"><h2>מנוי שמע Pro</h2>${st}${bad}${buy}${key}</div>`;
 }
 function wirePlan(){
