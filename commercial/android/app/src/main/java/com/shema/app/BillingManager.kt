@@ -30,8 +30,12 @@ class BillingManager(private val context: Context, private val listener: Billing
         const val TRIAL_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000L
 
         fun trialActive(c: Context) = System.currentTimeMillis() - Prefs.firstInstallTime(c) < TRIAL_MS
-        /** Pro from Google Play, a gift code for this phone, or the trial */
-        fun hasAccess(c: Context) = Prefs.isSubscribed(c) || Gift.active(c) || trialActive(c)
+        /** this phone's own Pro (Google Play or a gift code), the one it reports to the PC; never the PC's back */
+        fun ownPro(c: Context) = Prefs.isSubscribed(c) || Gift.active(c)
+        /** one subscription per home: the paired PC has a key bought on the website (seen in the last 7 days) */
+        fun homePro(c: Context) = Prefs.pcProUntil(c) > System.currentTimeMillis()
+        /** Pro from Google Play, a gift code for this phone, the home's PC, or the trial */
+        fun hasAccess(c: Context) = ownPro(c) || homePro(c) || trialActive(c)
     }
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -196,7 +200,7 @@ class BillingManager(private val context: Context, private val listener: Billing
      */
     fun evaluateEntitlement(): Boolean {
         val isSubscribed = Prefs.isSubscribed(context)
-        val isGift = !isSubscribed && Gift.active(context)
+        val isGift = !isSubscribed && (Gift.active(context) || homePro(context))     // a gift, or Pro through the home's PC
         val installTime = Prefs.firstInstallTime(context)
         val now = System.currentTimeMillis()
         val trialElapsed = now - installTime

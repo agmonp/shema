@@ -626,6 +626,14 @@ details.tlbox>.card{margin-top:8px}
 .seg button{min-height:40px;padding:0 16px;border-radius:9px;color:var(--dim);font-size:14px}
 .seg button[aria-checked=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .setrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0}
+/* Shema Pro (2026-11-30): the trial / subscription line and its card */
+.planbar{margin-top:12px;padding:12px 16px;border-radius:var(--r);background:var(--card);border:1px solid var(--line2);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.planbar b{color:var(--ink)} .planbar span{color:var(--muted);flex:1;min-width:200px}
+.planbar.locked{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 9%,var(--card))}
+.planbar a,.plan .go{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:8px 16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600;min-height:40px;display:inline-flex;align-items:center}
+.plan .state{font-size:18px;font-weight:700;color:var(--ink)} .plan .state.ok{color:var(--sage)}
+.plan input{flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:inherit;direction:ltr}
+.plan .ghost{background:none;border:1px solid var(--line2);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;min-height:40px}
 .setrow>span{flex:0 0 130px;font-weight:500}
 @media (max-width:1100px){ .daygrid{grid-template-columns:minmax(0,1fr)} .daygrid .rail{position:static} }
 @media (max-width:900px){
@@ -670,6 +678,7 @@ details.tlbox>.card{margin-top:8px}
 </aside>
 <div class="wrap">
   <div id="alarm"></div>
+  <div id="planbar"></div>
   <div id="recbar"></div>
   <div id="phones"></div>
   <nav class="subnav" id="subnav" hidden aria-label="הגדרות">
@@ -860,6 +869,7 @@ async function status(){
   const s = await J("/home/api/status");
   if (s.pc_rec) recBar(s.pc_rec);
   source(s);
+  planBar(s.plan, (s.chunks || {}).new || 0);
   const n = s.chunks || {};
   $("#status").innerHTML = `קטעים: ${n.done || 0} נותחו${n.new ? `, ${n.new} בתור` : ""}${n.failed ? `, ${n.failed} נכשלו` : ""}`;
   $("#store").textContent = `📦 ${fmtMB((s.audio_mb || 0))} שמע`;
@@ -2536,12 +2546,64 @@ async function showPrivacy(){
   $("#savedirs").onclick = async () => { await POST("/home/api/import_dirs", {dirs: $("#dirs").value.split("\n").map(x => x.trim()).filter(Boolean)}); toast("נשמר"); };
 }
 
+// ---------------------------------------------------------------- Shema Pro (2026-11-30): one subscription per home
+// the PC is open in its 14-day trial, with a paired phone that has Pro, or with a key bought on the website
+let PLAN = null;
+function planBar(p, waiting){
+  PLAN = p || PLAN;
+  const el = $("#planbar"); if (!el) return;
+  if (!p || p.state === "pro" || (p.state === "trial" && p.days_left > 3) || location.hash === "#settings") { el.innerHTML = ""; return; }
+  el.innerHTML = p.state === "trial"
+    ? `<div class="planbar"><b>${p.days_left === 1 ? "נשאר יום אחד לניסיון" : `נשארו ${p.days_left} ימים לניסיון`}</b><span>אחרי הניסיון ממשיכים עם מנוי שמע Pro אחד לכל הבית: בטלפון או באתר.</span><a href="#settings">למנוי</a></div>`
+    : `<div class="planbar locked"><b>תקופת הניסיון הסתיימה</b><span>ההקלטות ממשיכות להישמר${waiting ? ` (${waiting} מחכות)` : ""}, ומה שכבר נשמר פתוח לקריאה. כדי לתמלל ולסכם הקלטות חדשות צריך מנוי שמע Pro.</span><a href="#settings">למנוי</a></div>`;
+}
+function planCard(p){
+  if (!p) return `<div class="card plan" id="plancard"><h2>מנוי שמע Pro</h2><div class="legend">טוען…</div></div>`;
+  const st = p.state === "pro"
+    ? `<div class="state ok">פעיל ✓</div><div class="legend">${p.source === "licence" ? `דרך מפתח מהאתר (…${esc(p.key_tail)}). הטלפון המחובר נפתח איתו.` : "דרך המנוי בטלפון המחובר."}</div>`
+    : p.state === "trial"
+    ? `<div class="state">${p.days_left === 1 ? "נשאר יום אחד לניסיון" : `נשארו ${p.days_left} ימים לניסיון`}</div><div class="legend">הניסיון נגמר ב-${esc(p.trial_end)}. מנוי אחד לכל הבית פותח את המחשב ואת הטלפון.</div>`
+    : `<div class="state">תקופת הניסיון הסתיימה</div><div class="legend">ההקלטות נשמרות ומה שכבר נשמר פתוח. תמלול וסיכום של הקלטות חדשות יחזרו עם מנוי.</div>`;
+  const bad = p.key_set && p.key_status && p.key_status !== "granted"
+    ? `<div class="legend" style="color:var(--rose)">המפתח לא פעיל (${esc(p.key_status)}). אם המנוי בוטל או שהתשלום נכשל, אפשר לחדש באתר.</div>` : "";
+  const buy = p.state === "pro" ? "" : `<div class="setrow">${p.buy_url ? `<a class="go" href="${esc(p.buy_url)}" target="_blank" rel="noopener">להירשם באתר</a>` : ""}
+      <span class="legend" style="margin:0;flex:1;min-width:200px;width:auto">${p.buy_url ? "או " : ""}להירשם באפליקציה בטלפון (Google Play). מנוי אחד מספיק לשניהם.</span></div>`;
+  const key = !p.store ? "" : p.key_set && p.key_status === "granted"
+    ? `<div class="setrow"><span class="legend" style="margin:0">מפתח מהאתר: …${esc(p.key_tail)}</span><button class="ghost" id="keyrm">להסיר את המפתח</button></div>`
+    : `<div class="setrow"><input id="keyin" placeholder="מפתח מנוי מהאתר" aria-label="מפתח מנוי מהאתר" autocomplete="off" spellcheck="false"><button class="go" id="keygo">להפעיל</button></div>
+       <div class="legend">אחרי התשלום באתר המפתח מגיע במייל. נבדק מול האתר פעם ביום, ועובד גם שבוע בלי אינטרנט.</div>`;
+  return `<div class="card plan" id="plancard"><h2>מנוי שמע Pro</h2>${st}${bad}${buy}${key}</div>`;
+}
+function wirePlan(){
+  const go = $("#keygo"), rm = $("#keyrm");
+  if (go) go.onclick = async () => {
+    const k = $("#keyin").value.trim(); if (!k) return;
+    go.disabled = true;
+    const r = await POST("/home/api/licence", {key: k}).catch(() => null);
+    go.disabled = false;
+    if (!r) { toast("לא הצליח להתחבר למחשב"); return; }
+    toast(r.ok ? "המנוי הופעל ✓" : r.status === "offline" ? "אין חיבור לאתר המנויים. נסה שוב בעוד רגע." : "המפתח לא נמצא או לא פעיל");
+    drawPlan(r.plan);
+  };
+  if (rm) rm.onclick = async () => {
+    if (!confirm("להסיר את מפתח המנוי מהמחשב הזה?")) return;
+    const r = await POST("/home/api/licence", {remove: true}).catch(() => null);
+    if (r) drawPlan(r.plan);
+  };
+}
+function drawPlan(p){
+  PLAN = p || PLAN;
+  const c = $("#plancard"); if (!c) return;
+  c.outerHTML = planCard(PLAN); wirePlan();
+}
+
 // ---------------------------------------------------------------- Settings (2026-11-29): a hub + the look and the language
 function showSettings(){
   let th = "light"; try { th = localStorage.getItem("shema.theme") || "light"; } catch (e) {}
   const en = window.SHEMA_LANG === "en";
   const opt = (v, t, cur, attr) => `<button role="radio" aria-checked="${v === cur}" data-${attr}="${v}">${t}</button>`;
   $("#main").innerHTML = `<h1 style="margin:0 0 16px;font-size:28px">הגדרות</h1>
+    ${planCard(PLAN)}
     <div class="card"><h2>תצוגה ושפה</h2>
       <div class="setrow"><span>ערכת צבעים</span><div class="seg" role="radiogroup" aria-label="ערכת צבעים">${opt("light", "בהיר", th, "th")}${opt("dark", "כהה רך", th, "th")}${opt("auto", "לפי המערכת", th, "th")}</div></div>
       <div class="setrow"><span>שפת המסך</span><div class="seg" role="radiogroup" aria-label="שפת המסך" data-noi18n><button role="radio" aria-checked="${!en}" data-lg="he" lang="he">עברית</button><button role="radio" aria-checked="${en}" data-lg="en" lang="en">English</button></div></div>
@@ -2554,6 +2616,8 @@ function showSettings(){
       <a href="#system"><b>מערכת ומכשירים</b><span>טלפונים מחוברים, עיבוד, אחסון ועדכונים</span></a>
       <a href="#asr"><b>איכות התמלול</b><span>מדידה ותיקון של התמלול</span></a>
     </div>`;
+  wirePlan();
+  J("/home/api/status").then(s => drawPlan(s.plan)).catch(() => {});
   document.querySelectorAll("[data-th]").forEach(b => b.onclick = () => {
     try { localStorage.setItem("shema.theme", b.dataset.th); } catch (e) {}
     let t = b.dataset.th; if (t === "auto") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";

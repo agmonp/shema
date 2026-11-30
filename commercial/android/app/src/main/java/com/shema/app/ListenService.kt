@@ -440,6 +440,7 @@ class ListenService : Service() {
         return "device=${device()}&state=$st&sent=$sent&queued=$queued&role=${Prefs.role(this)}&bat=$batPct&sil=${if (silenced) 1 else 0}" +
             "&qmb=${"%.1f".format(Locale.US, queuedBytes / 1e6)}&oldest=${if (oldestMs > 0) (System.currentTimeMillis() - oldestMs) / 1000 else 0}" +
             "&skew=$skew&vpn=${if (vpnOn) 1 else 0}&chg=${if (charging) 1 else 0}&speech=${"%.0f".format(Locale.US, speechSecToday())}" +
+            "&pro=${if (BillingManager.ownPro(this)) 1 else 0}" +                 // one subscription per home (PC 1.0.20+)
             "&tl=" + URLEncoder.encode(tl, "UTF-8")
     }
 
@@ -471,6 +472,9 @@ class ListenService : Service() {
                     if (d != null) { digestTeach = d.optInt("teach"); digestTasks = d.optInt("tasks_open"); maybeDigest(d) }
                     j.optJSONArray("meetings_done")?.let { a -> for (i in 0 until a.length()) meetingReady(a.optString(i)) }
                     j.optJSONArray("reminders")?.let { Reminders.sync(this, it) }       // only what the user asked for (PC 1.0.12+)
+                    j.optJSONObject("plan")?.let { p ->                                  // the PC's key from the website opens this phone
+                        Prefs.setPcProUntil(this, if (p.optBoolean("home_pro")) System.currentTimeMillis() + 7 * 86_400_000L else 0L)
+                    }
                 }
             } catch (e: Exception) { }
         }

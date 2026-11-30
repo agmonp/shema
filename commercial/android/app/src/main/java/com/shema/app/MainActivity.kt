@@ -837,7 +837,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         subPill.contentDescription = null
         when {
             isSubscribed -> subPill.text = "פעיל ✓"
-            isGift -> subPill.text = "פעיל 🎁"
+            isGift -> subPill.text = if (Gift.active(this)) "פעיל 🎁" else "פעיל · דרך המחשב"
             isTrial -> subPill.text = "ניסיון · עוד $daysRemaining ימים"
             else -> { subPill.text = "שדרוג"; subPill.setTextColor(Pal.accentTx); subPill.background = round(c.surface2, 10, c.accent) }
         }

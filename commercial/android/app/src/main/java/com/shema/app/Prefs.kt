@@ -57,6 +57,9 @@ object Prefs {
     /** Commercial & Google Play Compliance preferences */
     fun isSubscribed(c: Context) = p(c).getBoolean("is_subscribed", false)
     fun setSubscribed(c: Context, v: Boolean) = p(c).edit().putBoolean("is_subscribed", v).apply()
+    /** 2026-11-30: the paired PC holds a Shema Pro key from the website -> this phone is open too, until this time (ms) */
+    fun pcProUntil(c: Context) = p(c).getLong("pc_pro_until", 0L)
+    fun setPcProUntil(c: Context, v: Long) = p(c).edit().putLong("pc_pro_until", v).apply()
 
     /** the gift code this phone got (Gift.kt checks it every time) */
     fun gift(c: Context) = p(c).getString("gift_code", "")!!

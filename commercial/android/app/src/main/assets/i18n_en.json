@@ -4788,6 +4788,98 @@
 "Installed and checked"
 ],
 [
+"מנוי שמע Pro",
+"Shema Pro subscription"
+],
+[
+"נשאר יום אחד לניסיון",
+"1 day of the trial left"
+],
+[
+"אחרי הניסיון ממשיכים עם מנוי שמע Pro אחד לכל הבית: בטלפון או באתר.",
+"After the trial, one Shema Pro subscription covers the whole home: on the phone or on the website."
+],
+[
+"למנוי",
+"Subscribe"
+],
+[
+"תקופת הניסיון הסתיימה",
+"The trial has ended"
+],
+[
+"ההקלטות ממשיכות להישמר",
+"Recordings are still kept"
+],
+[
+", ומה שכבר נשמר פתוח לקריאה. כדי לתמלל ולסכם הקלטות חדשות צריך מנוי שמע Pro.",
+", and everything saved stays open. To transcribe and summarise new recordings you need Shema Pro."
+],
+[
+"פעיל ✓",
+"On ✓"
+],
+[
+"דרך המנוי בטלפון המחובר.",
+"Through the subscription on the paired phone."
+],
+[
+"מנוי אחד לכל הבית פותח את המחשב ואת הטלפון.",
+"One subscription for the home opens both the PC and the phone."
+],
+[
+"ההקלטות נשמרות ומה שכבר נשמר פתוח. תמלול וסיכום של הקלטות חדשות יחזרו עם מנוי.",
+"Recordings are kept and everything saved stays open. Transcribing and summarising new recordings comes back with a subscription."
+],
+[
+"להירשם באתר",
+"Subscribe on the website"
+],
+[
+"להירשם באפליקציה בטלפון (Google Play). מנוי אחד מספיק לשניהם.",
+"subscribe in the phone app (Google Play). One subscription covers both."
+],
+[
+"או להירשם באפליקציה בטלפון (Google Play). מנוי אחד מספיק לשניהם.",
+"or subscribe in the phone app (Google Play). One subscription covers both."
+],
+[
+"להסיר את המפתח",
+"Remove the key"
+],
+[
+"מפתח מנוי מהאתר",
+"Subscription key from the website"
+],
+[
+"להפעיל",
+"Activate"
+],
+[
+"אחרי התשלום באתר המפתח מגיע במייל. נבדק מול האתר פעם ביום, ועובד גם שבוע בלי אינטרנט.",
+"After paying on the website the key arrives by email. It is checked once a day and keeps working for a week without internet."
+],
+[
+"המנוי הופעל ✓",
+"Subscription activated ✓"
+],
+[
+"אין חיבור לאתר המנויים. נסה שוב בעוד רגע.",
+"Can't reach the subscription site. Try again in a moment."
+],
+[
+"המפתח לא נמצא או לא פעיל",
+"The key wasn't found or isn't active"
+],
+[
+"להסיר את מפתח המנוי מהמחשב הזה?",
+"Remove the subscription key from this PC?"
+],
+[
+"לא הצליח להתחבר למחשב",
+"Couldn't reach the PC"
+],
+[
 "עברית",
 "עברית"
 ],
@@ -5570,10 +5662,6 @@
 [
 "לא נפתח בוחר התיקיות",
 "The folder picker didn't open"
-],
-[
-"פעיל ✓",
-"On ✓"
 ],
 [
 "פעיל 🎁",
@@ -6854,5 +6942,9 @@
 [
 "🌙 ערכת צבעים כהה רכה",
 "🌙 Soft dark colours"
+],
+[
+"פעיל · דרך המחשב",
+"Active · through the PC"
 ]
 ]

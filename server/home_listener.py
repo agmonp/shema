@@ -222,6 +222,31 @@ def iso(dt):
     return dt.strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3]
 
 
+_plan_ready = False
+
+
+def plan_init():
+    """Shema Pro (server/plan.py) for this data folder; a scratch folder (SHEMA_DATA / HOME_DATA) keeps its own trial"""
+    global _plan_ready
+    import plan
+    plan.init(HOME, registry=not (os.environ.get("SHEMA_DATA") or os.environ.get("HOME_DATA")))
+    _plan_ready = True
+
+
+def plan_allowed():
+    import plan
+    if not _plan_ready:
+        plan_init()
+    return plan.allowed()
+
+
+def plan_info():
+    import plan
+    if not _plan_ready:
+        plan_init()
+    return plan.info()
+
+
 def log(msg):
     line = time.strftime("[%H:%M:%S] ") + msg
     try:
@@ -1350,6 +1375,11 @@ class Worker(threading.Thread):
             log("models released (idle)")
         requeue_failed()
         try:
+            import plan
+            plan.check_key()                  # the website licence: online once a day
+        except Exception as exc:  # noqa: BLE001
+            log(f"licence check failed {exc!r}")
+        try:
             import asr_update
             asr_update.maybe_run()            # every 90 days, when no chunk is waiting
         except Exception as exc:  # noqa: BLE001
@@ -1366,8 +1396,11 @@ class Worker(threading.Thread):
         retention()
 
     def step(self):
+        # 2026-11-30 Shema Pro: without it new recordings wait (kept, not lost); voice samples still go through
+        locked = not plan_allowed()
         with db() as c:
-            row = c.execute("SELECT * FROM chunks WHERE status='new' ORDER BY (kind='enroll') DESC, (coalesce(ctx,'') LIKE 'meet:%') DESC, start LIMIT 1").fetchone()
+            row = c.execute("SELECT * FROM chunks WHERE status='new' " + ("AND kind='enroll' " if locked else "") +
+                            "ORDER BY (kind='enroll') DESC, (coalesce(ctx,'') LIKE 'meet:%') DESC, start LIMIT 1").fetchone()
         if not row:
             return False
         self.busy = True
@@ -3733,7 +3766,8 @@ def api(path, qs):
                     "owner_samples": owner_enrolled(c, clean_device(qs["device"][0])) if "device" in qs else None,
                     "digest": digest() if "device" in qs else None,
                     "meetings_done": meetings_done(c, clean_device(qs["device"][0])) if "device" in qs else None,
-                    "reminders": reminders(c) if "device" in qs else None}
+                    "reminders": reminders(c) if "device" in qs else None,
+                    "plan": plan_info()}
         if path == "/home/api/pc_rec":                    # the PC's own recording + what it can record from
             return {"rec": pc_rec_status(), "devices": pc_devices(fresh="fresh" in qs)}
         if path == "/home/api/coverage":
@@ -3928,7 +3962,7 @@ class Handler(BaseHTTPRequestHandler):
                       "/home/api/asr_settings", "/home/api/asr_glossary", "/home/api/asr_rollback", "/home/api/asr_install",
                       "/home/api/asr_nominate", "/home/api/forget_phone", "/home/api/split", "/home/api/unsplit",
                       "/home/api/pc_rec", "/home/api/decision", "/home/api/task_remind", "/home/api/delete_items", "/home/api/update",
-                      "/home/api/language"):
+                      "/home/api/language", "/home/api/licence"):
             phone_ok = u.path in ("/home/api/label", "/home/api/task", "/home/api/task_remind", "/home/api/delete_items", "/home/api/decision","/home/api/teach_skip", "/home/api/split", "/home/api/unsplit")       # teaching + task checking also from the paired phone
             if not (self._authed() if phone_ok else self._local()):
                 return self._send(403, {"error": "only from this PC" if not phone_ok else "bad token"})
@@ -3989,6 +4023,15 @@ class Handler(BaseHTTPRequestHandler):
                     if r.get("ok") and WORKER:
                         WORKER.reload = True
                     return self._send(200, r)
+                if u.path == "/home/api/licence":            # Shema Pro bought on the website: only on this PC's screen
+                    import plan
+                    plan_info()
+                    key = str(b.get("key") or "").strip()[:100]
+                    if b.get("remove") or not key:
+                        plan.remove_key()
+                        return self._send(200, {"ok": True, "plan": plan.info()})
+                    r = plan.check_key(key, force=True) or {"ok": False, "status": "unknown"}
+                    return self._send(200, dict(r, plan=plan.info()))
                 if u.path == "/home/api/language":           # the household's language: transcription + summaries
                     import asr_models
                     lg = str(b.get("language") or "")
@@ -4159,6 +4202,10 @@ class Handler(BaseHTTPRequestHandler):
                        vpn=qs.get("vpn", [None])[0], charging=qs.get("chg", [None])[0],
                        speech_s=qs.get("speech", [None])[0],
                        via="tailscale" if self.client_address[0].startswith("100.") else "lan")
+            if authed and "pro" in qs:                      # app 1.0.26+: this phone's own Pro (Google Play / gift)
+                plan_info()
+                import plan
+                plan.phone_pro(clean_device(qs["device"][0]), qs["pro"][0])
             if qs.get("tl", [""])[0]:
                 try:
                     store_timeline(qs["device"][0], qs["tl"][0], int(qs.get("skew", ["0"])[0] or 0))
@@ -4170,7 +4217,7 @@ class Handler(BaseHTTPRequestHandler):
                 out["local"] = self._local()                # start / stop only at this PC; elsewhere the screen only shows it
             if u.path == "/home/api/status" and not authed and isinstance(out, dict):
                 out = dict(out, digest=None, owner_enrolled=None, owner_samples=None, phones=[], meetings_done=None, pc_rec=None,
-                           reminders=None)  # no codes -> only the clock and counts
+                           reminders=None, plan=None)  # no codes -> only the clock and counts
         except Exception as exc:  # noqa: BLE001
             return self._send(500, {"error": repr(exc)})
         return self._send(200, out) if out is not None else self._send(404, {"error": "not found"})
@@ -4488,6 +4535,7 @@ def main():
     ap.add_argument("--resplit", type=int, help="cut one merged conversation into real ones at gaps in its own utterance times")
     args = ap.parse_args()
     config()
+    plan_init()
     migrate()
     requeue_failed(force=True)
     if args.resplit:

@@ -1174,12 +1174,43 @@
     ["קבצים פגומים", "Damaged files"],
     ["הותקן ונבדק", "Installed and checked"],
 
+    // ---- Shema Pro (2026-11-30)
+    ["מנוי שמע Pro", "Shema Pro subscription"],
+    ["נשאר יום אחד לניסיון", "1 day of the trial left"],
+    ["אחרי הניסיון ממשיכים עם מנוי שמע Pro אחד לכל הבית: בטלפון או באתר.", "After the trial, one Shema Pro subscription covers the whole home: on the phone or on the website."],
+    ["למנוי", "Subscribe"],
+    ["תקופת הניסיון הסתיימה", "The trial has ended"],
+    ["ההקלטות ממשיכות להישמר", "Recordings are still kept"],
+    [", ומה שכבר נשמר פתוח לקריאה. כדי לתמלל ולסכם הקלטות חדשות צריך מנוי שמע Pro.", ", and everything saved stays open. To transcribe and summarise new recordings you need Shema Pro."],
+    ["פעיל ✓", "Active ✓"],
+    ["דרך המנוי בטלפון המחובר.", "Through the subscription on the paired phone."],
+    ["מנוי אחד לכל הבית פותח את המחשב ואת הטלפון.", "One subscription for the home opens both the PC and the phone."],
+    ["ההקלטות נשמרות ומה שכבר נשמר פתוח. תמלול וסיכום של הקלטות חדשות יחזרו עם מנוי.", "Recordings are kept and everything saved stays open. Transcribing and summarising new recordings comes back with a subscription."],
+    ["להירשם באתר", "Subscribe on the website"],
+    ["להירשם באפליקציה בטלפון (Google Play). מנוי אחד מספיק לשניהם.", "subscribe in the phone app (Google Play). One subscription covers both."],
+    ["או להירשם באפליקציה בטלפון (Google Play). מנוי אחד מספיק לשניהם.", "or subscribe in the phone app (Google Play). One subscription covers both."],
+    ["להסיר את המפתח", "Remove the key"],
+    ["מפתח מנוי מהאתר", "Subscription key from the website"],
+    ["להפעיל", "Activate"],
+    ["אחרי התשלום באתר המפתח מגיע במייל. נבדק מול האתר פעם ביום, ועובד גם שבוע בלי אינטרנט.", "After paying on the website the key arrives by email. It is checked once a day and keeps working for a week without internet."],
+    ["המנוי הופעל ✓", "Subscription activated ✓"],
+    ["אין חיבור לאתר המנויים. נסה שוב בעוד רגע.", "Can't reach the subscription site. Try again in a moment."],
+    ["המפתח לא נמצא או לא פעיל", "The key wasn't found or isn't active"],
+    ["להסיר את מפתח המנוי מהמחשב הזה?", "Remove the subscription key from this PC?"],
+    ["לא הצליח להתחבר למחשב", "Couldn't reach the PC"],
+
     // ---- language switch
     ["עברית", "עברית"]
   ];
 
   // Word order differs from Hebrew: whole patterns first.
   var PAT = [
+    [/נשארו (\d+) ימים לניסיון/g, "$1 days of the trial left"],
+    [/\((\d+) מחכות\)/g, "($1 waiting)"],
+    [/הניסיון נגמר ב-([\d-]+)\./g, "The trial ends on $1."],
+    [/דרך מפתח מהאתר \(…(\w*)\)\. הטלפון המחובר נפתח איתו\./g, "Through a key from the website (…$1). The paired phone opens with it too."],
+    [/מפתח מהאתר: …(\w*)/g, "Key from the website: …$1"],
+    [/המפתח לא פעיל \((\w+)\)\. אם המנוי בוטל או שהתשלום נכשל, אפשר לחדש באתר\./g, "The key isn't active ($1). If the subscription was cancelled or a payment failed, you can renew on the website."],
     [/לפני (\d+) שנ׳/g, "$1 s ago"],
     [/לפני (\d+) דק׳/g, "$1 min ago"],
     [/לפני (\d+) שעות/g, "$1 h ago"],
