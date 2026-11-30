@@ -418,7 +418,7 @@ class MeActivity : Activity() {
         for ((k, icon) in listOf("good" to "💛", "hard" to "⚡")) me2?.optJSONArray(k)?.let { a ->
             for (i in 0 until a.length()) a.getJSONObject(i).let { o ->
                 val with = o.optJSONArray("with")?.let { w -> (0 until w.length()).joinToString(", ") { w.optString(it) } }?.takeIf { it.isNotBlank() }
-                rows += "$icon ״${o.optString("text")}״" + (with?.let { " · עם $it" } ?: "") to convOpener(o.optInt("conv"), o.optString("t"))
+                rows += "$icon ${Lang.q(o.optString("text"))}" +(with?.let { " · עם $it" } ?: "") to convOpener(o.optInt("conv"), o.optString("t"))
             }
         }
         if (rows.isEmpty()) return

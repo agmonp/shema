@@ -41,7 +41,7 @@ class ConvActivity : Activity() {
         val accent = Pal.accent; val accentInk = Pal.accentInk; val rose = Pal.rose
         val sky = Pal.sky; val unk = Pal.unk
     }
-    private val palette = listOf("#EAA45E", "#86BBA8", "#8FB3E0", "#E48A7F", "#C9A3E6", "#D8C37A").map { Color.parseColor(it) }
+    private val palette get() = Pal.people
     // 2026-10-20 review: the sure cases (the voice, or you said so) need no tag on every line; only the guesses say so
     private val HOW = mapOf("context" to "לפי ההקשר", "conv" to "כנראה", "call" to "לפי השיחה")
     private var dp = 1f
@@ -359,7 +359,7 @@ class ConvActivity : Activity() {
         val u = lines[p]
         select(p, play = true, scrollList = false)
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(20), px(8), px(20), 0); layoutDirection = Lang.dir }
-        box.addView(text("״${u.optString("text").take(200)}״", 15f))
+        box.addView(text(Lang.q(u.optString("text").take(200)), 15f))
         val cands = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, px(8), 0, 0) }
         box.addView(cands)
         lateinit var d: AlertDialog

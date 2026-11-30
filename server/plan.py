@@ -25,8 +25,8 @@ PHONE_DAYS = 3                 # a phone with Pro unlocks the PC while it was se
 OFFLINE_DAYS = 7               # a licence stays good this long after its last good check
 CHECK_EVERY_S = 24 * 3600
 # --- filled in once the Polar store exists (polar.sh -> Settings: organization id; the product's checkout link)
-POLAR_ORG_ID = os.getenv("SHEMA_POLAR_ORG") or ""
-BUY_URL = os.getenv("SHEMA_BUY_URL") or ""     # e.g. https://buy.polar.sh/polar_cl_...  (the site's "subscribe" button)
+POLAR_ORG_ID = os.getenv("SHEMA_POLAR_ORG") or "5a9d1b3a-9309-4cde-b59b-09a5e2a727bd"     # polar.sh/dashboard/agmon
+BUY_URL = os.getenv("SHEMA_BUY_URL") or "https://buy.polar.sh/polar_cl_uxXzW8eGWDl9Az6Sh6j3xcp30zE90IzPYTlM51Ec69a"  # Shema Pro, $29/yr
 POLAR_VALIDATE = "https://api.polar.sh/v1/customer-portal/license-keys/validate"
 REG_PATH = r"Software\Shema"
 

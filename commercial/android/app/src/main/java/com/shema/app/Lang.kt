@@ -132,6 +132,10 @@ object Lang {
 
     fun s(s: String): String = t(s).toString()
 
+    /** a quote of what was said: Hebrew gershayim, or English quote marks (״ is a right-to-left letter: in English it
+     *  turned the whole line around, "”.about two weeks”") */
+    fun q(s: String): String = if (en) "“$s”" else "״$s״"
+
     fun toast(c: Context, text: CharSequence, duration: Int): Toast { init(c); return Toast.makeText(c, t(text), duration) }
     fun toast(c: Context, resId: Int, duration: Int): Toast = Toast.makeText(c, resId, duration)
 

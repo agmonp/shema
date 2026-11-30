@@ -151,7 +151,8 @@ object Reminders {
         nm.createNotificationChannel(NotificationChannel(CHANNEL, Lang.t("תזכורות שביקשת"), NotificationManager.IMPORTANCE_HIGH))
         val who = r.optString("who").takeIf { it.isNotBlank() && it != "null" }
         val quote = r.optString("quote").takeIf { it.isNotBlank() && it != "null" }
-        val body = listOfNotNull(who, quote?.let { "״$it״" }).joinToString(": ").ifEmpty { "תזכורת שביקשת" }
+        Lang.init(c)
+        val body = listOfNotNull(who, quote?.let { Lang.q(it) }).joinToString(": ").ifEmpty { "תזכורת שביקשת" }
         val conv = PendingIntent.getActivity(c, notifId(id),
             Intent(c, ConvActivity::class.java).putExtra("id", r.optInt("conv_id")).putExtra("notif", notifId(id)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)

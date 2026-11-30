@@ -34,7 +34,7 @@ class DayActivity : Activity() {
         val accent = Pal.accent; val accentInk = Pal.accentInk; val rose = Pal.rose
         val sage = Pal.sage; val sky = Pal.sky; val unk = Pal.unk
     }
-    private val palette = listOf("#EAA45E", "#86BBA8", "#8FB3E0", "#E48A7F", "#C9A3E6", "#D8C37A").map { Color.parseColor(it) }
+    private val palette get() = Pal.people
     private var dp = 1f
     private var day: String? = null
     private lateinit var body: LinearLayout

@@ -1174,6 +1174,10 @@
     ["קבצים פגומים", "Damaged files"],
     ["הותקן ונבדק", "Installed and checked"],
 
+    ["אדם", "person"],
+    ["הוסף את", "Add"],
+    ["כאדם חדש", "as a new person"],
+
     // ---- Shema Pro (2026-11-30)
     ["מנוי שמע Pro", "Shema Pro subscription"],
     ["נשאר יום אחד לניסיון", "1 day of the trial left"],
@@ -1205,6 +1209,7 @@
 
   // Word order differs from Hebrew: whole patterns first.
   var PAT = [
+    [/לימדת (\d+) דוגמאות קול/g, "$1 voice examples taught"],
     [/נשארו (\d+) ימים לניסיון/g, "$1 days of the trial left"],
     [/\((\d+) מחכות\)/g, "($1 waiting)"],
     [/הניסיון נגמר ב-([\d-]+)\./g, "The trial ends on $1."],

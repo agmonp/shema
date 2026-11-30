@@ -702,6 +702,7 @@ const $ = s => document.querySelector(s);
   lb.title = en ? "להציג את המסך בעברית" : "Show this screen in English";
   lb.onclick = () => window.setShemaLang(en ? "he" : "en"); }
 const esc =s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const qt = s => window.SHEMA_LANG === "en" ? `“${s}”` : `״${s}״`;     // a quote: Hebrew gershayim, or English quote marks
 const J = async u => (await fetch(u)).json();
 const POST = async (u, b) => (await fetch(u, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b)})).json();
 const COLORS = ["--p0","--p1","--p2","--p3","--p4","--p5"];
@@ -895,7 +896,7 @@ async function showBrief(d){
   el.innerHTML = `<div class="card"><h2>לטיפול</h2><div class="brief">${B.items.map((i, k) =>
     `<div class="it" role="button" tabindex="0" data-k="${k}"><span class="k ${i.kind}${i.sure === false ? " cand" : ""}" title="${i.sure === false ? "הצעה של המחשב: לאשר או לדחות ברשימה" : ""}">${ITEM_K[i.item_kind] || BRIEF_K[i.kind]}${i.sure === false ? "?" : ""}</span>
       <span class="tx">${i.who ? `<b>${esc(i.who)}${i.who_sure === false ? "?" : ""}</b>: ` : ""}${esc(i.text)}${i.due ? ` <span class="chip">${esc(i.due)}</span>` : ""}
-        ${i.t0 ? `<small>${hm(i.t0)}${i.quote ? ` · ״${esc(i.quote)}״` : ""}</small>` : i.kind === "teach" ? "<small>לזהות אותם משפר את הסיכומים והחיפוש</small>" : ""}</span>
+        ${i.t0 ? `<small>${hm(i.t0)}${i.quote ? ` · ${qt(esc(i.quote))}` : ""}</small>` : i.kind === "teach" ? "<small>לזהות אותם משפר את הסיכומים והחיפוש</small>" : ""}</span>
       <span class="src">${BRIEF_SRC[i.src] || ""}</span>
       ${i.id || i.src === "meeting" ? `<span class="acts"><button data-a="done" title="סמן שזה נעשה">✓ בוצע</button><button data-a="del" title="הסר מהרשימה">✕ מחק</button>${i.id ? `<button data-a="remind" class="${i.remind_at ? "on" : ""}" title="${i.remind_at ? "יש תזכורת: לשנות או לבטל" : "תזכורת לטלפון, רק אם תבקש"}" aria-expanded="false">🔔 ${i.remind_at ? esc(remindLabel(i.remind_at)) : "הזכר לי"}</button>` : ""}</span>` : ""}</div>`).join("")}</div></div>`;
   el.querySelectorAll(".it").forEach(b => {
@@ -975,7 +976,7 @@ function bindAsk(){
       <div class="srcs">${C.map(c => `<div class="s"><div class="hd"><span>${c.start.slice(8, 10)}/${c.start.slice(5, 7)}/${c.start.slice(2, 4)} · ${hm(c.start)}</span>
         <b style="color:var(--ink)">${esc(c.topic || "שיחה")}</b>${c.place ? `<span>📍 ${esc(c.place)}</span>` : ""}<a href="#c${c.id}">לשיחה ›</a></div>
         ${(c.lines || []).map(l => `<div class="ln"><button class="pl" data-play="${l.utt_id}" aria-label="נגן את המשפט" title="נגן">▶</button>${who(l)}
-          <a href="${convHref(c.id, l.utt_id)}">״${esc(l.text)}״</a></div>`).join("") || (c.snippet ? `<div class="ln"><span class="sum" style="margin:0">${mark(c.snippet)}</span></div>` : "")}</div>`).join("")}</div>`;
+          <a href="${convHref(c.id, l.utt_id)}">${qt(esc(l.text))}</a></div>`).join("") || (c.snippet ? `<div class="ln"><span class="sum" style="margin:0">${mark(c.snippet)}</span></div>` : "")}</div>`).join("")}</div>`;
     bindPlays(out);
   };
   $("#askgo").onclick = go;
@@ -1063,7 +1064,7 @@ async function askWho(u){
     <div class="hd"><h3>מי אמר את זה?</h3><button class="x" title="סגור (Esc)" aria-label="סגור">×</button></div>
     <div class="meta">${hms(u.t0)}${u.seconds ? ` · ${(+u.seconds).toFixed(1)} שנ׳` : ""}${u.name ? ` · עכשיו: <b style="color:${colorOf(u.name)}">${esc(u.name)}</b>${u.how && HOW[u.how] ? ` (${esc(HOW[u.how])})` : ""}` : ""}</div>
     <div class="mini"></div>
-    <div class="said">${u.media ? `${MEDIA_ICON[u.media] || "📺"} סומן כ${esc(u.media)} (לא תומלל)` : `״${esc((u.text || "").slice(0, 400))}״`}</div>
+    <div class="said">${u.media ? `${MEDIA_ICON[u.media] || "📺"} סומן כ${esc(u.media)} (לא תומלל)` : qt(esc((u.text || "").slice(0, 400)))}</div>
     <button class="ctxbtn" hidden>מה נאמר לפני ואחרי ▾</button><div class="ctx" hidden></div>
     <div class="lbl" id="wl" hidden>אולי</div><div class="cands" id="wc"></div>
     <div class="namebox"><input id="wname" placeholder="הקלד שם, או שם חדש…" autocomplete="off" aria-label="שם הדובר"><div class="sugg" hidden></div></div>
@@ -1119,7 +1120,7 @@ async function askWho(u){
     const exact = PEOPLE.some(p => norm(p.name) === q);
     hi = Math.min(hi, hits.length - (exact ? 1 : 0));
     sg.innerHTML = hits.map((p, i) => `<button data-id="${esc(p.id)}" class="${i === hi ? "on" : ""}">${esc(p.name)}</button>`).join("")
-      + (exact ? "" : `<button class="add ${hi === hits.length ? "on" : ""}" data-new="1">＋ הוסף את ״${esc(inp.value.trim())}״ כאדם חדש</button>`);
+      + (exact ? "" : `<button class="add ${hi === hits.length ? "on" : ""}" data-new="1">＋ הוסף את ${qt(esc(inp.value.trim()))} כאדם חדש</button>`);
     sg.hidden = false;
     sg.querySelectorAll("button").forEach(b => b.onclick = () => b.dataset.new ? send({new_name: inp.value.trim()}) : send({speaker: b.dataset.id}));
   };
@@ -1432,7 +1433,7 @@ async function showTeach(){
       3-5 דוגמאות לכל אדם כבר משפרות מאוד.</span>${taught ? `<span class="chips" style="margin:0">${taught}</span>` : ""}</div>
     <div class="teach">${T.items.map((u, i) => `<div class="tcard ${i === tcur ? "cur" : ""}" data-i="${i}">
       <div class="when">${dmy(u.t0)} ${hms(u.t0)} · ${u.seconds.toFixed(1)} שנ׳${u.conv_id ? ` · <a href="#c${u.conv_id}" style="color:var(--faint)">לשיחה</a>` : ""}</div>
-      <div class="txt">״${esc(u.text)}״${i === tcur ? ` <button class="fixw" title="לתקן את המילים שנאמרו, ואם רוצים להוסיף לסט הזהב">✎ תקן מילים</button>` : ""}</div>
+      <div class="txt">${qt(esc(u.text))}${i === tcur ? ` <button class="fixw" title="לתקן את המילים שנאמרו, ואם רוצים להוסיף לסט הזהב">✎ תקן מילים</button>` : ""}</div>
       ${i === tcur ? `<div class="fixbox" hidden><textarea rows="2" aria-label="מה נאמר בפועל">${esc(u.text)}</textarea>
         <label><input type="checkbox" class="goldchk"> ⭐ המשפט מדויק עכשיו, מילה במילה: הוסף לסט הזהב (בו נמדדת איכות התמלול)</label>
         <div class="row"><button class="ok fixsave">שמור</button><button class="back fixcancel">ביטול</button></div></div>` : ""}
@@ -1877,7 +1878,7 @@ function meetWaiting(v, box){
 const srcLink = (uid, t0) => uid ? `<a class="src" data-j="${uid}" role="button" tabindex="0" title="קפוץ לשורה בתמלול והשמע אותה">▶ ${hms(t0)} · לשורה ›</a>` : "";
 const itemSure = t => ["user", "voice", null, undefined].includes(t.who_how);
 function decRow(d){
-  return `<div class="mit"><div class="bd"><div class="wh" dir="auto">${esc(d.what)}</div>${d.quote ? `<div class="q" dir="auto">״${esc(d.quote)}״</div>` : ""}
+  return `<div class="mit"><div class="bd"><div class="wh" dir="auto">${esc(d.what)}</div>${d.quote ? `<div class="q" dir="auto">${qt(esc(d.quote))}</div>` : ""}
     <div class="meta">${d.said_by ? `<span>נאמר ע״י <b style="color:${colorOf(d.said_by)}">${esc(d.said_by)}</b>${itemSure(d) ? "" : "?"}</span>` : ""}${srcLink(d.utt_id, d.t0)}</div></div>
     <button class="x" data-x="${d.id}" title="לא החלטה / לא נאמר כך: הסר (אפשר לבטל)" aria-label="הסר">✕</button></div>`;
 }
@@ -1888,7 +1889,7 @@ function taskRow(t){
     <div class="meta"><span>אחראי: ${t.owner ? `<b style="color:${colorOf(t.owner)}">${esc(t.owner)}</b>${t.owner === t.said_by && !itemSure(t) ? "?" : ""}` : unset}</span>
       <span>מועד: ${t.due ? `<b>${esc(t.due)}</b>` : unset}</span>
       <span>${esc(ITEM_K[t.kind] || "משימה")}${t.said_by && t.said_by !== t.owner ? ` · אמר/ה ${esc(first(t.said_by))}` : ""}</span>${srcLink(t.utt_id, t.t0)}</div>
-    ${t.quote ? `<div class="q" dir="auto">״${esc(t.quote)}״</div>` : ""}</div>
+    ${t.quote ? `<div class="q" dir="auto">${qt(esc(t.quote))}</div>` : ""}</div>
     <button class="x" data-x="${t.id}" title="לא נכון: הסר (אפשר לבטל)" aria-label="הסר">✕</button></div>`;
 }
 function bindJumps(root){
@@ -2023,7 +2024,7 @@ const segLine = id => SEGX && SEGX.U.find(u => String(u.id) === String(id) && !u
 const segQuery = (a, b, ds, de) => `from=${a}&to=${b}&ds=${ds || 0}&de=${de || 0}`;
 const segUrl = (a, b, ds, de) => `/home/audio/${SEGX.kind}/${encodeURIComponent(SEGX.id)}.m4a?${segQuery(a, b, ds, de)}`;
 const lineWho = u => u.name ? first(u.name) : "לא מזוהה";
-const lineText = u => `״${(u.text || "").trim()}״ (${lineWho(u)}, ${hm(u.t0)})`;
+const lineText = u => `${qt((u.text || "").trim())} (${lineWho(u)}, ${hm(u.t0)})`;
 
 // ⋯ next to a line: share its sound, copy it, start a part from it, or "who said this"
 function lineMenu(u, anchor){
@@ -2158,7 +2159,7 @@ function segAct(s, btn){
       a.onerror = () => { SEG.aud = null; segDraw(); toast("לא הצלחתי להשמיע את הקטע (אולי ההקלטה כבר לא שמורה)."); };
       a.play().then(segDraw).catch(() => {});
     },
-    share: () => shareAudio(segUrl(...q()), `קטע מ${SEGX.kind === "meeting" ? "הפגישה" : "השיחה"}${SEGX.title ? " ״" + SEGX.title + "״" : ""}, ${E.t0.toTimeString().slice(0, 5)}–${E.t1.toTimeString().slice(0, 5)}`, btn),
+    share: () => shareAudio(segUrl(...q()), `קטע מ${SEGX.kind === "meeting" ? "הפגישה" : "השיחה"}${SEGX.title ? " " + qt(SEGX.title) : ""}, ${E.t0.toTimeString().slice(0, 5)}–${E.t1.toTimeString().slice(0, 5)}`, btn),
     dl: () => downloadRec(btn, segUrl(...q()), `${SEGX.kind}-${SEGX.id}-part.m4a`, SEGX.kind === "meeting" ? "בפגישה" : "בשיחה"),
     sum: () => segSummary(q(), btn),
   })[s]();
@@ -2427,7 +2428,7 @@ async function showPeople(){
       <div class="meta">${p.minutes} דקות · ${p.lines} משפטים${mood}</div>
       ${p.with.length ? `<div class="meta">מדבר/ת הכי הרבה עם: ${p.with.map(w => esc(first(w.name))).join(", ")}</div>` : ""}
       <div class="meta">${p.taught ? `לימדת ${p.taught} דוגמאות קול` : "עוד לא לימדת דוגמאות מהטלפון"}</div>
-      ${p.last ? `<div class="last">״${esc(p.last.text.slice(0, 120))}״ <span class="t">${p.last.t0.slice(5, 10).split("-").reverse().join("/")} ${hm(p.last.t0)}</span></div>` : ""}</div>`;
+      ${p.last ? `<div class="last">${qt(esc(p.last.text.slice(0, 120)))} <span class="t">${p.last.t0.slice(5, 10).split("-").reverse().join("/")} ${hm(p.last.t0)}</span></div>` : ""}</div>`;
   }).join("")}</div>`;
 }
 
@@ -2441,7 +2442,7 @@ async function showSearch(){
   const row = t => { const cand = t.state === "open", k = t.kind || "promise", sure = ["user", "voice", null, undefined].includes(t.who_how);
     return `<div class="row" data-t="${t.id}"><span class="k ${k}${cand ? " cand" : ""}">${ITEM_K[k]}${cand ? "?" : ""}</span><div class="bd">
       ${t.who && t.who !== "?" ? `<b style="color:${colorOf(t.who)}">${esc(first(t.who))}${sure ? "" : "?"}</b>${k === "request" ? " ביקש/ה" : ""}: ` : ""}${esc(t.what)}${t.due ? ` <span class="chip" title="כך נאמר בשיחה">${esc(t.due)}</span>` : ""}
-      <div class="q">${t.utt_id ? `<button class="pl" data-play="${t.utt_id}" aria-label="נגן את המשפט">▶</button>` : ""}<a href="${convHref(t.conv_id, t.utt_id)}">״${esc(t.quote)}״</a></div>
+      <div class="q">${t.utt_id ? `<button class="pl" data-play="${t.utt_id}" aria-label="נגן את המשפט">▶</button>` : ""}<a href="${convHref(t.conv_id, t.utt_id)}">${qt(esc(t.quote))}</a></div>
       <div class="legend" style="margin:2px 0 0">${t.conv_start ? t.conv_start.slice(8, 10) + "/" + t.conv_start.slice(5, 7) + " " + hm(t.conv_start) : ""}${t.place ? " · " + esc(t.place) : ""}</div>
       <div class="acts">${cand ? `<button class="y" data-s="confirmed">✓ נכון</button>` : ""}${k !== "decision" ? `<button data-s="done">בוצע</button>` : ""}<button data-s="dismissed">${cand ? "✕ לא נכון" : "הסר"}</button></div></div></div>`; };
   const grp = (title, f) => { const a = T.filter(f); return a.length ? `<h3>${title} · ${a.length}</h3>${a.map(row).join("")}` : ""; };

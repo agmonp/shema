@@ -50,4 +50,8 @@ object Pal {
     val accentB get() = p(0x1FE39A50, 0x1AEAA45E)       // lines inside a chosen part
     val accentC get() = p(0x33E39A50, 0x2EEAA45E)       // the chosen window on the timeline
     val skyA get() = p(0x993D6FA8, 0x8C8FB3E0)          // background audio hatching
+    /** one colour per speaker (names, timeline lanes). 2026-11-30 QA: the light paper needs the darker set (4.5:1 for
+     *  the names, as on the PC screen); the soft dark keeps the light set it was made with */
+    val people: List<Int> get() = if (dark) listOf(0xFFEAA45E, 0xFF86BBA8, 0xFF8FB3E0, 0xFFE48A7F, 0xFFC9A3E6, 0xFFD8C37A).map { it.toInt() }
+        else listOf(0xFF8F4F12, 0xFF2C6A4F, 0xFF2E5A8C, 0xFF9B3F38, 0xFF6E4A99, 0xFF6B5A10).map { it.toInt() }
 }
