@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DESKTOP_DOWNLOAD_URL, GOOGLE_PLAY_URL, RELEASES_API } from '../config'
 import { isAndroid } from '../store'
+import { EN, L } from '../lang'
 
 const PC_DOWNLOAD_EVENT = 'shema:pc-download' // same name as in InstallTip.tsx
 
@@ -63,8 +64,8 @@ export default function DownloadButtons({ size = 'lg', className = '' }: Props) 
     >
       <WindowsIcon className={icon} />
       <span className="flex flex-col items-start leading-[1.15]">
-        {lg && <span className="text-[11.5px] font-medium text-[#09090B]/60">ל-Windows 10 / 11</span>}
-        <span className={lg ? 'text-[17px] font-semibold' : 'text-[13px] font-semibold'}>{lg ? 'הורדה למחשב' : 'למחשב'}</span>
+        {lg && <span className="text-[11.5px] font-medium text-[#09090B]/60">{L('ל-Windows 10 / 11', 'For Windows 10 / 11')}</span>}
+        <span className={lg ? 'text-[17px] font-semibold' : 'text-[13px] font-semibold'}>{lg ? L('הורדה למחשב', 'Download for PC') : L('למחשב', 'PC')}</span>
       </span>
     </a>
   )
@@ -77,8 +78,8 @@ export default function DownloadButtons({ size = 'lg', className = '' }: Props) 
       className={`${base} ${box} border-white/[.28] bg-[#000000] text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,.9)] hover:border-white/50 hover:bg-[#121215]`}
     >
       <PlayIcon className={icon} />
-      <span className="flex flex-col items-start leading-[1.15]" dir="rtl">
-        {lg && <span className="text-[11.5px] font-medium text-white/70">להורדה ב-</span>}
+      <span className="flex flex-col items-start leading-[1.15]" dir={EN ? 'ltr' : 'rtl'}>
+        {lg && <span className="text-[11.5px] font-medium text-white/70">{L('להורדה ב-', 'Get it on')}</span>}
         <span className={lg ? 'text-[19px] font-semibold tracking-tight' : 'text-[13px] font-semibold'} dir="ltr">Google Play</span>
       </span>
     </a>

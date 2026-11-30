@@ -1,20 +1,35 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { store } from '../store'
+import { EN, L } from '../lang'
 
 // A silent, purely visual simulation of a 10-second meeting: no audio is ever played.
 export const DEMO_LENGTH = 10
 
 /** Who speaks when (seconds); the transcript types itself during each turn. */
-const LINES = [
-  { from: 0.2, to: 2.0, who: 'דנה', text: 'אז סגרנו שההשקה זזה לשבוע הבא?' },
-  { from: 2.2, to: 4.0, who: 'יואב', text: 'כן. אבל הסרטון חייב להיות מוכן עד חמישי.' },
-  { from: 4.2, to: 5.7, who: 'דנה', text: 'אני מדברת עם הסטודיו עוד היום.' },
-  { from: 5.9, to: 7.3, who: 'יואב', text: 'והתקציב לקמפיין נשאר עשרים אלף.' },
-]
-const SUMMARY = { at: 7.7, text: 'ההשקה נדחית בשבוע. הסרטון הוא מה שקובע את הלו״ז.' }
-const DECISIONS = { at: 8.4, items: ['ההשקה עוברת לשבוע הבא', 'תקציב הקמפיין: ₪20,000'] }
-const TASKS = { at: 9.1, items: [{ who: 'דנה', what: 'לתאם עם הסטודיו', when: 'היום' }, { who: 'יואב', what: 'סרטון מוכן', when: 'עד חמישי' }] }
+const LINES = L(
+  [
+    { from: 0.2, to: 2.0, who: 'דנה', text: 'אז סגרנו שההשקה זזה לשבוע הבא?' },
+    { from: 2.2, to: 4.0, who: 'יואב', text: 'כן. אבל הסרטון חייב להיות מוכן עד חמישי.' },
+    { from: 4.2, to: 5.7, who: 'דנה', text: 'אני מדברת עם הסטודיו עוד היום.' },
+    { from: 5.9, to: 7.3, who: 'יואב', text: 'והתקציב לקמפיין נשאר עשרים אלף.' },
+  ],
+  [
+    { from: 0.2, to: 2.0, who: 'Dana', text: 'So the launch moves to next week?' },
+    { from: 2.2, to: 4.0, who: 'Josh', text: 'Yes. But the video has to be ready by Thursday.' },
+    { from: 4.2, to: 5.7, who: 'Dana', text: "I'll talk to the studio today." },
+    { from: 5.9, to: 7.3, who: 'Josh', text: 'And the campaign budget stays at twenty thousand.' },
+  ],
+)
+const SUMMARY = { at: 7.7, text: L('ההשקה נדחית בשבוע. הסרטון הוא מה שקובע את הלו״ז.', 'The launch slips by a week. The video sets the schedule.') }
+const DECISIONS = { at: 8.4, items: L(['ההשקה עוברת לשבוע הבא', 'תקציב הקמפיין: ₪20,000'], ['Launch moves to next week', 'Campaign budget: $20,000']) }
+const TASKS = {
+  at: 9.1,
+  items: L(
+    [{ who: 'דנה', what: 'לתאם עם הסטודיו', when: 'היום' }, { who: 'יואב', what: 'סרטון מוכן', when: 'עד חמישי' }],
+    [{ who: 'Dana', what: 'Book the studio', when: 'today' }, { who: 'Josh', what: 'Video ready', when: 'by Thursday' }],
+  ),
+}
 
 /** Simulated speech loudness at time t: syllable-like flutter inside each speaker turn. */
 function levelAt(t: number) {
@@ -89,7 +104,7 @@ export default function AudioDemo() {
       const head = Math.max(0, time) / DEMO_LENGTH
       const gw = w / BARS
       const live = playing ? levelAt(time) : 0
-      // RTL: time runs from right to left
+      // time runs with the reading direction: right to left in Hebrew, left to right in English
       for (let i = 0; i < BARS; i++) {
         const p = (i + 0.5) / BARS
         const played = p <= head
@@ -98,14 +113,14 @@ export default function AudioDemo() {
         const bh = Math.max(2, amp * h * 0.9)
         ctx.fillStyle = played ? '#D4AF7A' : 'rgba(244,244,245,0.16)'
         ctx.globalAlpha = played ? 0.55 + 0.45 * near : 1
-        const x = w - (i + 1) * gw + gw * 0.3
+        const x = (EN ? i * gw : w - (i + 1) * gw) + gw * 0.3
         ctx.beginPath()
         ctx.roundRect(x, (h - bh) / 2, gw * 0.4, bh, 2)
         ctx.fill()
       }
       ctx.globalAlpha = 1
       if (time >= 0) {
-        const x = w - head * w
+        const x = EN ? head * w : w - head * w
         ctx.fillStyle = 'rgba(244,244,245,0.85)'
         ctx.fillRect(x - 0.5, 0, 1, h)
       }
@@ -155,13 +170,13 @@ export default function AudioDemo() {
     <div ref={root} data-dense className="surface rounded-[28px] p-6 md:p-8">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="eyebrow">נסו את זה עכשיו</p>
-          <h3 className="mt-1 font-display text-[22px] font-medium tracking-tight text-bone">פגישת צוות · 10 שניות</h3>
+          <p className="eyebrow">{L('נסו את זה עכשיו', 'Try it now')}</p>
+          <h3 className="mt-1 font-display text-[22px] font-medium tracking-tight text-bone">{L('פגישת צוות · 10 שניות', 'Team meeting · 10 seconds')}</h3>
         </div>
         <button
           type="button"
           onClick={toggle}
-          aria-label={playing ? 'עצירה' : done ? 'הפעלה מחדש' : 'הפעלת הדוגמה'}
+          aria-label={playing ? L('עצירה', 'Pause') : done ? L('הפעלה מחדש', 'Play again') : L('הפעלת הדוגמה', 'Play the example')}
           className="hairline grid h-12 w-12 shrink-0 place-items-center rounded-full text-bone transition hover:border-gold/60 hover:text-gold focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
           {playing ? <Pause size={18} strokeWidth={1.25} /> : done ? <RotateCcw size={18} strokeWidth={1.25} /> : <Play size={18} strokeWidth={1.25} className="translate-x-[1px]" />}
@@ -175,7 +190,7 @@ export default function AudioDemo() {
       </div>
 
       <div className="mt-6 min-h-[132px] space-y-2.5 border-t border-white/[.06] pt-5" aria-live="polite">
-        {t < 0 && <p className="text-[14px] leading-relaxed text-mute">לחצו על הכפתור וראו איך עשר שניות של פגישה הופכות לתמלול, החלטות ומשימות.</p>}
+        {t < 0 && <p className="text-[14px] leading-relaxed text-mute">{L('לחצו על הכפתור וראו איך עשר שניות של פגישה הופכות לתמלול, החלטות ומשימות.', 'Press the button and watch ten seconds of a meeting turn into a transcript, decisions and tasks.')}</p>}
         {LINES.map((l) => {
           if (t < l.from) return null
           const n = Math.ceil(l.text.length * Math.min(1, (t - l.from) / (l.to - l.from)))
@@ -192,17 +207,17 @@ export default function AudioDemo() {
 
       <div className={`mt-5 grid gap-px overflow-hidden rounded-2xl border border-white/[.06] bg-white/[.06] md:grid-cols-3 ${fade(t >= SUMMARY.at)}`}>
         <div className={`bg-surface p-4 ${fade(t >= SUMMARY.at)}`}>
-          <p className="eyebrow mb-2">סיכום מנהלים</p>
+          <p className="eyebrow mb-2">{L('סיכום מנהלים', 'Summary')}</p>
           <p className="text-[14px] leading-snug text-bone/90">{SUMMARY.text}</p>
         </div>
         <div className={`bg-surface p-4 ${fade(t >= DECISIONS.at)}`}>
-          <p className="eyebrow mb-2">החלטות</p>
+          <p className="eyebrow mb-2">{L('החלטות', 'Decisions')}</p>
           <ul className="space-y-1 text-[14px] leading-snug text-bone/90">
             {DECISIONS.items.map((d) => <li key={d} className="flex gap-2"><span className="mt-[7px] h-1 w-1 shrink-0 rounded-full bg-gold" />{d}</li>)}
           </ul>
         </div>
         <div className={`bg-surface p-4 ${fade(t >= TASKS.at)}`}>
-          <p className="eyebrow mb-2">משימות להמשך</p>
+          <p className="eyebrow mb-2">{L('משימות להמשך', 'Next steps')}</p>
           <ul className="space-y-1 text-[14px] leading-snug text-bone/90">
             {TASKS.items.map((d) => (
               <li key={d.who}><span className="text-gold">{d.who}</span> · {d.what} <span className="text-mute">({d.when})</span></li>
@@ -211,7 +226,7 @@ export default function AudioDemo() {
         </div>
       </div>
       <p className="mt-4 text-[11.5px] text-mute/80">
-        הדמיה ויזואלית. בשמע האמיתי התמלול והסיכום רצים על המחשב שלכם.
+        {L('הדמיה ויזואלית. בשמע האמיתי התמלול והסיכום רצים על המחשב שלכם.', 'A visual simulation. In the real Shema, transcription and summaries run on your own computer.')}
       </p>
     </div>
   )

@@ -11,6 +11,8 @@ export default defineConfig({
     assetsDir: 'assets',
     chunkSizeWarningLimit: 1200,
     rollupOptions: {
+      // two pages, one bundle: index.html (Hebrew) and en.html (English); src/lang.ts reads <html lang>
+      input: { index: 'index.html', en: 'en.html' },
       output: {
         manualChunks: {
           three: ['three'],

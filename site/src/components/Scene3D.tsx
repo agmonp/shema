@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { PerformanceMonitor } from '@react-three/drei'
 import * as THREE from 'three'
 import { store } from '../store'
+import { EN } from '../lang'
 import {
   coreVertex, coreFragment, ringVertex, ringFragment,
   glowVertex, glowFragment, particleVertex, particleFragment,
@@ -19,8 +20,9 @@ const K = {
   halo: [0, 0, 0, 0, 1],
   parts: [0.3, 0.35, 0.25, 0.8, 0.6],
   glow: [0.22, 0.3, 0.3, 0.5, 0.45],
-  // desktop: text sits on the right (RTL), so the core goes left (-x) or right (+x)
-  x: [-1.7, -1.6, 1.6, -1.55, 0],
+  // desktop: the core sits opposite the text. Hebrew text starts on the right, so the core goes
+  // left (-x); the English page (LTR) mirrors every section, so the core goes right (+x).
+  x: [-1.7, -1.6, 1.6, -1.55, 0].map((v) => (EN ? -v : v)),
   y: [0.0, 0, 0, 0.05, 0.82],
   s: [0.86, 0.8, 0.8, 0.9, 0.55],
   // phone: core stays centred, above the copy

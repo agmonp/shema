@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<script>
+// language choice: an explicit ?lang= is remembered (index.html reads it). This page never redirects.
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q) {
+      try { localStorage.setItem('shema.site.lang', /^(he|iw)/i.test(q) ? 'he' : 'en'); } catch (e) {}
+    }
+  } catch (e) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090B">
+<title>Shema Pro: listen deeply, summarize in a second, grow from every conversation</title>
+<meta name="description" content="Shema Pro: a private voice memory. Your phone records; your own computer transcribes English and Hebrew and writes summaries, decisions and tasks. No cloud.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shema">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://shema.agmonp.com/en.html">
+<meta property="og:title" content="Shema Pro: listen deeply, summarize in a second, grow from every conversation">
+<meta property="og:description" content="Record on your phone, transcribe on your own computer, with no cloud. A Windows installer, plus Shema Pro on Google Play.">
+<meta property="og:image" content="https://raw.githubusercontent.com/agmonp/shema/main/docs/pc-day-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://shema.agmonp.com/en.html">
+<link rel="alternate" hreflang="he" href="https://shema.agmonp.com/">
+<link rel="alternate" hreflang="en" href="https://shema.agmonp.com/en.html">
+<link rel="icon" type="image/svg+xml" href="shema-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300..800&family=Rubik:wght@300..800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<noscript>
+  <p style="padding:24px;font-family:Arial">This site needs JavaScript. <a href="en-classic.html" style="color:#D4AF7A">See the simple version of the page</a>.</p>
+</noscript>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
