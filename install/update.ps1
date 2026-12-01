@@ -115,7 +115,22 @@ $env:PYTHONPATH = ""
 $chk = & $vpy -X utf8 -c "import sys; sys.path.insert(0, r'$App'); import home_listener" 2>&1 | Out-String
 if ($LASTEXITCODE -ne 0) { Write-Host $chk; Roll-Back "the new version does not start on this PC" }
 
-# 5. start it and wait for it to answer with the new version
+# 5. firewall: PCs installed before 1.0.21 lack the UDP rule (the phone finding the PC) and only allowed "Private"
+#    networks. Add the rules once (one Windows prompt); declining keeps the old rules and the update goes on.
+$fwScript = Join-Path $Src "install\firewall.ps1"
+$haveUdp = $false
+try { $haveUdp = [bool](Get-NetFirewallRule -Group 'Shema' -ErrorAction Stop | Where-Object { $_.DisplayName -eq 'Shema (find the PC)' }) } catch { }
+if (-not $haveUdp -and (Test-Path $fwScript)) {
+    $basePy = "$(& $vpy -c "import sys; print(sys._base_executable)" 2>$null)".Trim()
+    $basePyw = if ($basePy) { Join-Path (Split-Path $basePy) "pythonw.exe" } else { "" }
+    $ts = $false
+    try { $ts = [bool](Get-NetFirewallRule -Group 'Shema' -ErrorAction Stop | Where-Object { $_.DisplayName -like '*Tailscale*' }) } catch { }
+    $fwArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$fwScript`" -Port $Port -Pyw `"$basePyw`"" + $(if ($ts) { " -Tailscale" } else { "" })
+    try { Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList $fwArgs; Write-Host "firewall rules updated" }
+    catch { Write-Host "firewall update declined: $_" }
+}
+
+# 6. start it and wait for it to answer with the new version
 Start-Server
 if (-not (Wait-Server $new)) { Roll-Back "the new version did not answer" }
 Done $true "updated"

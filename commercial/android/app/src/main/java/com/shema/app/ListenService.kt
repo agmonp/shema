@@ -101,6 +101,9 @@ class ListenService : Service() {
         // reachability over the home Wi-Fi or Tailscale, queue health, battery
         @Volatile var lanOk = false                      // the PC answered on the home address
         @Volatile var viaTailscale = false               // it answered on the remote (Tailscale) address
+        /** why the PC is not reached: "" (reached / not looked yet), "nowifi", "notfound" (no PC answered on this
+         *  Wi-Fi: off, asleep, another network), "noanswer" (it answered the search but its port is blocked) */
+        @Volatile var findState = ""
         @Volatile var vpnOn = false
         @Volatile var queuedBytes = 0L
         @Volatile var oldestMs = 0L
@@ -180,6 +183,26 @@ class ListenService : Service() {
     private val queueDir by lazy { File(filesDir, "queue").apply { mkdirs() } }
     private val ui = Handler(Looper.getMainLooper())
     private var locRegistered = false
+    // finding the PC: once a minute while it is missing, at once after joining a Wi-Fi
+    @Volatile private var lastFind = 0L
+    @Volatile private var findSoon = false
+    private val homeWake = Object()
+    private var netCb: android.net.ConnectivityManager.NetworkCallback? = null
+
+    /** joining a Wi-Fi: look for the PC and send now, instead of on the next 30 s round */
+    private fun watchWifi() {
+        val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        val cb = object : android.net.ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: android.net.Network) {
+                ui.postDelayed({ findSoon = true; synchronized(homeWake) { homeWake.notifyAll() } }, 2000)   // let DHCP finish
+            }
+        }
+        try {
+            cm.registerNetworkCallback(android.net.NetworkRequest.Builder()
+                .addTransportType(android.net.NetworkCapabilities.TRANSPORT_WIFI).build(), cb)
+            netCb = cb
+        } catch (e: Exception) { }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -231,6 +254,7 @@ class ListenService : Service() {
             thread(name = "home-check") { homeLoop() }
             thread(name = "rec") { recordLoop() }
             thread(name = "upload") { uploadLoop() }
+            watchWifi()
         }
         update()
         return START_STICKY
@@ -242,6 +266,8 @@ class ListenService : Service() {
         Timeline.end(this, System.currentTimeMillis())
         try { (getSystemService(AUDIO_SERVICE) as AudioManager).unregisterAudioRecordingCallback(arCb) } catch (e: Exception) { }
         stopLocation()
+        netCb?.let { try { (getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager).unregisterNetworkCallback(it) } catch (e: Exception) { } }
+        netCb = null
         wake?.let { if (it.isHeld) it.release() }
         super.onDestroy()
     }
@@ -481,11 +507,23 @@ class ListenService : Service() {
         c.disconnect(); ok
     } catch (e: Exception) { false }
 
-    /** Home address first (2 s), then the remote Tailscale address (5 s). */
+    /** Home address first (2 s). If it does not answer, look for the PC on this Wi-Fi (its address may have changed:
+     *  Finder, at most once a minute, at once after joining a Wi-Fi). Then the optional Tailscale address (5 s). */
     private fun ping(): Boolean {
         val lan = Prefs.server(this)
-        if (pingOne(lan, 2000)) { Prefs.activeServer = lan; lanOk = true; viaTailscale = false; return true }
+        if (pingOne(lan, 2000)) { Prefs.activeServer = lan; lanOk = true; viaTailscale = false; findState = ""; return true }
         lanOk = false
+        val now = System.currentTimeMillis()
+        if (Finder.wifi(this) == null) findState = "nowifi"
+        else if (findSoon || now - lastFind > 60_000L) {
+            lastFind = now; findSoon = false
+            val f = Finder.find(this)
+            if (f != null && pingOne(f, 3000)) {
+                if (f != lan) Prefs.setServer(this, f)               // the PC moved: keep its new address
+                Prefs.activeServer = f; lanOk = true; viaTailscale = false; findState = ""; return true
+            }
+            findState = if (f == null) "notfound" else "noanswer"   // noanswer: the PC heard us, but its web port is blocked
+        }
         val rem = Prefs.remote(this)
         if (rem.isNotEmpty() && pingOne(rem, 5000)) { Prefs.activeServer = rem; viaTailscale = true; return true }
         viaTailscale = false; Prefs.activeServer = ""
@@ -541,7 +579,7 @@ class ListenService : Service() {
                 if (ok) ping()                               // report the new state at once
             } else update()
             watchdog()
-            Thread.sleep(30_000)
+            synchronized(homeWake) { homeWake.wait(30_000) }   // or earlier: a Wi-Fi was joined (watchWifi)
         }
     }
 

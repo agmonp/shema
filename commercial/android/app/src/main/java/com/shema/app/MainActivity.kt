@@ -1010,7 +1010,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
 
     private fun welcome(link: String?) {
         val msg = "שמע מקשיב ברקע ושומר רק קטעים שיש בהם דיבור. השקט והרעש נזרקים כבר בטלפון.\n\n" +
-            "ההקלטות נשלחות רק למחשב שלך, בבית (או דרך Tailscale). שם הן מתומללות ומנותחות. " +
+            "ההקלטות נשלחות ישירות למחשב שלך, ברשת הביתית. מחוץ לבית הן נשמרות בטלפון ונשלחות כשחוזרים. שם הן מתומללות ומנותחות. " +
             "שום דבר לא עולה לענן, ואין לנו שרת.\n\n" +
             "לפני שמתחילים: ספר לבני הבית שאתה מקליט. הקלטה של שיחה שאינך משתתף בה עלולה להיות אסורה בחוק.\n\n" +
             "אפשר תמיד: השהה, פרטי לשעה, אזורים פרטיים, או כבה."
@@ -1250,10 +1250,14 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             list += Triple("אין הרשאת מיקרופון.", "אפשר") { requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), 1) }
         if (!batteryOk()) list += Triple("הטלפון עלול לסגור את שמע כדי לחסוך סוללה, וחלק מהיום לא יוקלט.", "תקן") { askBattery() }
         if (on && Prefs.paired(this) && !ListenService.lanOk && !ListenService.viaTailscale && ListenService.queued > 0)
-            list += Triple("המחשב לא עונה. ${ListenService.queued} קטעים מחכים בטלפון ויישלחו כשיתחבר.", "מה לעשות") {
+            list += Triple(offlineWhy() + ". ${ListenService.queued} קטעים מחכים בטלפון ויישלחו כשיתחבר.", "מה לעשות") {
                 LDialog(this).setTitle("המחשב לא עונה")
-                    .setMessage("ההקלטות שמורות בטלפון ולא ילכו לאיבוד.\n\n• ודא שהמחשב דלוק ושמע פועל בו.\n" +
-                        "• בבית: הטלפון והמחשב באותה רשת Wi-Fi.\n• בחוץ: Tailscale פועל בטלפון ובמחשב.")
+                    .setMessage("ההקלטות שמורות בטלפון ולא ילכו לאיבוד. הן נשלחות לבד כשהטלפון ברשת הביתית והמחשב ער. " +
+                        "לא צריך לפתוח את האפליקציה באף אחד מהם.\n\n" +
+                        "• המחשב דלוק ולא במצב שינה (הגדרות ← מערכת ← חשמל ← שינה: אף פעם, כשמחובר לחשמל).\n" +
+                        "• הטלפון והמחשב באותה רשת Wi-Fi בבית.\n" +
+                        "• בטלפון: הגדרות ← אפליקציות ← שמע ← סוללה ← ללא הגבלה.\n" +
+                        "• אם כתוב שהמחשב חוסם את החיבור: עדכן את שמע במחשב ואשר את החלון הכחול של Windows.")
                     .setPositiveButton("הבנתי", null).show()
             }
         val key = list.joinToString("|") { it.first }
@@ -1272,6 +1276,14 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         }
     }
     private var alertsKey: String? = null
+
+    /** why the PC is not reached, in words (ListenService.findState) */
+    private fun offlineWhy(): String = when (ListenService.findState) {
+        "nowifi" -> "לא ב-Wi-Fi · יישלח כשתחזור הביתה"
+        "notfound" -> "המחשב לא נמצא ב-Wi-Fi הזה (כבוי, במצב שינה, או ברשת אחרת)"
+        "noanswer" -> "המחשב נמצא אבל חוסם את החיבור (חומת אש)"
+        else -> "המחשב לא זמין"
+    }
 
     private fun tick() {
         val on = ListenService.on
@@ -1297,7 +1309,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         }
 
         // one status line
-        val link = when { ListenService.lanOk -> "מחובר בבית"; ListenService.viaTailscale -> "מחובר מרחוק"; else -> "המחשב לא זמין" }
+        val link = when { ListenService.lanOk -> "מחובר בבית"; ListenService.viaTailscale -> "מחובר מרחוק"; else -> offlineWhy() }
         val sent = if (ListenService.lastSentAt > 0) {
             val s = maxOf(0, (System.currentTimeMillis() - ListenService.lastSentAt) / 1000)
             "נשלח למחשב " + when { s < 60 -> "לפני $s שנ׳"; s < 3600 -> "לפני ${s / 60} דק׳"; else -> "לפני ${s / 3600} שע׳" }
@@ -1330,6 +1342,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             ListenService.lanOk -> "✓ מחובר למחשב ברשת הביתית"
             ListenService.viaTailscale -> "✓ מחובר למחשב דרך Tailscale"
             pcReachable == true -> "✓ המחשב עונה"
+            ListenService.on && ListenService.findState.isNotEmpty() -> offlineWhy()
             else -> "המחשב לא זמין כרגע"
         } + (if (ListenService.queued > 0) " · ${ListenService.queued} קטעים ממתינים" else "") +
             (if (connBody.visibility == View.GONE) "  · פרטים ›" else "  ⌄")

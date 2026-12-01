@@ -46,6 +46,7 @@ PROJ = Path(__file__).resolve().parent
 sys.path.insert(0, str(PROJ))
 import paths  # noqa: E402
 import updater  # noqa: E402
+import discovery  # noqa: E402
 
 HOME = paths.DATA                     # %LOCALAPPDATA%\Shema\data (SHEMA_DATA / HOME_DATA: tests use a scratch folder)
 AUDIO = HOME / "audio"
@@ -1351,6 +1352,8 @@ class Worker(threading.Thread):
                 finish_meetings()                         # cheap when no meeting waits
                 name_meetings()                           # title + one line once a summary is ready (and older ones)
                 did = self.step()
+                if did:
+                    discovery.touch()                     # transcribing: don't let Windows sleep in the middle
             except Exception as exc:  # noqa: BLE001
                 log(f"worker error {exc!r}")
                 did = False
@@ -4102,6 +4105,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {"error": "not found"})
         if not secrets.compare_digest(self.headers.get("X-Home-Token", ""), config()["token"]):
             return self._send(403, {"error": "bad token"})
+        discovery.touch()                                      # receiving from the phone: don't sleep mid-sync
         q1 = lambda k, d=None: qs.get(k, [d])[0]  # noqa: E731
         if u.path == "/home/api/meeting_end":                  # "end meeting" on the phone (after its recordings)
             skew = int(q1("skew") or 0)
@@ -4202,7 +4206,9 @@ class Handler(BaseHTTPRequestHandler):
                        vpn=qs.get("vpn", [None])[0], charging=qs.get("chg", [None])[0],
                        speech_s=qs.get("speech", [None])[0],
                        via="tailscale" if self.client_address[0].startswith("100.") else "lan")
-            if authed and "pro" in qs:                      # app 1.0.26+: this phone's own Pro (Google Play / gift)
+            if authed and (qs.get("queued", ["0"])[0] or "0") not in ("0", ""):
+                discovery.touch()                          # the phone still has recordings to send: don't sleep
+            if authed and "pro" in qs:                     # app 1.0.26+: this phone's own Pro (Google Play / gift)
                 plan_info()
                 import plan
                 plan.phone_pro(clean_device(qs["device"][0]), qs["pro"][0])
@@ -4585,6 +4591,7 @@ def main():
         log(f"pc meetings at start failed {exc!r}")
     WORKER = Worker()
     WORKER.start()
+    discovery.start(PORT, lambda: config()["token"], log)   # phones find this PC on the home network (udp, same port)
     log(f"Shema server on :{PORT}  (data in {HOME})")
     ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
 

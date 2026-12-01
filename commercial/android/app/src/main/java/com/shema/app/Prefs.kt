@@ -10,6 +10,8 @@ object Prefs {
     fun token(c: Context) = p(c).getString("token", "")!!
     fun save(c: Context, server: String, token: String) =
         p(c).edit().putString("server", server.trim()).putString("token", token.trim()).apply()
+    /** the PC's new home address, found on the Wi-Fi (Finder) and checked with the token */
+    fun setServer(c: Context, server: String) = p(c).edit().putString("server", server.trim().trimEnd('/')).apply()
 
     /** the user pressed Start (and not Off): used after a restart to offer "tap to listen" */
     fun wanted(c: Context) = p(c).getBoolean("wanted", false)

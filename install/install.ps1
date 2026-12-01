@@ -339,34 +339,14 @@ if ($Test) {
 } else {
     $basePy = "$(& $vpy -c "import sys; print(sys._base_executable)" 2>$null)".Trim()
     $basePyw = Join-Path (Split-Path $basePy) "pythonw.exe"
-    $fw = @"
-Remove-NetFirewallRule -Group 'Shema' -ErrorAction SilentlyContinue
-New-NetFirewallRule -DisplayName 'Shema (home network)' -Group 'Shema' -Direction Inbound -Protocol TCP -LocalPort $Port -Profile Private -Action Allow | Out-Null
-New-NetFirewallRule -DisplayName 'Shema server (home network)' -Group 'Shema' -Direction Inbound -Program '$basePyw' -Protocol TCP -LocalPort $Port -Profile Private -Action Allow | Out-Null
-"@
-    if ($ts) {
-        $fw += "`nNew-NetFirewallRule -DisplayName 'Shema (Tailscale)' -Group 'Shema' -Direction Inbound -Protocol TCP -LocalPort $Port -RemoteAddress 100.64.0.0/10 -Action Allow | Out-Null"
-        $fw += "`nNew-NetFirewallRule -DisplayName 'Shema server (Tailscale)' -Group 'Shema' -Direction Inbound -Program '$basePyw' -Protocol TCP -LocalPort $Port -RemoteAddress 100.64.0.0/10 -Action Allow | Out-Null"
-    }
-    $fwFile = Join-Path $env:TEMP "shema_firewall.ps1"
-    Set-Content -Path $fwFile -Value $fw -Encoding UTF8
-    Say (L "עכשיו Windows ישאל אם לאשר שינוי (חלון כחול). זה פותח את הפורט $Port לטלפון שלך, רק ברשת הביתית הפרטית." "Windows will now ask you to allow a change (a blue window). This opens port $Port for your phone, only on your private home network.")
-    try { Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$fwFile`"" }
+    # one script for install and update (install\firewall.ps1): TCP + UDP (finding the PC) from the local network only,
+    # on any network profile, so a home Wi-Fi marked "Public" does not block the phone
+    $fwArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\firewall.ps1`" -Port $Port -Pyw `"$basePyw`"" + $(if ($ts) { " -Tailscale" } else { "" })
+    Say (L "עכשיו Windows ישאל אם לאשר שינוי (חלון כחול). זה פותח את הפורט $Port לטלפון שלך, רק מתוך הרשת הביתית." "Windows will now ask you to allow a change (a blue window). This opens port $Port for your phone, only from your home network.")
+    try { Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList $fwArgs }
     catch { Say (L "כלל חומת האש לא נוסף (האישור נדחה). הטלפון לא יוכל להתחבר עד שתריץ שוב את ההתקנה (ShemaSetup.exe) ותאשר." "The firewall rule was not added (permission was declined). Your phone cannot connect until you run the setup (ShemaSetup.exe) again and allow it.") "Warning" }
-    Remove-Item $fwFile -ErrorAction SilentlyContinue
-    $pub = Get-NetConnectionProfile -ErrorAction SilentlyContinue | Where-Object { $_.NetworkCategory -eq "Public" -and $_.InterfaceAlias -notlike "*Tailscale*" }
-    if ($pub) {
-        Say (L ("הרשת '$($pub[0].Name)' מוגדרת ב-Windows כציבורית, ולכן הטלפון לא יוכל להתחבר. אם זו הרשת של הבית: " +
-                "הגדרות ← רשת ואינטרנט ← Wi-Fi (או Ethernet) ← מאפיינים ← סוג פרופיל רשת: פרטית.") `
-               ("The network '$($pub[0].Name)' is set as Public in Windows, so your phone cannot connect. If this is your home network: " +
-                "Settings > Network & internet > Wi-Fi (or Ethernet) > Properties > Network profile type: Private.")) "Warning"
-    }
-    if (-not $ts) {
-        Say (L ("Tailscale לא מותקן במחשב. בלעדיו הטלפון שולח הקלטות רק כשהוא בבית; מחוץ לבית הן נשמרות בטלפון ונשלחות כשחוזרים.`n`n" +
-                "כדי לקבל הקלטות גם מבחוץ: התקן Tailscale (חינם) במחשב ובטלפון, התחבר לאותו חשבון, והרץ שוב את ההתקנה (ShemaSetup.exe).") `
-               ("Tailscale is not installed on this PC. Without it, the phone sends recordings only when it is at home; away from home they are kept on the phone and sent when you get back.`n`n" +
-                "To get recordings from outside the home too: install Tailscale (free) on the PC and on the phone, sign in to the same account, and run the setup (ShemaSetup.exe) again."))
-    }
+    # Sync is home-network only: away from home the phone keeps the recordings and sends them when it is back.
+    # Tailscale is not asked for any more; when it is already installed it still works as an extra path.
 
     # background start at logon (no window)
     $user = "$env:USERDOMAIN\$env:USERNAME"

@@ -524,5 +524,15 @@
 ["דלג", "Skip"],
 ["פעיל · דרך המחשב", "Active · through the PC"],
 ["🎧 שתף את השורה", "🎧 Share the line"],
-["שתף את השורה", "Share the line"]
+["שתף את השורה", "Share the line"],
+["ההקלטות נשלחות ישירות למחשב שלך, ברשת הביתית. מחוץ לבית הן נשמרות בטלפון ונשלחות כשחוזרים. שם הן מתומללות ומנותחות.", "Recordings go straight to your PC, on your home network. Away from home they're kept on the phone and sent when you get back. That's where they're transcribed and analysed."],
+["לא ב-Wi-Fi · יישלח כשתחזור הביתה", "Not on Wi-Fi · will send when you're home"],
+["המחשב לא נמצא ב-Wi-Fi הזה (כבוי, במצב שינה, או ברשת אחרת)", "The PC isn't on this Wi-Fi (off, asleep, or on another network)"],
+["המחשב נמצא אבל חוסם את החיבור (חומת אש)", "The PC was found but is blocking the connection (firewall)"],
+["קטעים מחכים בטלפון ויישלחו כשיתחבר.", "clips are waiting on the phone and will be sent once it connects."],
+["ההקלטות שמורות בטלפון ולא ילכו לאיבוד. הן נשלחות לבד כשהטלפון ברשת הביתית והמחשב ער. לא צריך לפתוח את האפליקציה באף אחד מהם.", "The recordings are kept on the phone and won't be lost. They're sent on their own when the phone is on the home network and the PC is awake. You don't need to open the app on either."],
+["• המחשב דלוק ולא במצב שינה (הגדרות ← מערכת ← חשמל ← שינה: אף פעם, כשמחובר לחשמל).", "• The PC is on and not asleep (Settings > System > Power > Sleep: Never, when plugged in)."],
+["• הטלפון והמחשב באותה רשת Wi-Fi בבית.", "• The phone and the PC are on the same Wi-Fi at home."],
+["• בטלפון: הגדרות ← אפליקציות ← שמע ← סוללה ← ללא הגבלה.", "• On the phone: Settings > Apps > Shema > Battery > Unrestricted."],
+["• אם כתוב שהמחשב חוסם את החיבור: עדכן את שמע במחשב ואשר את החלון הכחול של Windows.", "• If it says the PC is blocking the connection: update Shema on the PC and allow the blue Windows window."]
 ]
