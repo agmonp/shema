@@ -1210,7 +1210,7 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
         thread {
             val ok = try {
                 val c = URL(s + "/home/api/status?device=ping").openConnection() as HttpURLConnection
-                c.connectTimeout = 1500; c.readTimeout = 1500
+                c.connectTimeout = 1500; c.readTimeout = 10_000          // a busy PC may take a few seconds to answer
                 c.responseCode == 200
             } catch (e: Exception) { false }
             ui.post { pcReachable = ok }

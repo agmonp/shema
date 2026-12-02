@@ -478,7 +478,9 @@ class ListenService : Service() {
     private fun pingOne(base: String, timeoutMs: Int): Boolean = try {
         val (tl, nTl) = Timeline.pending(this, System.currentTimeMillis())
         val c = URL(base + "/home/api/status?" + query(tl)).openConnection() as HttpURLConnection
-        c.connectTimeout = timeoutMs; c.readTimeout = timeoutMs
+        // connecting says whether the PC is there (short); the answer may take longer on a busy PC (transcribing):
+        // a 2 s read limit made the PC list the phone as connected while the phone said "not connected"
+        c.connectTimeout = timeoutMs; c.readTimeout = maxOf(timeoutMs, 10_000)
         c.setRequestProperty("X-Home-Token", Prefs.token(this))      // without it the PC answers with the clock only
         val t0 = System.currentTimeMillis()
         var ok = false

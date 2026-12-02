@@ -1087,6 +1087,40 @@ def store_timeline(device, tl, skew):
     return n
 
 
+_SLOW = {}                      # name -> [computed_at, value, refreshing]
+_SLOW_LOCK = threading.Lock()
+
+
+def slow_cached(name, fn, ttl):
+    """The phone's heartbeat (/home/api/status) must answer fast: the app waits only 2 s on the home address (1.0.28
+    and older), and a busy PC took longer (digest + walking the whole audio folder) -> the PC listed the phone as
+    connected while the phone said "not connected" and sent nothing. Slow parts are computed at most every ttl
+    seconds, in the background; the reply uses the last value. Only the very first call waits."""
+    now = time.time()
+    with _SLOW_LOCK:
+        hit = _SLOW.get(name)
+        if hit and (now - hit[0] < ttl or hit[2]):
+            return hit[1]
+        if hit:
+            hit[2] = True
+
+    def refresh():
+        try:
+            v = fn()
+            with _SLOW_LOCK:
+                _SLOW[name] = [time.time(), v, False]
+            return v
+        except Exception:  # noqa: BLE001
+            with _SLOW_LOCK:
+                if name in _SLOW:
+                    _SLOW[name][2] = False
+            raise
+    if hit:
+        threading.Thread(target=refresh, daemon=True, name=f"slow-{name}").start()
+        return hit[1]
+    return refresh()
+
+
 def phones():
     try:
         ph = json.load(open(PHONES_FILE, encoding="utf-8"))
@@ -3759,7 +3793,8 @@ def api(path, qs):
                     "pc_rec": pc_rec_status(),
                     "audio_policy": config().get("audio_policy", "archive"),
                     "audio_kept": c.execute("SELECT count(*) FROM chunks WHERE file IS NOT NULL").fetchone()[0],
-                    "audio_mb": round(sum(f.stat().st_size for f in AUDIO.rglob("*") if f.is_file()) / 1e6, 1),
+                    "audio_mb": slow_cached("audio_mb", lambda: round(sum(f.stat().st_size for f in AUDIO.rglob("*")
+                                                                          if f.is_file()) / 1e6, 1), 600),
                     "now_ms": int(time.time() * 1000), "owner_min_samples": OWNER_MIN_SAMPLES,
                     "owner_gate": bool(config().get("owner_gate", False)),
                     # apps before 1.0.14 block away-from-home recording below OWNER_MIN_SAMPLES on their own, so with
@@ -3767,7 +3802,7 @@ def api(path, qs):
                     "owner_enrolled": (owner_enrolled(c, clean_device(qs["device"][0])) if config().get("owner_gate", False)
                                        else max(OWNER_MIN_SAMPLES, owner_enrolled(c, clean_device(qs["device"][0])))) if "device" in qs else None,
                     "owner_samples": owner_enrolled(c, clean_device(qs["device"][0])) if "device" in qs else None,
-                    "digest": digest() if "device" in qs else None,
+                    "digest": slow_cached("digest", digest, 20) if "device" in qs else None,
                     "meetings_done": meetings_done(c, clean_device(qs["device"][0])) if "device" in qs else None,
                     "reminders": reminders(c) if "device" in qs else None,
                     "plan": plan_info()}
@@ -4198,7 +4233,10 @@ class Handler(BaseHTTPRequestHandler):
         authed = self._authed()
         if u.path.startswith("/home/api/") and u.path != "/home/api/status" and not authed:
             return self._send(403, {"error": "access code needed: open /home?token=CODE once on this device"})
-        if u.path == "/home/api/status" and "device" in qs:          # the phone's heartbeat
+        # the phone's heartbeat: only with the access code. Before 1.0.22 any request named a phone, so the app's own
+        # code-less reachability check ("device=ping") or a phone with an old code showed on this PC as "connected"
+        # while that phone could not send anything.
+        if u.path == "/home/api/status" and "device" in qs and authed and qs["device"][0] != "ping":
             phone_seen(qs["device"][0], self.client_address[0], state=qs.get("state", [None])[0],
                        sent=qs.get("sent", [None])[0], queued=qs.get("queued", [None])[0],
                        role=qs.get("role", [None])[0], bat=qs.get("bat", [None])[0], silenced=qs.get("sil", [None])[0],
