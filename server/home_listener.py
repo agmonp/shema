@@ -4259,6 +4259,11 @@ class Handler(BaseHTTPRequestHandler):
             out = api(u.path, qs)
             if u.path == "/home/api/pc_rec" and isinstance(out, dict):
                 out["local"] = self._local()                # start / stop only at this PC; elsewhere the screen only shows it
+            if u.path == "/home/api/status" and authed and isinstance(out, dict):
+                # 1.0.23: this PC's Tailscale address for a paired phone, so a phone paired before Tailscale was
+                # installed can learn it (apps from 1.0.31 save it when they have none); cached: it runs `tailscale ip`
+                ts = slow_cached("tailscale_ip", tailscale_ip, 600)
+                out = dict(out, remote=f"http://{ts}:{PORT}" if ts else None)
             if u.path == "/home/api/status" and not authed and isinstance(out, dict):
                 out = dict(out, digest=None, owner_enrolled=None, owner_samples=None, phones=[], meetings_done=None, pc_rec=None,
                            reminders=None, plan=None)  # no codes -> only the clock and counts

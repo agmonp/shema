@@ -118,14 +118,17 @@ if ($LASTEXITCODE -ne 0) { Write-Host $chk; Roll-Back "the new version does not 
 # 5. firewall: PCs installed before 1.0.21 lack the UDP rule (the phone finding the PC) and only allowed "Private"
 #    networks. Add the rules once (one Windows prompt); declining keeps the old rules and the update goes on.
 $fwScript = Join-Path $Src "install\firewall.ps1"
-$haveUdp = $false
-try { $haveUdp = [bool](Get-NetFirewallRule -Group 'Shema' -ErrorAction Stop | Where-Object { $_.DisplayName -eq 'Shema (find the PC)' }) } catch { }
-if (-not $haveUdp -and (Test-Path $fwScript)) {
+#    1.0.23: also when the Tailscale rule is missing (it was added only when Tailscale was there at install time).
+$haveUdp = $false; $haveTs = $false
+try {
+    $fw = @(Get-NetFirewallRule -Group 'Shema' -ErrorAction Stop)
+    $haveUdp = [bool]($fw | Where-Object { $_.DisplayName -eq 'Shema (find the PC)' })
+    $haveTs = [bool]($fw | Where-Object { $_.DisplayName -eq 'Shema (Tailscale)' })
+} catch { }
+if (-not ($haveUdp -and $haveTs) -and (Test-Path $fwScript)) {
     $basePy = "$(& $vpy -c "import sys; print(sys._base_executable)" 2>$null)".Trim()
     $basePyw = if ($basePy) { Join-Path (Split-Path $basePy) "pythonw.exe" } else { "" }
-    $ts = $false
-    try { $ts = [bool](Get-NetFirewallRule -Group 'Shema' -ErrorAction Stop | Where-Object { $_.DisplayName -like '*Tailscale*' }) } catch { }
-    $fwArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$fwScript`" -Port $Port -Pyw `"$basePyw`"" + $(if ($ts) { " -Tailscale" } else { "" })
+    $fwArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$fwScript`" -Port $Port -Pyw `"$basePyw`""
     try { Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList $fwArgs; Write-Host "firewall rules updated" }
     catch { Write-Host "firewall update declined: $_" }
 }

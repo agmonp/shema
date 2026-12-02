@@ -111,6 +111,16 @@ class HeartbeatTests(unittest.TestCase):
         self.assertTrue(listed().get("ph1"))
         self.assertFalse({"ping", "stranger"} & set(listed()))
 
+    def test_remote_address_only_with_the_code(self):
+        cfg = H.config(); cfg["remote"] = "100.64.1.2"; H._write_config(cfg)
+        H._SLOW.pop("tailscale_ip", None)
+        try:
+            self.assertEqual(self._get("/home/api/status?device=ph3")["remote"], f"http://100.64.1.2:{H.PORT}")
+            self.assertNotIn("remote", self._get("/home/api/status?device=ph3", token=False))
+        finally:
+            cfg = H.config(); cfg.pop("remote", None); H._write_config(cfg)
+            H._SLOW.pop("tailscale_ip", None)
+
     def test_heartbeat_is_fast_after_the_first(self):
         self._get("/home/api/status?device=ph2")
         t = time.time()

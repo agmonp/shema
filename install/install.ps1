@@ -341,7 +341,8 @@ if ($Test) {
     $basePyw = Join-Path (Split-Path $basePy) "pythonw.exe"
     # one script for install and update (install\firewall.ps1): TCP + UDP (finding the PC) from the local network only,
     # on any network profile, so a home Wi-Fi marked "Public" does not block the phone
-    $fwArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\firewall.ps1`" -Port $Port -Pyw `"$basePyw`"" + $(if ($ts) { " -Tailscale" } else { "" })
+    # (the Tailscale rule is always added since 1.0.23: Tailscale installed later works without running setup again)
+    $fwArgs = "-NoProfile -ExecutionPolicy Bypass -File `"$PSScriptRoot\firewall.ps1`" -Port $Port -Pyw `"$basePyw`""
     Say (L "עכשיו Windows ישאל אם לאשר שינוי (חלון כחול). זה פותח את הפורט $Port לטלפון שלך, רק מתוך הרשת הביתית." "Windows will now ask you to allow a change (a blue window). This opens port $Port for your phone, only from your home network.")
     try { Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList $fwArgs }
     catch { Say (L "כלל חומת האש לא נוסף (האישור נדחה). הטלפון לא יוכל להתחבר עד שתריץ שוב את ההתקנה (ShemaSetup.exe) ותאשר." "The firewall rule was not added (permission was declined). Your phone cannot connect until you run the setup (ShemaSetup.exe) again and allow it.") "Warning" }
