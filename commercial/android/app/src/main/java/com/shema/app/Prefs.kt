@@ -40,6 +40,15 @@ object Prefs {
     fun remote(c: Context) = p(c).getString("remote", "")!!.trimEnd('/')
     fun setRemote(c: Context, v: String) = p(c).edit().putString("remote", v.trim()).apply()
 
+    /** the Tailscale address the PC offered in its status reply (PC 1.0.23+), to save only when this phone has none
+     *  (one set by the QR or by hand always wins) and it looks like Tailscale's own range, http://100.64-127.x.y:port */
+    fun learnRemote(current: String, offered: String): String? {
+        if (current.isNotBlank()) return null
+        val m = Regex("^http://100\\.(\\d+)\\.\\d+\\.\\d+:\\d+$").find(offered.trim()) ?: return null
+        val second = m.groupValues[1].toInt()
+        return if (second in 64..127) offered.trim() else null
+    }
+
     /** the address to talk to right now: whichever answered last, else the home one */
     fun base(c: Context) = activeServer.ifEmpty { server(c) }
     /** set by ListenService; kept here so code that runs at boot never reaches the microphone service (Play's Android 15 check) */

@@ -500,6 +500,9 @@ class ListenService : Service() {
                     if (d != null) { digestTeach = d.optInt("teach"); digestTasks = d.optInt("tasks_open"); maybeDigest(d) }
                     j.optJSONArray("meetings_done")?.let { a -> for (i in 0 until a.length()) meetingReady(a.optString(i)) }
                     j.optJSONArray("reminders")?.let { Reminders.sync(this, it) }       // only what the user asked for (PC 1.0.12+)
+                    // PC 1.0.23+: its Tailscale address. A phone paired before Tailscale was on the PC keeps it,
+                    // so it can send from outside the home without scanning the QR again. Never replaces one it has.
+                    Prefs.learnRemote(Prefs.remote(this), j.optString("remote", ""))?.let { Prefs.setRemote(this, it) }
                     j.optJSONObject("plan")?.let { p ->                                  // the PC's key from the website opens this phone
                         Prefs.setPcProUntil(this, if (p.optBoolean("home_pro")) System.currentTimeMillis() + 7 * 86_400_000L else 0L)
                     }
