@@ -239,7 +239,7 @@ class ListenService : Service() {
         try { startForeground(1, notification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE) }
         catch (e: Exception) {
             if (running) throw e
-            BootReceiver.askToStart(this, "ההקשבה נעצרה"); stopSelf(); return START_NOT_STICKY
+            BootReceiver.askToStart(this, Lang.t("ההקשבה נעצרה").toString()); stopSelf(); return START_NOT_STICKY
         }
         if (loc) startLocation()
         if (!running) {
