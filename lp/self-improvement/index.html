@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>שמע — לזכור מה הבטחתם ולשמוע איך אתם באמת מדברים ומקשיבים, בלי ענן</title>
+  <meta name="description" content="שמע מקליט שיחות בטלפון האנדרואיד ומתמלל ומסכם אותן מקומית על מחשב ה-Windows שלכם בעברית או באנגלית — עם רשימת הבטחות, שאל את שמע ולשונית אני.">
+  <link rel="icon" href="assets/shema-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink-dark: #111318;
+      --ink-surface: #1A1E27;
+      --ink-border: rgba(255, 255, 255, 0.11);
+      --light-bg: #F8FAFC;
+      --light-card: #FFFFFF;
+      --light-border: #E2E8F0;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
+      --text-on-dark: #F1F5F9;
+      --text-on-dark-muted: #94A3B8;
+      --teal: #0D9488;
+      --teal-bright: #14B8A6;
+      --teal-tint: #CCFBF1;
+      --indigo: #2563EB;
+      --indigo-dark: #1D4ED8;
+      --indigo-tint: #DBEAFE;
+      --display: "Rubik", "Heebo", "Segoe UI", Arial, sans-serif;
+      --body: "Heebo", "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      background: var(--light-bg);
+      color: var(--text-dark);
+      line-height: 1.68;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--indigo);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Dark Sticky Header */
+    .navbar {
+      background: rgba(17, 19, 24, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ink-border);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .brand-word {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.32rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--text-on-dark-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-pill {
+      background: linear-gradient(135deg, var(--teal), var(--indigo));
+      color: #FFFFFF !important;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    /* Dark High-Contrast Split Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(13, 148, 136, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 12%, rgba(37, 99, 235, 0.2), transparent 42%),
+        var(--ink-dark);
+      color: var(--text-on-dark);
+      padding: 60px 0 74px;
+      border-bottom: 1px solid var(--ink-border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 38px;
+      align-items: center;
+    }
+
+    .badge-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.36);
+      color: #5EEAD4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+
+    .hero-accent {
+      background: linear-gradient(90deg, #5EEAD4, #60A5FA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-copy {
+      font-size: 1.08rem;
+      color: #CBD5E1;
+      margin: 0 0 28px;
+      line-height: 1.78;
+    }
+
+    .cta-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.14s ease, filter 0.14s ease, background-color 0.14s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 10px 26px rgba(13, 148, 136, 0.32);
+    }
+
+    .btn-teal:hover {
+      background: #0F766E;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-indigo {
+      background: var(--indigo);
+      color: #FFFFFF;
+    }
+
+    .btn-indigo:hover {
+      background: var(--indigo-dark);
+    }
+
+    .btn-outline-slate {
+      background: #FFFFFF;
+      color: var(--text-dark);
+      border: 1.5px solid #CBD5E1;
+    }
+
+    .btn-outline-slate:hover {
+      background: #F1F5F9;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.86rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-bezel {
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-bezel img {
+      border-radius: 12px;
+      width: 100%;
+    }
+
+    .bezel-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 4px 2px;
+      font-size: 0.84rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .bezel-cap strong {
+      color: #5EEAD4;
+      font-weight: 600;
+    }
+
+    /* Consent Banner */
+    .fairness-bar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--light-border);
+      padding: 18px 0;
+    }
+
+    .fairness-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+    }
+
+    .fairness-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-tint);
+      color: #115E59;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      flex-shrink: 0;
+    }
+
+    .fairness-text {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--text-dark);
+      font-weight: 500;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    /* Light Sections */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-dark {
+      background: var(--ink-dark);
+      color: var(--text-on-dark);
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin-bottom: 36px;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .section-dark .kicker {
+      color: #5EEAD4;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.65rem, 3.1vw, 2.35rem);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.03rem;
+    }
+
+    .section-dark .section-head p {
+      color: var(--text-on-dark-muted);
+    }
+
+    /* Bento Feature Grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+
+    .bento-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--indigo-tint);
+      color: var(--indigo-dark);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    .bento-tag.teal {
+      background: var(--teal-tint);
+      color: #0F766E;
+    }
+
+    .bento-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .bento-media {
+      background: #0F131A;
+      border-radius: 14px;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .bento-media img {
+      border-radius: 9px;
+      width: 100%;
+    }
+
+    .bento-media.phone-shot {
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .bento-media.phone-shot img {
+      max-width: 240px;
+      border-radius: 14px;
+    }
+
+    .me-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .me-note {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.08), rgba(37, 99, 235, 0.08));
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .me-note strong {
+      display: block;
+      font-family: var(--display);
+      color: #0F766E;
+      margin-bottom: 4px;
+    }
+
+    .me-chip {
+      background: var(--light-bg);
+      border: 1px solid var(--light-border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .me-chip strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+
+    .me-chip span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Dark Local-First Band */
+    .local-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .local-card {
+      background: var(--ink-surface);
+      border: 1px solid var(--ink-border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .local-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5EEAD4;
+      font-family: var(--display);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .local-card h3 {
+      font-size: 1.18rem;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    .local-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .honest-strip {
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .honest-strip h3 {
+      font-size: 1.08rem;
+      color: #93C5FD;
+      margin-bottom: 6px;
+    }
+
+    .honest-strip p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #E2E8F0;
+    }
+
+    /* Pricing + SmartScreen Split */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: var(--light-card);
+      border: 2px solid var(--teal);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 14px 36px rgba(13, 148, 136, 0.08);
+    }
+
+    .plan-price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin: 14px 0 8px;
+    }
+
+    .plan-price strong {
+      font-family: var(--display);
+      font-size: 2.5rem;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .plan-price span {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .plan-list {
+      margin: 18px 0 24px;
+      padding: 0 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .setup-card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 22px;
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .setup-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 12px;
+    }
+
+    .setup-steps {
+      margin: 0;
+      padding: 0 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .smartscreen-accordion {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.92rem;
+    }
+
+    .smartscreen-accordion summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .smartscreen-accordion p {
+      margin: 10px 0 0;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .faq-card {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+
+    .faq-card summary {
+      cursor: pointer;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--text-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-card summary::after {
+      content: "+";
+      font-size: 1.3rem;
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .faq-card[open] summary::after {
+      content: "−";
+    }
+
+    .faq-card p {
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--light-border);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--ink-dark);
+      color: var(--text-on-dark-muted);
+      border-top: 1px solid var(--ink-border);
+      padding: 36px 0 44px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    footer strong {
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #5EEAD4;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .local-grid,
+      .honest-strip,
+      .plan-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-7, .span-5, .span-6 {
+        grid-column: span 12;
+      }
+
+      .nav-links a:not(.nav-pill) {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 38px 0 44px;
+      }
+
+      .section {
+        padding: 46px 0;
+      }
+
+      .cta-stack {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .me-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-card,
+      .plan-card,
+      .setup-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/shema-icon.svg" alt="סמל שמע" width="32" height="32">
+        <span class="brand-word">שמע</span>
+      </a>
+      <nav class="nav-links" aria-label="ניווט ראשי">
+        <a href="#bento">מה יש בפנים</a>
+        <a href="#local">למה מקומי</a>
+        <a href="#pricing">מחיר והתקנה</a>
+        <a href="#faq">שאלות</a>
+        <a class="nav-pill" href="#download">14 ימי ניסיון</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-dark">זיכרון שיחות אישי · עברית ואנגלית · בלי ענן</div>
+          <h1>
+            לא לשכוח מה הבטחתם —
+            <span class="hero-accent">ולשמוע איך אתם באמת מדברים ומקשיבים,</span>
+            בלי ענן
+          </h1>
+          <p class="hero-copy">
+            שמע מקליט שיחות בטלפון האנדרואיד שכבר יש לכם, ומתמלל ומסכם אותן מקומית על מחשב ה-Windows שלכם (בעברית עם ivrit.ai או באנגלית). קבלו רשימת הבטחות והחלטות עם ציטוט וכפתור ״האזן״, שאלו ״מה הבטחתי השבוע?״ וראו בלשונית ״אני״ כמה הקשבתם, מה הטון שלכם ואילו מילים חוזרות אצלכם.
+          </p>
+
+          <div class="cta-stack" id="download">
+            <a class="btn btn-teal"
+               href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-self-improvement%26utm_medium%3Dlanding%26utm_campaign%3DEXP-003"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-play-self-improvement"
+               data-shema-event-title="LP Self-Improvement - Google Play CTA Hero">
+              הורדה לאנדרואיד (Google Play)
+            </a>
+            <a class="btn btn-glass"
+               href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-win-self-improvement"
+               data-shema-event-title="LP Self-Improvement - Windows Installer CTA Hero">
+              הורדה ל-Windows (ShemaSetup.exe)
+            </a>
+          </div>
+
+          <div class="hero-chips">
+            <span>נדרשים אנדרואיד + Windows עדכני</span>
+            <span>·</span>
+            <span>בלי חומרה נוספת</span>
+            <span>·</span>
+            <span>14 ימי ניסיון · ₪99.90 לשנה</span>
+          </div>
+        </div>
+
+        <figure class="hero-bezel">
+          <img src="assets/pc-day.png" alt="דף היום בשמע על מחשב Windows: ציר זמן שיחות, סיכום יומי ורשימת הבטחות" width="1100" height="1260">
+          <figcaption class="bezel-cap">
+            <strong>דף היום · צילום מסך אמיתי</strong>
+            <span>ציר זמן, סיכום היום והבטחות שעלו בשיחות</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="fairness-bar">
+      <div class="container fairness-inner">
+        <span class="fairness-pill">הוגנות ואמון לפני הכול</span>
+        <p class="fairness-text">
+          ספרו לאנשים שאתם מדברים איתם ששמע פועל - זו ההקלטה שלכם, תשמרו על הוגנות.
+        </p>
+      </div>
+    </div>
+
+    <section id="bento" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">מבלי לטבוע בשעות של הקלטות</span>
+          <h2>ארבע דרכים שבהן שמע הופך שיחות יומיומיות לבהירות</h2>
+          <p>בלי ללחוץ ״הקלט״ בכל פעם, ובלי בית קברות של הודעות קוליות שאף אחד לא מאזין להן.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-7">
+            <div>
+              <span class="bento-tag teal">שאל את שמע · דף היום</span>
+              <h3>״מה הבטחתי השבוע?״ — תשובה ישירות מהשיחות שלכם</h3>
+              <p>
+                בדף היום מחכה לכם סיכום יומי ורשימת הבטחות והחלטות שעלו בשיחות, כל אחת עם הציטוט, כפתור ״האזן״ ו״תזכיר לי״. בחיפוש אפשר לשאול שאלה חופשית ולקבל תשובה קצרה מהמודל המקומי — בלי לשלוח כלום לענן.
+              </p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/pc-search.png" alt="מסך חיפוש ושאל את שמע על מחשב Windows: חיפוש חופשי וסיכום תקופה מקומי" width="1100" height="1100" loading="lazy">
+            </div>
+          </article>
+
+          <article class="bento-card span-5">
+            <div>
+              <span class="bento-tag">לשונית ״אני״ · שיקוף תקשורת</span>
+              <h3>לראות איך אתם באמת מדברים — וכמה אתם מקשיבים</h3>
+              <p>
+                כלי לשיקוף עצמי יומיומי (ולא כלי רפואי): בלשונית ״אני״ רואים מגמות לפי יום, שבוע או חודש, כדי לשים לב להרגלי השיחה שלכם ולבחור איך להשתפר.
+              </p>
+            </div>
+            <div class="me-metrics">
+              <div class="me-chip">
+                <strong>כמה הקשבתם</strong>
+                <span>איזון בין זמן דיבור לזמן הקשבה לאורך השבוע</span>
+              </div>
+              <div class="me-chip">
+                <strong>טון השיחה</strong>
+                <span>מגמות טון ואווירה בשיחות שלכם לאורך זמן</span>
+              </div>
+              <div class="me-chip">
+                <strong>מילים חוזרות</strong>
+                <span>ביטויים ודפוסים שחוזרים אצלכם בשיחות</span>
+              </div>
+              <div class="me-chip">
+                <strong>שיחות טובות</strong>
+                <span>הרגעים והשיחות הכי משמעותיים ביום ובחודש</span>
+              </div>
+            </div>
+            <div class="me-note">
+              <strong>עובד גם ליומן קולי אישי לבד</strong>
+              <span>אפשר לדבר לעצמכם בדרך או בערב כדי לסדר מחשבות — ולראות את הסיכום וההבטחות למחרת בבוקר, בלי לערב אף אחד אחר.</span>
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <div>
+              <span class="bento-tag teal">מי אמר מה · לשונית אנשים</span>
+              <h3>מלמדים קול פעם אחת — ושמע מזהה את האנשים שלכם</h3>
+              <p>
+                רואים עם מי דיברתם, זמני דיבור ומגמות לאורך זמן. כששמע אינו בטוח מי דיבר, הוא מעדיף להשאיר בלי שם מאשר לנחש לא נכון.
+              </p>
+            </div>
+            <div class="bento-media">
+              <img src="assets/pc-people.png" alt="לשונית אנשים בשמע על Windows: זמני דיבור, שותפים לשיחה ומגמות" width="1100" height="800" loading="lazy">
+            </div>
+          </article>
+
+          <article class="bento-card span-6">
+            <div>
+              <span class="bento-tag">בחירת קטע מהטלפון</span>
+              <h3>גוזרים רק את הדקה החשובה מתוך שיחה</h3>
+              <p>
+                מסמנים משפט פתיחה ומשפט סיום (עם תזוזה של 5 שניות בכל צד) ומקבלים סיכום וקובץ שמע של אותו קטע בלבד — או משתפים משפט אחד בלבד.
+              </p>
+            </div>
+            <div class="bento-media phone-shot">
+              <img src="assets/phone-segment-pick.png" alt="בחירת קטע מתוך שיחה באפליקציית שמע לאנדרואיד" width="540" height="1110" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="local" class="section section-dark">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">הזיכרון שלכם שייך לכם</span>
+          <h2>בלי חומרה נוספת, בלי ענן שיכול להיסגר מחר</h2>
+          <p>המידע שלכם נשאר על הטלפון והמחשב הביתי שלכם — בלי שום שרת של שמע באמצע.</p>
+        </div>
+
+        <div class="local-grid">
+          <article class="local-card">
+            <div class="local-icon">01</div>
+            <h3>זיהוי דיבור וסינון רעשים</h3>
+            <p>
+              האנדרואיד מזהה דיבור בעצמו ומסנן שתיקות, טלוויזיה ורעשי רקע לפני השליחה למחשב — בלי צורך ללחוץ על כפתור בשיחות יומיומיות (ולפגישות מסודרות יש גם ״הקלט פגישה״).
+            </p>
+          </article>
+          <article class="local-card">
+            <div class="local-icon">02</div>
+            <h3>סנכרון ישיר ב-Wi-Fi הביתי</h3>
+            <p>
+              מצמדים פעם אחת בסריקת קוד QR. כשאתם מחוץ לבית, ההקלטות ממתינות בטלפון ועוברות למחשב ה-Windows כשחוזרים הביתה (או דרך Tailscale אופציונלי).
+            </p>
+          </article>
+          <article class="local-card">
+            <div class="local-icon">03</div>
+            <h3>עיבוד מקומי בעברית ובאנגלית</h3>
+            <p>
+              מודלי ivrit.ai לעברית, Whisper לאנגלית ומודל סיכום מקומי רצים כולם על המחשב שלכם. אין ענן של שמע, ואין תלות במנוי חודשי לפי דקות.
+            </p>
+          </article>
+        </div>
+
+        <div class="honest-strip">
+          <div>
+            <h3>שקיפות על מגבלות (v1.0.x)</h3>
+            <p>
+              שמע פועל על טלפון אנדרואיד ומחשב Windows עדכני בלבד (נדרשים שניהם; כרטיס גרפי עוזר לעיבוד מקומי). שמות דוברים עלולים לפעמים לטעות או להישאר ריקים. זהו מוצר צעיר שנבנה על ידי מפתח עצמאי בישראל (עמיר), ונשמח למשוב כן.
+            </p>
+          </div>
+          <div>
+            <h3>כלי זיכרון ושיקוף יומיומי בלבד</h3>
+            <p>
+              שמע נועד לאנשים ששוכחים מה נאמר או מה הבטיחו ורוצים לשפר את ההקשבה והתקשורת שלהם בשיחות מוסכמות או בהקלטות אישיות לעצמם — זהו כלי פרודוקטיביות ושיקוף אישי, לא כלי רפואי.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="kicker">מתחילים היום</span>
+          <h2>תמחור פשוט, ללא הגבלת דקות</h2>
+          <p>14 ימי ניסיון חינם לראות איך זה עובד על השיחות והמחשב שלכם.</p>
+        </div>
+
+        <div class="plan-grid">
+          <div class="plan-card">
+            <span class="bento-tag teal">מנוי שנתי אחד לכל הבית</span>
+            <h3>Shema Pro</h3>
+            <div class="plan-price">
+              <strong>₪99.90</strong>
+              <span>לשנה ב-Google Play · או $29 לשנה באתר</span>
+            </div>
+            <ul class="plan-list">
+              <li>14 ימי ניסיון חינם, ביטול בכל עת</li>
+              <li>מנוי אחד מכסה את הבית, המחשב והטלפון</li>
+              <li>ללא תשלום לפי דקה וללא מכסת דקות חודשית</li>
+              <li>הכול נשאר מקומית על המחשב שלכם</li>
+            </ul>
+            <div class="cta-stack">
+              <a class="btn btn-teal"
+                 href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-self-improvement%26utm_medium%3Dlanding%26utm_campaign%3DEXP-003"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-play-self-improvement"
+                 data-shema-event-title="LP Self-Improvement - Google Play CTA Pricing">
+                הורדה מ-Google Play
+              </a>
+              <a class="btn btn-outline-slate"
+                 href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-win-self-improvement"
+                 data-shema-event-title="LP Self-Improvement - Windows Installer CTA Pricing">
+                הורדה ל-Windows (ShemaSetup.exe)
+              </a>
+            </div>
+            <a href="https://buy.polar.sh/polar_cl_uxXzW8eGWDl9Az6Sh6j3xcp30zE90IzPYTlM51Ec69a"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-polar-self-improvement"
+               data-shema-event-title="LP Self-Improvement - Polar Checkout"
+               style="font-size: 0.92rem; font-weight: 600;">
+              מעדיפים מנוי שנתי דרך האתר ($29 לשנה)? ←
+            </a>
+          </div>
+
+          <div class="setup-card">
+            <div>
+              <h3>איך מתקינים ב-3 דקות</h3>
+              <ol class="setup-steps">
+                <li>מתקינים את <code>ShemaSetup.exe</code> על מחשב Windows עדכני.</li>
+                <li>מתקינים את ״Shema Pro״ מ-Google Play על טלפון האנדרואיד.</li>
+                <li>סורקים קוד QR אחד על ה-Wi-Fi הביתי — וזהו, השיחות מתחילות להסתכם אצלכם על המחשב.</li>
+              </ol>
+            </div>
+
+            <details class="smartscreen-accordion" data-shema-event="cta-smartscreen-self-improvement" data-shema-event-title="LP Self-Improvement - SmartScreen Help Expand">
+              <summary>קפצה אזהרת SmartScreen ב-Windows? הנה למה ומה עושים</summary>
+              <p>
+                קובץ ההתקנה <code>ShemaSetup.exe</code> עדיין אינו חתום דיגיטלית, ולכן Windows או Edge עשויים להציג אזהרת "לא מורד לעיתים קרובות / SmartScreen". לחצו <strong>״מידע נוסף״ ← ״הפעל בכל זאת״</strong> (או המתינו לגרסה חתומה).
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">שאלות נפוצות</span>
+          <h2>התשובות לפני שמתחילים</h2>
+        </div>
+
+        <div class="faq-grid">
+          <details class="faq-card" open data-shema-event="cta-faq-self-improvement" data-shema-event-title="LP Self-Improvement - FAQ Auto">
+            <summary>האם צריך לזכור ללחוץ ״הקלט״ לפני כל שיחה, ומה עם טלוויזיה ורעשי רקע?</summary>
+            <p>
+              לא צריך כפתור לשיחות יומיומיות: הטלפון מזהה דיבור בעצמו ומסנן שתיקות, טלוויזיה ורעשי רקע לפני השליחה למחשב. לפגישות מוגדרות אפשר גם להשתמש ב״הקלט פגישה״. וחשוב: ספרו לאנשים שאתם מדברים איתם ששמע פועל - זו ההקלטה שלכם, תשמרו על הוגנות.
+            </p>
+          </details>
+
+          <details class="faq-card" open data-shema-event="cta-faq-self-improvement" data-shema-event-title="LP Self-Improvement - FAQ Privacy">
+            <summary>איפה נשמרות ההקלטות שלי? האם משהו עולה לענן?</summary>
+            <p>
+              לא. לשמע אין שרת ענן שמקבל את המידע שלכם. כשאתם חוזרים ל-Wi-Fi הביתי (או דרך Tailscale אופציונלי), הטלפון מעביר את ההקלטות ישירות למחשב ה-Windows שלכם, ושם רצים התמלול (ivrit.ai לעברית, Whisper לאנגלית) והסיכום המקומי.
+            </p>
+          </details>
+
+          <details class="faq-card" data-shema-event="cta-faq-self-improvement" data-shema-event-title="LP Self-Improvement - FAQ Me Tab">
+            <summary>מה בדיוק רואים בלשונית ״אני״ ובדף היום?</summary>
+            <p>
+              בדף היום מקבלים סיכום יומי ורשימת הבטחות והחלטות שעלו בשיחות, כל אחת עם הציטוט, כפתור ״האזן״ ו״תזכיר לי״ (ואפשר גם לשאול את שמע ״מה הבטחתי השבוע?״). בלשונית ״אני״ רואים איך אתם מדברים — כמה הקשבתם, טון, מילים חוזרות ושיחות טובות — לפי יום, שבוע או חודש.
+            </p>
+          </details>
+
+          <details class="faq-card" data-shema-event="cta-faq-self-improvement" data-shema-event-title="LP Self-Improvement - FAQ Limits">
+            <summary>מה המגבלות שכדאי לדעת לפני שמורידים?</summary>
+            <p>
+              שמע פועל על טלפון אנדרואיד ומחשב Windows עדכני בלבד (נדרשים שניהם; כרטיס גרפי עוזר). קובץ ההתקנה ShemaSetup.exe עדיין לא חתום דיגיטלית ולכן Windows או Edge יציגו אזהרת SmartScreen ("מידע נוסף" ← "הפעל בכל זאת"). שמות דוברים עלולים לפעמים לטעות או להישאר ריקים. אחרי 14 ימי ניסיון חינם המחיר הוא ₪99.90 לשנה (או $29 לשנה באתר), בלי הגבלת דקות.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>שמע (Shema Pro)</strong> · פותח על ידי מפתח עצמאי בישראל (עמיר).<br>
+        ספרו לאנשים שאתם מדברים איתם ששמע פועל - זו ההקלטה שלכם, תשמרו על הוגנות.
+      </div>
+      <div class="footer-links">
+        <a href="https://shema.agmonp.com/" target="_blank" rel="noopener noreferrer">האתר הראשי</a>
+        <a href="https://shema.agmonp.com/privacy.html" target="_blank" rel="noopener noreferrer">מדיניות פרטיות</a>
+        <a href="https://github.com/agmonp/shema/issues" target="_blank" rel="noopener noreferrer"
+           data-shema-event="cta-github-self-improvement"
+           data-shema-event-title="LP Self-Improvement - GitHub Support">תמיכה ומשוב (GitHub)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GoatCounter analytics — PENDING AMIR APPROVAL (plan.json W1-02).
+       Inactive placeholder until Amir creates his GoatCounter account.
+       Replace YOUR_GOATCOUNTER_CODE with Amir's GoatCounter site code (e.g., shema). -->
+  <script data-goatcounter="https://YOUR_GOATCOUNTER_CODE.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script>
+  (function () {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-shema-event]');
+      if (!el) return;
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({
+          path: el.getAttribute('data-shema-event'),
+          title: el.getAttribute('data-shema-event-title') || el.textContent.trim().slice(0, 120),
+          event: true
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

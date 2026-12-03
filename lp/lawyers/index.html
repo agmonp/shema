@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>שמע לעורכי דין — סיכום פגישות לקוח בעברית על המחשב במשרד, ללא ענן</title>
+  <meta name="description" content="תמלול וסיכום פגישות בעברית ובאנגלית על מחשב ה-Windows במשרד וטלפון האנדרואיד — ללא העלאת חומר לקוח לשרתי AI חיצוניים, עם אימות ציטוטים בשמע.">
+  <link rel="icon" href="assets/shema-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700&family=David+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F1B2D;
+      --navy-deep: #09121F;
+      --navy-surface: #16263D;
+      --white: #FFFFFF;
+      --paper: #F4F5F7;
+      --brass: #A68246;
+      --brass-light: #C9A66B;
+      --brass-tint: #F8F4EC;
+      --ink: #111827;
+      --ink-muted: #475569;
+      --border: #D5DCE4;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --serif: "David Libre", "Frank Ruhl Libre", Georgia, serif;
+      --sans: "Assistant", "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.68;
+      font-size: 16.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: var(--navy);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Swiss Legal Masthead */
+    .masthead {
+      background: var(--navy-deep);
+      color: #E2E8F0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-division {
+      font-size: 0.85rem;
+      color: var(--brass-light);
+      border-right: 1px solid var(--border-dark);
+      padding-right: 12px;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .nav-cta {
+      border: 1px solid var(--brass);
+      color: #FFFFFF !important;
+      padding: 6px 14px;
+      border-radius: 2px;
+      background: rgba(166, 130, 70, 0.14);
+    }
+
+    .nav-cta:hover {
+      background: var(--brass);
+      color: var(--navy-deep) !important;
+    }
+
+    /* Navy Hero Band */
+    .hero {
+      background: var(--navy);
+      color: #F8FAFC;
+      padding: 46px 0 50px;
+      border-bottom: 3px solid var(--brass);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .doc-index {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--brass-light);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--brass);
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.22;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.05rem, 3.8vw, 3rem);
+      color: #FFFFFF;
+      margin-bottom: 20px;
+    }
+
+    .hero-lead {
+      font-size: 1.12rem;
+      color: #CBD5E1;
+      margin: 0 0 28px;
+      line-height: 1.75;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-brass {
+      background: var(--brass);
+      color: #FFFFFF;
+      border: 1px solid var(--brass);
+    }
+
+    .btn-brass:hover {
+      background: #8F6E38;
+      border-color: #8F6E38;
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: #FFFFFF;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--navy);
+    }
+
+    .btn-navy:hover {
+      background: #1C3150;
+    }
+
+    .btn-outline-dark {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--navy);
+    }
+
+    .btn-outline-dark:hover {
+      background: var(--paper);
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-dark);
+      padding-top: 18px;
+      gap: 16px;
+    }
+
+    .spec-item dt {
+      font-size: 0.78rem;
+      color: var(--brass-light);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .spec-item dd {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #E2E8F0;
+    }
+
+    .hero-plate {
+      background: var(--navy-surface);
+      border: 1px solid var(--border-dark);
+      padding: 12px;
+      border-radius: 3px;
+    }
+
+    .hero-plate img {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .plate-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 4px 2px;
+      font-size: 0.82rem;
+      color: #94A3B8;
+    }
+
+    .plate-meta strong {
+      color: var(--brass-light);
+      font-weight: 700;
+    }
+
+    /* Ethics Strip immediately below hero */
+    .ethics-strip {
+      background: var(--brass-tint);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+    }
+
+    .ethics-strip-inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .ethics-badge {
+      background: var(--navy);
+      color: var(--brass-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    .ethics-strip p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    /* Swiss Grid Sections */
+    .band {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .band-paper {
+      background: var(--paper);
+    }
+
+    .band-header {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 28px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .clause-code {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brass);
+      letter-spacing: 0.03em;
+    }
+
+    .band-header h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .band-header p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 720px;
+    }
+
+    /* Numbered Clauses Grid */
+    .clauses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .clause-cell {
+      background: var(--white);
+      padding: 28px 24px;
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .clause-num {
+      font-family: var(--serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--brass);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .clause-cell h3 {
+      font-size: 1.32rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .clause-cell p {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    /* Evidence Plates (2-column Swiss pairs) */
+    .plates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .evidence-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .evidence-top {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .evidence-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brass);
+      margin-bottom: 6px;
+    }
+
+    .evidence-top h3 {
+      font-size: 1.3rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .evidence-top p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .evidence-img-wrap {
+      padding: 16px;
+      background: #ECEFF3;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .evidence-img-wrap img {
+      border: 1px solid #CBD5E1;
+    }
+
+    .evidence-img-wrap.phone-wrap img {
+      max-width: 265px;
+    }
+
+    /* Architecture comparison table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      width: 26%;
+      background: #FAFBFC;
+    }
+
+    .col-shema {
+      background: #FBF9F4;
+      border-right: 2px solid var(--brass);
+    }
+
+    /* Ethics & Legal Disclaimer Formal Ledger */
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .ethics-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 26px 24px;
+    }
+
+    .ethics-box.accent-brass {
+      border-top-color: var(--brass);
+    }
+
+    .ethics-box h3 {
+      font-size: 1.32rem;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .ethics-box ul {
+      margin: 0;
+      padding: 0 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .ethics-box strong {
+      color: var(--ink);
+    }
+
+    /* Setup + SmartScreen + Pricing split */
+    .deploy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .spec-panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 28px;
+    }
+
+    .spec-panel h3 {
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .spec-list {
+      margin: 0 0 18px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    .spec-list li strong {
+      color: var(--navy);
+    }
+
+    .smartscreen-note {
+      background: var(--brass-tint);
+      border: 1px solid #DFCDAE;
+      padding: 16px 18px;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .smartscreen-note summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .smartscreen-note p {
+      margin: 10px 0 0;
+      color: var(--ink-muted);
+    }
+
+    .fee-card {
+      background: var(--navy);
+      color: #F8FAFC;
+      border: 1px solid var(--navy);
+      padding: 30px 28px;
+    }
+
+    .fee-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brass-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .fee-card h3 {
+      font-size: 1.55rem;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .fee-amount {
+      font-family: var(--serif);
+      font-size: 2.3rem;
+      font-weight: 700;
+      color: var(--brass-light);
+      margin: 14px 0 6px;
+      line-height: 1.1;
+    }
+
+    .fee-sub {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      margin: 0 0 20px;
+    }
+
+    .fee-bullets {
+      margin: 0 0 24px;
+      padding: 0 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.94rem;
+      color: #E2E8F0;
+    }
+
+    .fee-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fee-polar {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--brass-light);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* FAQ Ledger */
+    .faq-ledger {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-row {
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+    }
+
+    .faq-row summary {
+      cursor: pointer;
+      padding: 20px 6px;
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-row summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-row summary::after {
+      content: "+";
+      font-family: var(--sans);
+      font-size: 1.35rem;
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+
+    .faq-row[open] summary::after {
+      content: "−";
+    }
+
+    .faq-row p {
+      margin: 0 0 22px;
+      padding: 0 6px;
+      color: var(--ink-muted);
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: #94A3B8;
+      padding: 38px 0 44px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    footer strong {
+      color: #FFFFFF;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--brass-light);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .band-header,
+      .clauses-grid,
+      .plates-grid,
+      .ethics-grid,
+      .deploy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-division,
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .ethics-strip-inner {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .ethics-badge {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .table-wrap {
+        border: none;
+        background: transparent;
+        overflow-x: visible;
+      }
+
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--white);
+        border: 1px solid var(--border);
+        margin-bottom: 14px;
+      }
+
+      tbody td {
+        border-bottom: 1px solid var(--border);
+        padding: 12px 14px;
+        width: 100% !important;
+      }
+
+      tbody td:last-child {
+        border-bottom: none;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--brass);
+        margin-bottom: 4px;
+      }
+
+      tbody td:first-child {
+        background: var(--navy);
+        color: #FFFFFF;
+        font-family: var(--serif);
+        font-size: 1.08rem;
+      }
+
+      tbody td:first-child::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      .hero {
+        padding: 40px 0 44px;
+      }
+
+      .band {
+        padding: 44px 0;
+      }
+
+      .hero-specs {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .cta-row {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .spec-panel,
+      .fee-card,
+      .clause-cell,
+      .ethics-box {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top">
+        <img src="assets/shema-icon.svg" alt="סמל שמע" width="30" height="30">
+        <span class="brand-title">שמע</span>
+        <span class="brand-division">תמלול וסיכום מקומי למשרד עו״ד</span>
+      </a>
+      <nav class="nav-links" aria-label="ניווט">
+        <a href="#clauses">ארכיטקטורה</a>
+        <a href="#plates">צילומי מסך</a>
+        <a href="#ethics">אתיקה וחיסיון</a>
+        <a href="#faq">שאלות</a>
+        <a class="nav-cta" href="#download">14 ימי ניסיון</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="doc-index">עיבוד מקומי בלבד · אנדרואיד + Windows · ללא שרת ענן</div>
+          <h1>סיכום פגישות לקוח בעברית — שנשאר רק על המחשב במשרד, בלי להעלות חומר חסוי לענן</h1>
+          <p class="hero-lead">
+            מקליטים בהסכמה ובידיעת המשתתפים באנדרואיד או ב-Windows, ומתמללים ומסכמים מקומית על המחשב שלכם (עברית עם ivrit.ai, אנגלית עם Whisper). סיכום, החלטות ומשימות עם אחראי וציטוט להאזנה — בלי שרת ענן של שמע ובלי תשלום לפי דקה.
+          </p>
+
+          <div class="cta-row" id="download">
+            <a class="btn btn-brass"
+               href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-lawyers%26utm_medium%3Dlanding%26utm_campaign%3DEXP-002"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-play-lawyers"
+               data-shema-event-title="LP Lawyers - Google Play CTA Hero">
+              הורדה לאנדרואיד (Google Play)
+            </a>
+            <a class="btn btn-outline-light"
+               href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-win-lawyers"
+               data-shema-event-title="LP Lawyers - Windows Installer CTA Hero">
+              הורדה ל-Windows (ShemaSetup.exe)
+            </a>
+          </div>
+
+          <dl class="hero-specs">
+            <div class="spec-item">
+              <dt>עיבוד נתונים</dt>
+              <dd>מקומי על ה-Windows שלכם · אין ענן</dd>
+            </div>
+            <div class="spec-item">
+              <dt>עלות שנתית</dt>
+              <dd>14 ימי ניסיון · ₪99.90 / $29 לשנה</dd>
+            </div>
+            <div class="spec-item">
+              <dt>שפות</dt>
+              <dd>עברית (ivrit.ai) ואנגלית (Whisper)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-plate">
+          <img src="assets/pc-conversation.png" alt="מסך שיחה ותמלול בשמע על מחשב Windows: סיכום, שמות דוברים וציטוטים בעברית" width="1100" height="1290">
+          <figcaption class="plate-meta">
+            <strong>לוח 00 · ממשק Windows</strong>
+            <span>צילום מסך אמיתי מתוך שמע</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="ethics-strip">
+      <div class="container ethics-strip-inner">
+        <span class="ethics-badge">גילוי והוגנות · כלל 22</span>
+        <p>
+          <strong>ספרו לאנשים שאתם מדברים איתם ששמע פועל - זו ההקלטה שלכם, תשמרו על הוגנות.</strong>
+          בהתאם לכלל 22 לכללי האתיקה המקצועית והחלטה 125/25 של ועדת האתיקה הארצית, תמלול שיחה עם לקוח או עורך דין אחר מחייב את ידיעתם מראש.
+        </p>
+      </div>
+    </div>
+
+    <section id="clauses" class="band">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">סעיף 01 · העיקרון</div>
+          <div>
+            <h2>למה עורכי דין עצמאיים עוברים לעיבוד מקומי על המחשב במשרד</h2>
+            <p>חוות דעת אתיקה את/60/24 אוסרת הזנת מידע מוגבל לפלטפורמות AI פתוחות בענן, ומזהירה מחשש לוויתור על חיסיון עורך דין-לקוח. שמע בנוי כך שהקובץ לא יוצא לספק ענן חיצוני.</p>
+          </div>
+        </div>
+
+        <div class="clauses-grid">
+          <article class="clause-cell">
+            <div class="clause-num">01</div>
+            <h3>ללא שרת ענן של שמע</h3>
+            <p>
+              ההקלטה עוברת מהאנדרואיד ישירות למחשב ה-Windows במשרד או בבית דרך ה-Wi-Fi (או Tailscale אופציונלי). התמלול והסיכום רצים על המעבד והזיכרון המקומיים שלכם בלבד.
+            </p>
+          </article>
+
+          <article class="clause-cell">
+            <div class="clause-num">02</div>
+            <h3>״הקלט פגישה״ בשליטה מכוונת</h3>
+            <p>
+              הפעילו הקלטה ייעודית לפגישת לקוח (בידיעתו ובהסכמתו) או להכתבת הכנה לתיק, וקבלו סיכום מסודר, החלטות ומשימות עם אחראי — בלי להקליט שיחות מסדרון לא רלוונטיות.
+            </p>
+          </article>
+
+          <article class="clause-cell">
+            <div class="clause-num">03</div>
+            <h3>אימות מיידי מול קובץ השמע</h3>
+            <p>
+              אל תסמכו על סיכום אוטומטי בעיניים עצומות. כל משימה והבטחה מקושרת לציטוט המדויק ולכפתור ״האזן״ שמקפיץ ישר לרגע שבו הדברים נאמרו — וניתן לשתף שורה בודדת או קטע בלבד.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="plates" class="band band-paper">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">סעיף 02 · תיעוד ממשק</div>
+          <div>
+            <h2>צילומי מסך אמיתיים מהתוכנה — ללא הדמיות</h2>
+            <p>עבודה ישירה מול התמלול המקומי, חיפוש בתיקים ושיחות קודמות, הגדרות פרטיות ואימות משפט בודד מהטלפון.</p>
+          </div>
+        </div>
+
+        <div class="plates-grid">
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">לוח 01 · חיפוש ומשימות (Windows)</div>
+              <h3>״שאל את שמע״ וחיפוש חופשי בכל השיחות</h3>
+              <p>מאחזרים מועד, התחייבות או פרט שעלה בפגישה קודמת לפי טווח תאריכים — ומסכמים תקופה שלמה במודל מקומי בלי ענן.</p>
+            </div>
+            <div class="evidence-img-wrap">
+              <img src="assets/pc-search.png" alt="מסך חיפוש ומשימות בשמע על Windows: חיפוש חופשי ושאל את שמע מקומית" width="1100" height="1100" loading="lazy">
+            </div>
+          </article>
+
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">לוח 02 · שליטת פרטיות (Windows)</div>
+              <h3>הגדרות מחיקה ומי ביקש לא להיות מוקלט</h3>
+              <p>ניהול שקוף של מה נשמר על הדיסק במשרד, מחיקת דוברים לא מזוהים וכיבוד בקשות אי-הקלטה.</p>
+            </div>
+            <div class="evidence-img-wrap">
+              <img src="assets/pc-privacy.png" alt="מסך פרטיות בשמע על Windows: שליטה במחיקה ובמי שביקש לא להיות מוקלט" width="1100" height="1080" loading="lazy">
+            </div>
+          </article>
+
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">לוח 03 · אימות שורה בודדת (Android)</div>
+              <h3>תיקון שם דובר ושיתוף משפט אחד בלבד</h3>
+              <p>מתקנים בלחיצה מי אמר משפט ספציפי, מתחילים חיתוך קטע מאותו רגע, או מאזינים ומשתפים שורה בודדת במקום את כל הפגישה.</p>
+            </div>
+            <div class="evidence-img-wrap phone-wrap">
+              <img src="assets/phone-line-share.png" alt="שיתוף משפט אחד ותיקון שם דובר באפליקציית שמע לאנדרואיד" width="540" height="1110" loading="lazy">
+            </div>
+          </article>
+
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">לוח 04 · סיכום פגישה ודוברים (Windows)</div>
+              <h3>תמלול, סיכום והחלטות במקום אחד</h3>
+              <p>מלמדים קול פעם אחת ושמע מצמיד שמות דוברים בשיחות הבאות — וכשאין ודאות, מעדיף להשאיר ללא שם מאשר להצמיד שם שגוי.</p>
+            </div>
+            <div class="evidence-img-wrap">
+              <img src="assets/pc-conversation.png" alt="תמלול וסיכום פגישה בשמע על Windows עם שמות דוברים וציטוטים" width="1100" height="1290" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">סעיף 03 · השוואה ארכיטקטונית</div>
+          <div>
+            <h2>עיבוד מקומי מול שירותי תמלול ובוטים בענן</h2>
+            <p>השוואה עובדתית של מסלול המידע והעלות לעורכי דין עצמאיים ומשרדי בוטיק.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>פרמטר</th>
+                <th>שמע (מקומי על Windows + אנדרואיד)</th>
+                <th>שירותי תמלול / בוטים בענן</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>מיקום השמע והתמליל</td>
+                <td class="col-shema" data-label="שמע (מקומי על Windows + אנדרואיד)">על האנדרואיד ועל מחשב ה-Windows שלכם בלבד. לשמע אין שרת ענן שמקבל מידע.</td>
+                <td data-label="שירותי תמלול / בוטים בענן">מועלים לשרתי ספק חיצוני ולעיתים גם לספקי AI משניים.</td>
+              </tr>
+              <tr>
+                <td>עברית מקומית</td>
+                <td class="col-shema" data-label="שמע (מקומי על Windows + אנדרואיד)">מודלי ivrit.ai לעברית ו-Whisper לאנגלית — רצים מקומית על המחשב.</td>
+                <td data-label="שירותי תמלול / בוטים בענן">תלוי ספק; כלים בינלאומיים רבים חלשים בעברית או אינם תומכים בה כלל.</td>
+              </tr>
+              <tr>
+                <td>מודל תמחור</td>
+                <td class="col-shema" data-label="שמע (מקומי על Windows + אנדרואיד)">14 ימי ניסיון חינם, אחר כך ₪99.90 לשנה (או $29 באתר) — ללא הגבלת דקות.</td>
+                <td data-label="שירותי תמלול / בוטים בענן">תשלום חודשי גבוה או חיוב לפי דקת תמלול ומכסות חודשיות מוגבלות.</td>
+              </tr>
+              <tr>
+                <td>מעמד משפטי</td>
+                <td class="col-shema" data-label="שמע (מקומי על Windows + אנדרואיד)">כלי עזר אישי פנימי בלבד — אינו תמליל לבית משפט ואינו מחליף בדיקת עו״ד.</td>
+                <td data-label="שירותי תמלול / בוטים בענן">רוב הכלים האוטומטיים אף הם אינם תמליל מוסמך להגשה לבית משפט.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ethics" class="band band-paper">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">סעיף 04 · הבהרות אתיות וגבולות אחריות</div>
+          <div>
+            <h2>הגבולות המדויקים של הכלי — ללא הבטחות שווא</h2>
+            <p>שמע אינו מעניק ייעוץ משפטי, אינו תמליל להגשה לבית משפט ואינו מעניק אישור תאימות רגולטורי.</p>
+          </div>
+        </div>
+
+        <div class="ethics-grid">
+          <div class="ethics-box accent-brass">
+            <h3>חובות אתיות של עורך הדין</h3>
+            <ul>
+              <li><strong>כלל 22 והחלטה 125/25:</strong> תמלול אוטומטי של שיחה עם לקוח או עורך דין אחר כפוף לכלל 22 ומחייב את ידיעתם מראש (אין להסתפק בסעיף גורף חבוי בהסכם שכר טרחה).</li>
+              <li><strong>אחריות אישית על הדיוק:</strong> עורך הדין נותר אחראי אישית לבדיקת כל סיכום, ציטוט או משימה מול ההקלטה לפני כל שימוש מקצועי.</li>
+              <li><strong>אבטחת תחנת העבודה:</strong> מאחר שהקבצים נשמרים מקומית על ה-Windows והאנדרואיד שלכם, הגנה בסיסמה, הצפנת כונן ומדיניות שמירה ומחיקה הן באחריות המשרד.</li>
+            </ul>
+          </div>
+
+          <div class="ethics-box">
+            <h3>מגבלות מוצר שכדאי לדעת מראש</h3>
+            <ul>
+              <li><strong>לא תמליל לבית משפט:</strong> שמע מיועד לסיכום פנימי, תיעוד פגישות ומעקב משימות בלבד — ללא הבטחת תאימות משפטית או הסמכה כלשהי.</li>
+              <li><strong>זיהוי דוברים:</strong> שמות הדוברים עלולים לפעמים לטעות או להישאר ריקים; שמע מעדיף לא להצמיד שם מאשר לטעות. יש לאמת מול כפתור ״האזן״.</li>
+              <li><strong>דרישות ציוד ומוצר צעיר (v1.0.x):</strong> נדרשים טלפון אנדרואיד ומחשב Windows עדכני בלבד (כרטיס גרפי עוזר למהירות העיבוד המקומי). פותח על ידי מפתח עצמאי אחד בישראל.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">סעיף 05 · הטמעה ותמחור</div>
+          <div>
+            <h2>דרישות התקנה במשרד ומנוי שנתי אחיד</h2>
+          </div>
+        </div>
+
+        <div class="deploy-grid">
+          <div class="spec-panel">
+            <h3>מה נדרש כדי להתחיל לעבוד</h3>
+            <ul class="spec-list">
+              <li><strong>מחשב Windows עדכני במשרד או בבית:</strong> מתקינים את <code>ShemaSetup.exe</code>. כרטיס גרפי מסייע לעיבוד המקומי, והכול רץ על המחשב עצמו.</li>
+              <li><strong>טלפון אנדרואיד:</strong> מתקינים את ״Shema Pro״ מ-Google Play ומצמדים למחשב בסריקת קוד QR אחת על ה-Wi-Fi.</li>
+              <li><strong>מחוץ למשרד:</strong> ההקלטות נשמרות בתור בטלפון ומסונכרנות למחשב כשחוזרים ל-Wi-Fi (או דרך Tailscale אופציונלי).</li>
+            </ul>
+
+            <details class="smartscreen-note" data-shema-event="cta-smartscreen-lawyers" data-shema-event-title="LP Lawyers - SmartScreen Help Expand">
+              <summary>הערת אבטחה ל-Windows: הודעת SmartScreen בהתקנת ShemaSetup.exe</summary>
+              <p>
+                קובץ ההתקנה <code>ShemaSetup.exe</code> מגיע מ-GitHub Releases של המפתח ואינו חתום דיגיטלית עדיין, ולכן Windows או Edge עשויים להציג אזהרת SmartScreen ("לא מורד לעיתים קרובות"). ניתן לבחור <strong>״מידע נוסף״ ← ״הפעל בכל זאת״</strong> — או להמתין לגרסה חתומה דיגיטלית אם מדיניות האבטחה במשרד מחייבת זאת.
+              </p>
+            </details>
+          </div>
+
+          <aside class="fee-card">
+            <div class="fee-kicker">מנוי שנתי אחד · ללא מכסות דקות</div>
+            <h3>14 ימי ניסיון חינם</h3>
+            <div class="fee-amount">₪99.90 לשנה</div>
+            <p class="fee-sub">דרך Google Play בישראל · או $29 לשנה בתשלום באתר</p>
+            <ul class="fee-bullets">
+              <li>מכסה את המחשב, הטלפון והמשרד/בית</li>
+              <li>ללא תשלום לפי דקה וללא הגבלת דקות</li>
+              <li>ביטול בכל עת, ללא התחייבות</li>
+            </ul>
+            <div class="fee-actions">
+              <a class="btn btn-brass"
+                 href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-lawyers%26utm_medium%3Dlanding%26utm_campaign%3DEXP-002"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-play-lawyers"
+                 data-shema-event-title="LP Lawyers - Google Play CTA Pricing">
+                הורדה מ-Google Play
+              </a>
+              <a class="btn btn-outline-light"
+                 href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-win-lawyers"
+                 data-shema-event-title="LP Lawyers - Windows Installer CTA Pricing">
+                הורדה ל-Windows (ShemaSetup.exe)
+              </a>
+              <a class="fee-polar"
+                 href="https://buy.polar.sh/polar_cl_uxXzW8eGWDl9Az6Sh6j3xcp30zE90IzPYTlM51Ec69a"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-polar-lawyers"
+                 data-shema-event-title="LP Lawyers - Polar Checkout">
+                תשלום שנתי דרך האתר ($29 לשנה) ←
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band band-paper">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">סעיף 06 · שאלות ותשובות</div>
+          <div>
+            <h2>שאלות מרכזיות לפני התקנה במשרד</h2>
+          </div>
+        </div>
+
+        <div class="faq-ledger">
+          <details class="faq-row" open data-shema-event="cta-faq-lawyers" data-shema-event-title="LP Lawyers - FAQ Cloud">
+            <summary>האם הקלטות או תמלילים נשלחים לשרתי ענן או לספקי AI חיצוניים?</summary>
+            <p>
+              לא. לשמע אין שרת ענן שמקבל את המידע שלכם. ההקלטה עוברת ישירות מהאנדרואיד למחשב ה-Windows שלכם (ב-Wi-Fi הביתי או המשרדי, או דרך Tailscale אופציונלי), והתמלול (ivrit.ai לעברית, Whisper לאנגלית) והסיכום רצים מקומית על המחשב שלכם בלבד.
+            </p>
+          </details>
+
+          <details class="faq-row" data-shema-event="cta-faq-lawyers" data-shema-event-title="LP Lawyers - FAQ Bar Ethics">
+            <summary>האם שמע מחליף תמלול לבית משפט או מבטיח עמידה בכללי לשכת עורכי הדין?</summary>
+            <p>
+              לא. שמע הוא כלי עזר אישי לסיכום פגישות ומעקב משימות — הוא אינו תמליל לבית משפט ואינו נותן אישור או הבטחת תאימות משפטית. לפי כלל 22 והחלטה 125/25, תמלול שיחה עם לקוח או עו״ד אחר מחייב את ידיעתם; האחריות האתית, אבטחת המחשב ובדיקת הדיוק של כל תמליל וסיכום נשארות תמיד בידי עורך הדין.
+            </p>
+          </details>
+
+          <details class="faq-row" data-shema-event="cta-faq-lawyers" data-shema-event-title="LP Lawyers - FAQ Audio Verification">
+            <summary>איך בודקים שציטוט או משימה שסוכמו אכן נאמרו בדיוק כך?</summary>
+            <p>
+              בדף היום ובסיכומי הפגישות, כל משימה או הבטחה מוצגת עם הציטוט וכפתור ״האזן״ שמקפיץ ישר לקטע השמע הרלוונטי — וניתן גם לסמן קטע מתוך שיחה ולייצא סיכום וקובץ שמע של אותו קטע בלבד, או לשתף שורה אחת בלבד.
+            </p>
+          </details>
+
+          <details class="faq-row" data-shema-event="cta-faq-lawyers" data-shema-event-title="LP Lawyers - FAQ Requirements">
+            <summary>מה דרוש מבחינת ציוד והתקנה?</summary>
+            <p>
+              שמע פועל על טלפון אנדרואיד ומחשב Windows עדכני בלבד (נדרשים שניהם; כרטיס גרפי עוזר). קובץ ההתקנה ShemaSetup.exe עדיין לא חתום דיגיטלית, ולכן Windows או Edge עשויים להציג אזהרת SmartScreen ("מידע נוסף" ← "הפעל בכל זאת"). שמות הדוברים עלולים לפעמים לטעות או להישאר ריקים.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>שמע (Shema Pro)</strong> · פותח על ידי מפתח עצמאי בישראל (עמיר).<br>
+        ספרו לאנשים שאתם מדברים איתם ששמע פועל - זו ההקלטה שלכם, תשמרו על הוגנות.
+      </div>
+      <div class="footer-links">
+        <a href="https://shema.agmonp.com/" target="_blank" rel="noopener noreferrer">האתר הראשי</a>
+        <a href="https://shema.agmonp.com/privacy.html" target="_blank" rel="noopener noreferrer">מדיניות פרטיות</a>
+        <a href="https://github.com/agmonp/shema/issues" target="_blank" rel="noopener noreferrer"
+           data-shema-event="cta-github-lawyers"
+           data-shema-event-title="LP Lawyers - GitHub Support">תמיכה ומשוב (GitHub)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GoatCounter analytics — PENDING AMIR APPROVAL (plan.json W1-02).
+       Inactive placeholder until Amir creates his GoatCounter account.
+       Replace YOUR_GOATCOUNTER_CODE with Amir's GoatCounter site code (e.g., shema). -->
+  <script data-goatcounter="https://YOUR_GOATCOUNTER_CODE.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script>
+  (function () {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-shema-event]');
+      if (!el) return;
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({
+          path: el.getAttribute('data-shema-event'),
+          title: el.getAttribute('data-shema-event-title') || el.textContent.trim().slice(0, 120),
+          event: true
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

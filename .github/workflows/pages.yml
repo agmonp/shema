@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - site/**
+      - lp/**
       - classic.html
       - en-classic.html
       - privacy.html
@@ -47,6 +48,7 @@ jobs:
           cp privacy.html _site/privacy.html
           cp privacy-en.html _site/privacy-en.html
           cp shema-icon.svg _site/shema-icon.svg
+          if [ -d lp ]; then cp -r lp _site/lp; fi
           touch _site/.nojekyll
       - name: Keep the build for review (branches other than main)
         if: github.ref != 'refs/heads/main'
