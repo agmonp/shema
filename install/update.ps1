@@ -90,7 +90,7 @@ Stop-Server
 if ($LASTEXITCODE -ge 8) { Start-Server; Done $false "could not back up the program files" }
 & robocopy (Join-Path $Src "server") $App /MIR /XD __pycache__ /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { Roll-Back "could not copy the new program files" }
-foreach ($f in "uninstall.ps1", "Uninstall.bat") {
+foreach ($f in "uninstall.ps1", "Uninstall.bat", "firewall.ps1") {     # firewall.ps1: the "Fix Windows Firewall" button
     $s = Join-Path $Src "install\$f"
     if (Test-Path $s) { Copy-Item $s (Join-Path $ShemaHome $f) -Force }
 }

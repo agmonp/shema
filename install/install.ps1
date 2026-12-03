@@ -205,7 +205,8 @@ Set-Content -Path (Join-Path $ShemaHome "port.txt") -Value $Port -Encoding ASCII
 # ------------------------------------------------------------------ 6. code + Python environment
 Step "6/11 Program files and Python packages (several GB the first time)"
 & robocopy "$Src\server" $App /MIR /XD __pycache__ /NFL /NDL /NJH /NJS /NP | Out-Null
-foreach ($f in "uninstall.ps1", "Uninstall.bat") { Copy-Item (Join-Path $PSScriptRoot $f) (Join-Path $ShemaHome $f) -Force }
+# firewall.ps1 too: the "Fix Windows Firewall" button on the connect-a-phone screen runs it (one Windows prompt)
+foreach ($f in "uninstall.ps1", "Uninstall.bat", "firewall.ps1") { Copy-Item (Join-Path $PSScriptRoot $f) (Join-Path $ShemaHome $f) -Force }
 if (-not (Test-Path "$Venv\Scripts\python.exe")) { & $py -m venv $Venv }
 $vpy = "$Venv\Scripts\python.exe"
 $vpyw = "$Venv\Scripts\pythonw.exe"

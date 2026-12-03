@@ -118,6 +118,8 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
 
         // Initialize Google Play In-App Billing
         billingManager = BillingManager(this, this)
+        // which landing page led here: asked from the Play Store app on this phone, once, kept local (InstallAttribution)
+        if (!Prefs.referrerChecked(this)) InstallAttribution.captureOnce(this)
 
         val exServer = intent?.getStringExtra("server")
         val exToken = intent?.getStringExtra("token")
@@ -625,6 +627,14 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             shareBtn = button("💌 שתף את שמע עם חבר") { shareApp() }
             addView(shareBtn)
 
+            // support & feedback: copies a short, non-personal summary; nothing is sent by the app
+            section(this, "תמיכה ומשוב")
+            addView(button("העתק פרטי תמיכה ומשוב") { copySupportInfo() })
+            gap(8)
+            heardBtn = button("") { askHeardFrom(fromSettings = true) }
+            addView(heardBtn)
+            refreshHeardFrom()
+
             section(this, "")
             addView(langButton())
             gap(8)
@@ -1068,7 +1078,57 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
                 checkPc()
                 if (screen == "onboarding") nextStep()           // listening starts at the end of the first run
                 else if (!ListenService.on) start()
+                // once, a few seconds after pairing (after the permission windows): optional, one tap or "דלג"
+                if (Prefs.heardFrom(this).isEmpty()) ui.postDelayed({ if (!isFinishing && screen == "home") askHeardFrom() }, 6000)
             }.setNegativeButton("בטל", null).show()
+    }
+
+    // ------------------------------------------------------------ "how did you hear about Shema?" (local only)
+    /** Optional, one tap. The answer stays on this phone (Prefs.heardFrom); it leaves only if the user pastes the
+     *  "Copy support & feedback info" text somewhere. Never blocks pairing or listening. */
+    private fun askHeardFrom(fromSettings: Boolean = false) {
+        val codes = Prefs.HEARD_FROM.keys.toList()
+        val labels = Prefs.HEARD_FROM.values.map { Lang.s(it) }.toTypedArray()
+        LDialog(this).setTitle("איך שמעתם על שמע?")
+            .setItems(labels) { _, i -> Prefs.setHeardFrom(this, codes[i]); refreshHeardFrom()
+                Lang.toast(this, "תודה! נשמר רק בטלפון שלך.", Toast.LENGTH_SHORT).show() }
+            .setNegativeButton("דלג") { _, _ -> if (!fromSettings) Prefs.setHeardFrom(this, "skipped"); refreshHeardFrom() }
+            .setOnCancelListener { if (!fromSettings && Prefs.heardFrom(this).isEmpty()) Prefs.setHeardFrom(this, "skipped") }
+            .show()
+    }
+
+    private var heardBtn: TextView? = null
+    private fun refreshHeardFrom() {
+        val label = Prefs.HEARD_FROM[Prefs.heardFrom(this)]
+        heardBtn?.text = if (label != null) "איך שמעתם על שמע? · $label" else "איך שמעתם על שמע? (לא חובה)"
+    }
+
+    /** Plain text for a support / feedback message: versions, OS, connection kind, campaign, the "heard from" answer.
+     *  Nothing else: no address, token, name, transcript or file name. Only copied; sending it is up to the user. */
+    private fun supportInfo(): String {
+        val ver = try { packageManager.getPackageInfo(packageName, 0).let { "${it.versionName} (${it.longVersionCode})" } } catch (e: Exception) { "?" }
+        val link = when {
+            !Prefs.paired(this) -> "unpaired"
+            ListenService.lanOk -> "paired, LAN"
+            ListenService.viaTailscale -> "paired, Tailscale"
+            else -> "paired, PC not reachable now"
+        }
+        return buildString {
+            append("Shema support info\n")
+            append("App: $ver\n")
+            append("Android: ${android.os.Build.VERSION.RELEASE} (API ${android.os.Build.VERSION.SDK_INT})\n")
+            append("PC: ${pcVersion ?: "?"}\n")
+            append("Connection: $link\n")
+            Prefs.utmSource(this@MainActivity).takeIf { it.isNotEmpty() }?.let { append("utm_source: $it\n") }
+            Prefs.utmCampaign(this@MainActivity).takeIf { it.isNotEmpty() }?.let { append("utm_campaign: $it\n") }
+            Prefs.heardFrom(this@MainActivity).takeIf { it.isNotEmpty() && it != "skipped" }?.let { append("Heard from: $it\n") }
+        }
+    }
+
+    private fun copySupportInfo() {
+        val cm = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("Shema support info", supportInfo()))
+        Lang.toast(this, "הועתק. אפשר להדביק בהודעת תמיכה או משוב. שום דבר לא נשלח לבד.", Toast.LENGTH_LONG).show()
     }
 
     private fun setRole(r: String) {
@@ -1211,11 +1271,16 @@ class MainActivity : Activity(), BillingManager.BillingCallback {
             val ok = try {
                 val c = URL(s + "/home/api/status?device=ping").openConnection() as HttpURLConnection
                 c.connectTimeout = 1500; c.readTimeout = 10_000          // a busy PC may take a few seconds to answer
-                c.responseCode == 200
+                (c.responseCode == 200).also { good ->
+                    // the PC's version, only for "Copy support & feedback info"
+                    if (good) try { org.json.JSONObject(c.inputStream.bufferedReader().readText()).optString("version")
+                        .takeIf { it.isNotBlank() }?.let { pcVersion = it } } catch (e: Exception) { }
+                }
             } catch (e: Exception) { false }
             ui.post { pcReachable = ok }
         }
     }
+    @Volatile private var pcVersion: String? = null
 
     /** Settings: every permission with its state; a button only where something is missing. */
     private fun refreshChecklist() {

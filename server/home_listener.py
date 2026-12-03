@@ -3444,6 +3444,152 @@ def pair_info():
             "owner_name": cfg.get("owner_name")}
 
 
+# ------------------------------------------------------------------ "is this PC ready for a phone?" (2026-12-03)
+# Everything here runs on this PC only: no packet leaves the machine (the probes go to this PC's own LAN address),
+# and the firewall is only read. Changing it is pair_fix_firewall(), started only by the user's click (one UAC prompt).
+_NO_WINDOW = 0x08000000 if os.name == "nt" else 0     # CREATE_NO_WINDOW: the server runs under pythonw
+_FW = {"at": 0.0, "res": None, "busy": False}
+FW_TTL_S = 30
+
+
+def _base_pythons():
+    """The interpreters Windows sees for this server: the running one, and the base install's pythonw / python
+    (a venv's pythonw starts the base interpreter; install.ps1 gives that one to firewall.ps1 as -Pyw)."""
+    base = Path(getattr(sys, "_base_executable", "") or sys.executable)
+    return list(dict.fromkeys(str(p) for p in (Path(sys.executable), base.with_name("pythonw.exe"), base.with_name("python.exe"))))
+
+
+def _fw_query():
+    """Read-only: Shema's Allow rules for PORT (TCP + UDP) and any inbound Block rule on this server's Python.
+    Works without admin rights (~2 s, so pair_check() serves it from a cache)."""
+    if os.name != "nt":
+        return {"status": "unknown", "reason": "not Windows"}
+    exes = ",".join("'" + e.replace("'", "''") + "'" for e in _base_pythons())
+    ps = ("$r = Get-NetFirewallRule -Group 'Shema' -ErrorAction SilentlyContinue | Where-Object { $_.Enabled -eq 'True' };"
+          "$a = foreach ($x in $r) { $pf = $x | Get-NetFirewallPortFilter; [pscustomobject]@{a=[string]$x.Action; d=[string]$x.Direction;"
+          " p=[string]$pf.Protocol; l=[string]$pf.LocalPort} };"
+          f"$b = foreach ($e in @({exes})) {{ Get-NetFirewallApplicationFilter -Program $e -ErrorAction SilentlyContinue |"
+          " Get-NetFirewallRule -ErrorAction SilentlyContinue | Where-Object { $_.Action -eq 'Block' -and $_.Direction -eq 'Inbound'"
+          " -and $_.Enabled -eq 'True' } | ForEach-Object { [string]$_.DisplayName } };"
+          "@{allow=@($a); block=@($b)} | ConvertTo-Json -Compress -Depth 3")
+    try:
+        out = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True,
+                             timeout=20, creationflags=_NO_WINDOW).stdout.strip()
+        j = json.loads(out)
+    except Exception as exc:  # noqa: BLE001
+        return {"status": "unknown", "reason": f"could not read the firewall ({type(exc).__name__})"}
+
+    def has(proto):
+        return any(r.get("a") == "Allow" and r.get("d") == "Inbound" and r.get("p") == proto
+                   and (str(PORT) in re.split(r"[\s,]+", r.get("l") or "") or r.get("l") == "Any") for r in j.get("allow") or [])
+    tcp, udp, block = has("TCP"), has("UDP"), [b for b in (j.get("block") or []) if b]
+    if block:
+        return {"status": "blocked", "tcp": tcp, "udp": udp, "block_rules": block[:5],
+                "reason": "Windows blocks Shema's Python (a 'block' rule, usually from a dismissed 'allow access?' window)"}
+    if tcp and udp:
+        return {"status": "ok", "tcp": True, "udp": True, "reason": f"phones on the home network may reach port {PORT}"}
+    miss = " and ".join(n for n, ok in (("TCP", tcp), ("UDP", udp)) if not ok)
+    return {"status": "missing", "tcp": tcp, "udp": udp, "reason": f"no Shema rule lets {miss} in on port {PORT}"}
+
+
+def _fw_refresh():
+    try:
+        _FW["res"] = _fw_query()
+        _FW["at"] = time.time()
+    finally:
+        _FW["busy"] = False
+
+
+def firewall_status(wait=1.0):
+    """The cached firewall check; a stale one is refreshed in the background. First call: "checking" until it is ready."""
+    if _FW["res"] is not None and time.time() - _FW["at"] < FW_TTL_S:
+        return _FW["res"]
+    if not _FW["busy"]:
+        _FW["busy"] = True
+        threading.Thread(target=_fw_refresh, daemon=True, name="fw-check").start()
+    end = time.time() + wait
+    while _FW["busy"] and time.time() < end:
+        time.sleep(0.05)
+    if _FW["res"] is not None:
+        return _FW["res"] if not _FW["busy"] else dict(_FW["res"], stale=True)
+    return {"status": "checking", "reason": "reading the Windows firewall"}
+
+
+def pair_check():
+    """Fast (<1.5 s) local readiness checks for the connect-a-phone screen."""
+    import socket
+    ip = lan_ip()
+    lan_ok = not (ip.startswith("127.") or ip.startswith("169.254."))
+    port_ok = False
+    if lan_ok:
+        try:
+            socket.create_connection((ip, PORT), timeout=0.5).close()
+            port_ok = True
+        except OSError:
+            pass
+    return {"lan_ip": ip, "lan_ok": lan_ok, "subnet_hint": ".".join(ip.split(".")[:3]) + ".x" if lan_ok else None,
+            "port": PORT, "port_reachable": port_ok,
+            "udp_discovery": discovery.probe(ip if lan_ok else "127.0.0.1", PORT, config()["token"]),
+            "discovery_running": discovery.running(),
+            "firewall": firewall_status(), "tailscale_ip": tailscale_ip()}
+
+
+def pair_fix_firewall():
+    """The user clicked "Fix Windows Firewall": run install\\firewall.ps1 elevated (Windows shows its UAC prompt), wait,
+    and return a fresh check. A declined prompt is {"ok": false, "cancelled": true}."""
+    if os.name != "nt":
+        return {"ok": False, "error": "Windows only", "check": pair_check()}
+    script = next((p for p in (paths.APP / "firewall.ps1", PROJ.parent / "install" / "firewall.ps1") if p.exists()), None)
+    if not script:
+        return {"ok": False, "error": "firewall.ps1 not found: run ShemaSetup.exe again", "check": pair_check()}
+    pyw = _base_pythons()[1]                               # the base pythonw.exe, as install.ps1 passes it
+    inner = f'-NoProfile -ExecutionPolicy Bypass -File "{script}" -Port {PORT} -Pyw "{pyw}"'
+    outer = ("try { Start-Process powershell -Verb RunAs -Wait -WindowStyle Hidden -ArgumentList '"
+             + inner.replace("'", "''") + "' -ErrorAction Stop; exit 0 } catch { exit 5 }")
+    try:
+        rc = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", outer], timeout=600,
+                            creationflags=_NO_WINDOW).returncode
+    except subprocess.TimeoutExpired:
+        rc = 6
+    log(f"firewall fix: exit {rc}")
+    _FW["res"], _FW["at"] = _fw_query(), time.time()     # read it again now, not from the cache
+    check = pair_check()
+    return {"ok": rc == 0 and check["firewall"].get("status") == "ok", "cancelled": rc == 5, "check": check}
+
+
+HEARD_FROM = ("linkedin", "facebook", "reddit_hn", "ivrit_ai", "friend", "play_search", "other", "skipped")
+
+
+def set_heard_from(v):
+    """"How did you hear about Shema?" on this PC (optional; config.json only, never sent anywhere)."""
+    v = str(v or "")
+    if v and v not in HEARD_FROM:
+        return {"ok": False, "error": "unknown answer"}
+    cfg = config()
+    if v:
+        cfg["heard_from"] = v
+    else:
+        cfg.pop("heard_from", None)
+    _write_config(cfg)
+    return {"ok": True, "heard_from": v}
+
+
+def support_info():
+    """The text behind "Copy support & feedback info": versions, OS, how phones connect, the "heard from" answer.
+    No address, token, name, transcript or file name. Copied by the user; nothing is sent."""
+    import platform
+    ph = phones()
+    via = sorted({p.get("via") or "lan" for p in ph if p.get("online")})
+    link = ("paired, " + " + ".join("Tailscale" if v == "tailscale" else "LAN" for v in via)) if via else \
+        ("paired, no phone online now" if ph else "unpaired")
+    hf = config().get("heard_from")
+    lines = ["Shema support info", f"PC server: {updater.VERSION}", f"Windows: {platform.platform()}",
+             f"Phones: {len(ph)} ({link})", f"Firewall: {(_FW['res'] or {}).get('status', 'not checked')}"]
+    if hf and hf != "skipped":
+        lines.append(f"Heard from: {hf}")
+    return {"text": "\n".join(lines) + "\n", "heard_from": hf or ""}
+
+
 def apk_path():
     for p in (paths.APK, PROJ.parent / "app.apk"):
         if p.exists():
@@ -4000,7 +4146,7 @@ class Handler(BaseHTTPRequestHandler):
                       "/home/api/asr_settings", "/home/api/asr_glossary", "/home/api/asr_rollback", "/home/api/asr_install",
                       "/home/api/asr_nominate", "/home/api/forget_phone", "/home/api/split", "/home/api/unsplit",
                       "/home/api/pc_rec", "/home/api/decision", "/home/api/task_remind", "/home/api/delete_items", "/home/api/update",
-                      "/home/api/language", "/home/api/licence"):
+                      "/home/api/language", "/home/api/licence", "/home/api/heard_from", "/home/api/pair_fix_firewall"):
             phone_ok = u.path in ("/home/api/label", "/home/api/task", "/home/api/task_remind", "/home/api/delete_items", "/home/api/decision","/home/api/teach_skip", "/home/api/split", "/home/api/unsplit")       # teaching + task checking also from the paired phone
             if not (self._authed() if phone_ok else self._local()):
                 return self._send(403, {"error": "only from this PC" if not phone_ok else "bad token"})
@@ -4011,6 +4157,10 @@ class Handler(BaseHTTPRequestHandler):
                         c.execute("UPDATE tasks SET state=? WHERE id=?", (b.get("state") if b.get("state") in ("open", "done", "dismissed", "confirmed") else "open",
                                                                           int(b.get("id", 0))))
                     return self._send(200, {"ok": True})
+                if u.path == "/home/api/heard_from":       # optional answer, kept in config.json on this PC
+                    return self._send(200, set_heard_from(b.get("heard_from")))
+                if u.path == "/home/api/pair_fix_firewall":  # only on the user's click; Windows asks (UAC) before any change
+                    return self._send(200, pair_fix_firewall())
                 if u.path == "/home/api/update":           # the update button: only on this PC's own screen
                     return self._send(200, updater.apply(PORT, config().get("update_check", True) is not False))
                 if u.path == "/home/api/delete_items":     # the user's "מחק" on one or many (after the undo window)
@@ -4201,6 +4351,10 @@ class Handler(BaseHTTPRequestHandler):
             if not self._local():
                 return self._send(403, {"error": "only from this PC"})
             return self._send(200, pair_info())
+        if u.path in ("/home/api/pair_check", "/home/api/support_info"):   # readiness checks / support text: this PC only
+            if not self._local():
+                return self._send(403, {"error": "only from this PC"})
+            return self._send(200, pair_check() if u.path.endswith("pair_check") else support_info())
         m = re.fullmatch(r"/home/audio/utt/(\d+)", u.path)
         if m and self._authed():                           # one utterance's audio (to check by ear before labelling)
             q = urllib.parse.parse_qs(u.query)
