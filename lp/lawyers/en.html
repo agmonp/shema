@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shema for Solo &amp; Small-Firm Lawyers — Local Meeting Summaries on Your Office PC, Zero Cloud</title>
+  <meta name="description" content="Transcribe and summarize client meetings locally on your Windows PC and Android phone — zero external AI cloud server, instant audio quote verification, $29/year.">
+  <link rel="icon" href="assets/shema-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F1B2D;
+      --navy-deep: #09121F;
+      --navy-surface: #16263D;
+      --white: #FFFFFF;
+      --paper: #F4F5F7;
+      --brass: #A68246;
+      --brass-light: #C9A66B;
+      --brass-tint: #F8F4EC;
+      --ink: #111827;
+      --ink-muted: #475569;
+      --border: #D5DCE4;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --serif: "Libre Baskerville", Georgia, serif;
+      --sans: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.66;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--navy); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+    .masthead { background: var(--navy-deep); color: #E2E8F0; border-bottom: 1px solid var(--border-dark); }
+    .masthead-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF; }
+    .brand img { width: 30px; height: 30px; border-radius: 4px; flex-shrink: 0; }
+    .brand-title { font-family: var(--serif); font-size: 1.25rem; font-weight: 700; }
+    .brand-division { font-size: 0.82rem; color: var(--brass-light); border-left: 1px solid var(--border-dark); padding-left: 12px; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.88rem; }
+    .nav-links a { color: #CBD5E1; text-decoration: none; font-weight: 500; }
+    .nav-links a:hover { color: #FFFFFF; }
+    .lang-toggle { border: 1px solid var(--border-dark); padding: 4px 10px; border-radius: 2px; color: #E2E8F0 !important; }
+    .nav-cta { border: 1px solid var(--brass); color: #FFFFFF !important; padding: 6px 14px; border-radius: 2px; background: rgba(166, 130, 70, 0.14); }
+    .nav-cta:hover { background: var(--brass); color: var(--navy-deep) !important; }
+
+    .hero { background: var(--navy); color: #F8FAFC; padding: 46px 0 50px; border-bottom: 3px solid var(--brass); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 40px; align-items: start; }
+    .doc-index {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--brass);
+      margin-bottom: 20px;
+    }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 700; margin: 0; line-height: 1.24; text-wrap: balance; }
+    .hero h1 { font-size: clamp(1.85rem, 3.3vw, 2.6rem); color: #FFFFFF; margin-bottom: 18px; }
+    .hero-lead { font-size: 1.05rem; color: #CBD5E1; margin: 0 0 26px; line-height: 1.72; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-brass { background: var(--brass); color: #FFFFFF; border: 1px solid var(--brass); }
+    .btn-brass:hover { background: #8F6E38; border-color: #8F6E38; }
+    .btn-outline-light { background: transparent; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.42); }
+    .btn-outline-light:hover { background: rgba(255, 255, 255, 0.09); border-color: #FFFFFF; }
+
+    .hero-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border-dark); padding-top: 16px; gap: 16px; }
+    .spec-item dt { font-size: 0.74rem; color: var(--brass-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+    .spec-item dd { margin: 0; font-size: 0.88rem; color: #E2E8F0; }
+
+    .hero-plate { background: var(--navy-surface); border: 1px solid var(--border-dark); padding: 12px; border-radius: 3px; }
+    .hero-plate img { width: 100%; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .plate-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 4px 2px; font-size: 0.8rem; color: #94A3B8; }
+    .plate-meta strong { color: var(--brass-light); font-weight: 700; }
+
+    .ethics-strip { background: var(--brass-tint); border-bottom: 1px solid var(--border); padding: 18px 0; }
+    .ethics-strip-inner { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+    .ethics-badge { background: var(--navy); color: var(--brass-light); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 6px 12px; border-radius: 2px; white-space: nowrap; }
+    .ethics-strip p { margin: 0; font-size: 0.92rem; color: var(--ink); }
+
+    .band { padding: 60px 0; border-bottom: 1px solid var(--border); }
+    .band-paper { background: var(--paper); }
+    .band-header { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid var(--border); align-items: baseline; }
+    .clause-code { font-family: var(--sans); font-size: 0.84rem; font-weight: 700; color: var(--brass); letter-spacing: 0.05em; text-transform: uppercase; }
+    .band-header h2 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); color: var(--navy); margin-bottom: 8px; }
+    .band-header p { margin: 0; color: var(--ink-muted); max-width: 720px; font-size: 0.96rem; }
+
+    .clauses-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--border); border-left: 1px solid var(--border); }
+    .clause-cell { background: var(--white); padding: 26px 24px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .clause-num { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: var(--brass); line-height: 1; margin-bottom: 14px; }
+    .clause-cell h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 10px; }
+    .clause-cell p { margin: 0; font-size: 0.93rem; color: var(--ink-muted); }
+
+    .plates-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+    .evidence-card { background: var(--white); border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .evidence-top { padding: 20px 22px 16px; border-bottom: 1px solid var(--border); }
+    .evidence-label { font-size: 0.75rem; font-weight: 700; color: var(--brass); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+    .evidence-top h3 { font-size: 1.15rem; color: var(--navy); margin-bottom: 6px; }
+    .evidence-top p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+    .evidence-img-wrap { padding: 16px; background: #ECEFF3; flex: 1; display: flex; align-items: center; justify-content: center; }
+    .evidence-img-wrap img { border: 1px solid #CBD5E1; }
+    .evidence-img-wrap.phone-wrap img { max-width: 245px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); background: var(--white); }
+    table { width: 100%; border-collapse: collapse; text-align: left; min-width: 560px; }
+    th, td { padding: 15px 18px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 0.93rem; }
+    thead th { background: var(--navy); color: #FFFFFF; font-family: var(--serif); font-size: 0.96rem; font-weight: 700; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody td:first-child { font-weight: 700; color: var(--navy); width: 25%; background: #FAFBFC; }
+    .col-shema { background: #FBF9F4; border-left: 2px solid var(--brass); }
+
+    .ethics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .ethics-box { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--navy); padding: 26px 24px; }
+    .ethics-box.accent-brass { border-top-color: var(--brass); }
+    .ethics-box h3 { font-size: 1.18rem; color: var(--navy); margin-bottom: 12px; }
+    .ethics-box ul { margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 0.93rem; color: var(--ink-muted); }
+    .ethics-box strong { color: var(--ink); }
+
+    .deploy-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 28px; align-items: start; }
+    .spec-panel { background: var(--white); border: 1px solid var(--border); padding: 28px; }
+    .spec-panel h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .spec-list { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 0.94rem; color: var(--ink-muted); }
+    .spec-list li strong { color: var(--navy); }
+    .smartscreen-note { background: var(--brass-tint); border: 1px solid #DFCDAE; padding: 16px 18px; font-size: 0.92rem; color: var(--ink); }
+    .smartscreen-note summary { cursor: pointer; font-weight: 700; color: var(--navy); }
+    .smartscreen-note p { margin: 10px 0 0; color: var(--ink-muted); }
+
+    .fee-card { background: var(--navy); color: #F8FAFC; border: 1px solid var(--navy); padding: 30px 28px; }
+    .fee-kicker { font-size: 0.76rem; font-weight: 700; color: var(--brass-light); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 8px; }
+    .fee-card h3 { font-size: 1.4rem; color: #FFFFFF; margin-bottom: 10px; }
+    .fee-amount { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; color: var(--brass-light); margin: 14px 0 6px; line-height: 1.1; }
+    .fee-sub { font-size: 0.92rem; color: #CBD5E1; margin: 0 0 20px; }
+    .fee-bullets { margin: 0 0 24px; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; color: #E2E8F0; }
+    .fee-actions { display: flex; flex-direction: column; gap: 10px; }
+    .fee-polar { display: inline-block; margin-top: 8px; color: var(--brass-light); font-size: 0.88rem; text-align: center; }
+
+    .faq-ledger { border-top: 1px solid var(--border); }
+    .faq-row { border-bottom: 1px solid var(--border); background: var(--white); }
+    .faq-row summary { cursor: pointer; padding: 20px 6px; font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--navy); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-row summary::-webkit-details-marker { display: none; }
+    .faq-row summary::after { content: "+"; font-family: var(--sans); font-size: 1.3rem; color: var(--brass); flex-shrink: 0; }
+    .faq-row[open] summary::after { content: "−"; }
+    .faq-row p { margin: 0 0 22px; padding: 0 6px; color: var(--ink-muted); max-width: 820px; font-size: 0.95rem; }
+
+    footer { background: var(--navy-deep); color: #94A3B8; padding: 38px 0 44px; font-size: 0.88rem; }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-start; }
+    footer strong { color: #FFFFFF; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: #CBD5E1; text-decoration: none; }
+    .footer-links a:hover { color: var(--brass-light); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .band-header, .clauses-grid, .plates-grid, .ethics-grid, .deploy-grid { grid-template-columns: 1fr; }
+      .brand-division, .nav-links a:not(.nav-cta):not(.lang-toggle) { display: none; }
+      .ethics-strip-inner { grid-template-columns: 1fr; gap: 10px; }
+      .ethics-badge { justify-self: start; }
+    }
+    @media (max-width: 640px) {
+      .table-wrap { border: none; background: transparent; overflow-x: visible; }
+      table, thead, tbody, tr, td { display: block; width: 100%; min-width: 0; }
+      thead { display: none; }
+      tbody tr { background: var(--white); border: 1px solid var(--border); margin-bottom: 14px; }
+      tbody td { border-bottom: 1px solid var(--border); padding: 12px 14px; width: 100% !important; }
+      tbody td:last-child { border-bottom: none; }
+      tbody td::before { content: attr(data-label); display: block; font-size: 0.74rem; font-weight: 700; color: var(--brass); text-transform: uppercase; margin-bottom: 4px; }
+      tbody td:first-child { background: var(--navy); color: #FFFFFF; font-family: var(--serif); font-size: 1rem; }
+      tbody td:first-child::before { display: none; }
+    }
+    @media (max-width: 540px) {
+      .container { padding: 0 16px; }
+      .hero { padding: 36px 0 40px; }
+      .band { padding: 44px 0; }
+      .hero-specs { grid-template-columns: 1fr; gap: 12px; }
+      .cta-row { flex-direction: column; }
+      .btn { width: 100%; }
+      .spec-panel, .fee-card, .clause-cell, .ethics-box { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="#top">
+        <img src="assets/shema-icon.svg" alt="Shema icon" width="30" height="30">
+        <span class="brand-title">Shema</span>
+        <span class="brand-division">Local Meeting Summaries for Law Practices</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#clauses">Architecture</a>
+        <a href="#plates">Exhibits</a>
+        <a href="#ethics">Privilege &amp; Limits</a>
+        <a href="#faq">FAQ</a>
+        <a class="lang-toggle" href="./" lang="he" dir="rtl">עברית</a>
+        <a class="nav-cta" href="#download">14-day trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="doc-index">Local Processing Only · Android + Windows · Zero Cloud Server</div>
+          <h1>Client meeting summaries that stay on your office PC — never uploaded to cloud AI</h1>
+          <p class="hero-lead">
+            Record consenting client intakes, partner strategy talks, or post-hearing dictation on Android or Windows, then transcribe and summarize locally on your own Windows PC (Whisper for English, ivrit.ai for Hebrew). Decisions, tasks with owners, and one-click audio quote verification — no Shema cloud server and no per-minute billing.
+          </p>
+
+          <div class="cta-row" id="download">
+            <a class="btn btn-brass"
+               href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-lawyers-en%26utm_medium%3Dlanding%26utm_campaign%3DEXP-002"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-play-lawyers-en"
+               data-shema-event-title="LP Lawyers EN - Google Play CTA Hero">
+              Download for Android (Google Play)
+            </a>
+            <a class="btn btn-outline-light"
+               href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-win-lawyers-en"
+               data-shema-event-title="LP Lawyers EN - Windows Installer CTA Hero">
+              Download for Windows (ShemaSetup.exe)
+            </a>
+          </div>
+
+          <dl class="hero-specs">
+            <div class="spec-item">
+              <dt>Data Path</dt>
+              <dd>Local on your Windows PC · Zero cloud</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Annual Cost</dt>
+              <dd>14-day free trial · $29/year</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Languages</dt>
+              <dd>English (Whisper) &amp; Hebrew (ivrit.ai)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-plate">
+          <img src="assets/pc-conversation-en.png" alt="Real Shema Windows screenshot showing conversation transcript, speaker names, and local summary" width="1440" height="900">
+          <figcaption class="plate-meta">
+            <strong>Exhibit 00 · Windows Desk View</strong>
+            <span>Real screenshot from Shema</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="ethics-strip">
+      <div class="container ethics-strip-inner">
+        <span class="ethics-badge">Consent &amp; Bar Ethics</span>
+        <p>
+          <strong>Tell the people you talk with that Shema is on - it is your recording, keep it fair.</strong>
+          US recording statutes vary by state (one-party vs. all-party consent), and state bar ethics rules govern disclosure to clients and opposing counsel. Always obtain explicit consent before recording or transcribing any conversation.
+        </p>
+      </div>
+    </div>
+
+    <section id="clauses" class="band">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">Section 01 · Architecture</div>
+          <div>
+            <h2>Why solo &amp; small-firm attorneys keep client audio off third-party clouds</h2>
+            <p>Sending privileged client conversations to external cloud AI note-takers raises third-party disclosure, privilege-waiver, and vendor-policy risks. Shema runs transcription and summarization locally on hardware you control.</p>
+          </div>
+        </div>
+
+        <div class="clauses-grid">
+          <article class="clause-cell">
+            <div class="clause-num">01</div>
+            <h3>No Shema cloud server</h3>
+            <p>
+              Audio transfers directly from your Android phone to your Windows PC over local Wi-Fi (or optional Tailscale). Whisper and the local summary model run strictly on your office or home PC.
+            </p>
+          </article>
+
+          <article class="clause-cell">
+            <div class="clause-num">02</div>
+            <h3>Deliberate "Record a meeting"</h3>
+            <p>
+              Capture consenting client intakes, partner strategy sessions, or solo post-hearing recaps intentionally — extracting summaries, decisions, and tasks with an owner instead of recording casual hallway chatter.
+            </p>
+          </article>
+
+          <article class="clause-cell">
+            <div class="clause-num">03</div>
+            <h3>One-click audio quote verification</h3>
+            <p>
+              Never rely blindly on an automated summary. Every extracted promise or task links directly to its quote and a "listen" button so you can verify exact wording against the local audio file — or export one segment only.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="plates" class="band band-paper">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">Section 02 · Exhibits</div>
+          <div>
+            <h2>Real product screenshots — zero mockups</h2>
+            <p>Inspect how Shema handles local search, speaker attribution, meeting decisions, and single-line audio sharing.</p>
+          </div>
+        </div>
+
+        <div class="plates-grid">
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">Exhibit 01 · Search &amp; Ask (Windows)</div>
+              <h3>Search past talks &amp; "Ask Shema" locally</h3>
+              <p>Query dates, verbal commitments, or key points across your local transcripts without uploading case material to external AI servers.</p>
+            </div>
+            <div class="evidence-img-wrap">
+              <img src="assets/pc-search-en.png" alt="Real Shema Windows screenshot showing Search and Ask Shema by date" width="1440" height="900" loading="lazy">
+            </div>
+          </article>
+
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">Exhibit 02 · Speaker Attribution (Windows)</div>
+              <h3>Teach a voice once for "Who said what"</h3>
+              <p>Assign a voice once so later lines carry names — and when uncertain, Shema prefers leaving no name rather than attaching a wrong speaker.</p>
+            </div>
+            <div class="evidence-img-wrap">
+              <img src="assets/pc-conversation2-en.png" alt="Real Shema Windows screenshot showing meeting decisions, tasks, and speaker labels" width="1440" height="900" loading="lazy">
+            </div>
+          </article>
+
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">Exhibit 03 · Single-Line Control (Android)</div>
+              <h3>Fix a speaker or share a single line</h3>
+              <p>Correct who spoke a specific sentence, start a trimmed segment from that exact timestamp, or share one line's audio instead of an entire meeting.</p>
+            </div>
+            <div class="evidence-img-wrap phone-wrap">
+              <img src="assets/phone-line-share-en.png" alt="Real Shema Android screenshot showing single-line speaker edit and audio share" width="540" height="1200" loading="lazy">
+            </div>
+          </article>
+
+          <article class="evidence-card">
+            <div class="evidence-top">
+              <div class="evidence-label">Exhibit 04 · Full Meeting View (Windows)</div>
+              <h3>Transcript, summary &amp; decisions together</h3>
+              <p>Review structured meeting notes side-by-side with the full local transcript on your Windows PC, with direct playback to verify critical facts.</p>
+            </div>
+            <div class="evidence-img-wrap">
+              <img src="assets/pc-conversation-en.png" alt="Real Shema Windows screenshot showing a full conversation transcript and summary" width="1440" height="900" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">Section 03 · Comparison</div>
+          <div>
+            <h2>Local PC architecture vs. cloud meeting bots</h2>
+            <p>A factual comparison of data flow, pricing, and practical legal boundaries for solo practitioners.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Shema (Local Windows + Android)</th>
+                <th>Cloud AI Note-Takers &amp; Bots</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Where audio &amp; text live</td>
+                <td class="col-shema" data-label="Shema (Local Windows + Android)">On your Android phone and Windows PC only. Shema has no cloud server receiving your data.</td>
+                <td data-label="Cloud AI Note-Takers &amp; Bots">Uploaded to third-party vendor servers and often upstream LLM sub-processors.</td>
+              </tr>
+              <tr>
+                <td>Pricing model</td>
+                <td class="col-shema" data-label="Shema (Local Windows + Android)">14-day free trial, then $29/year flat — no per-minute fees and no minute limits.</td>
+                <td data-label="Cloud AI Note-Takers &amp; Bots">Recurring monthly per-seat fees or per-minute transcription quotas.</td>
+              </tr>
+              <tr>
+                <td>Meeting presence</td>
+                <td class="col-shema" data-label="Shema (Local Windows + Android)">No third-party bot joining calls; you control recording and disclose transparently.</td>
+                <td data-label="Cloud AI Note-Takers &amp; Bots">Visible external bots often alarm clients or opposing counsel.</td>
+              </tr>
+              <tr>
+                <td>Evidentiary status</td>
+                <td class="col-shema" data-label="Shema (Local Windows + Android)">Internal note &amp; summary aid only — not a formal court transcript; attorney must verify.</td>
+                <td data-label="Cloud AI Note-Takers &amp; Bots">Automated cloud transcripts likewise do not replace certified human court reporting.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="ethics" class="band band-paper">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">Section 04 · Ethics &amp; Limits</div>
+          <div>
+            <h2>Clear scope — zero compliance guarantees or inflated claims</h2>
+            <p>Shema provides software only, not legal advice, not certified court reporting, and no regulatory compliance certifications.</p>
+          </div>
+        </div>
+
+        <div class="ethics-grid">
+          <div class="ethics-box accent-brass">
+            <h3>Attorney responsibilities</h3>
+            <ul>
+              <li><strong>State consent laws &amp; bar rules:</strong> US states differ between one-party and all-party consent, and bar rules govern client and opposing-counsel notice. Always disclose recording explicitly before starting.</li>
+              <li><strong>Independent verification:</strong> You remain solely responsible for verifying quotes, dates, and action items against the local audio before relying on them in any matter.</li>
+              <li><strong>Workstation security:</strong> Because files remain local on your Windows PC and Android phone, disk encryption, screen locks, and retention/deletion policies are under your office's control.</li>
+            </ul>
+          </div>
+
+          <div class="ethics-box">
+            <h3>Honest product limits</h3>
+            <ul>
+              <li><strong>Internal working notes only:</strong> Shema is not a formal court transcript and makes no legal-compliance certification claims.</li>
+              <li><strong>Speaker attribution:</strong> Speaker names can sometimes be wrong or missing; Shema prefers leaving no name rather than guessing wrongly. Verify via the "listen" button.</li>
+              <li><strong>Hardware &amp; young product (v1.0.x):</strong> Works on an Android phone and a recent Windows PC only (both required; a GPU helps). Built by one independent developer in Israel (Agmon).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">Section 05 · Setup &amp; Fee</div>
+          <div>
+            <h2>Simple two-device setup and one annual license</h2>
+          </div>
+        </div>
+
+        <div class="deploy-grid">
+          <div class="spec-panel">
+            <h3>Requirements &amp; office setup</h3>
+            <ul class="spec-list">
+              <li><strong>Recent Windows PC:</strong> Install <code>ShemaSetup.exe</code> on your office or home PC. A GPU helps local transcription speed.</li>
+              <li><strong>Android phone:</strong> Install "Shema Pro" from Google Play and pair once with a QR code on your Wi-Fi network.</li>
+              <li><strong>Outside the office:</strong> Recordings queue safely on Android and sync to your PC when back on Wi-Fi (or via optional Tailscale).</li>
+            </ul>
+
+            <details class="smartscreen-note" data-shema-event="cta-smartscreen-lawyers-en" data-shema-event-title="LP Lawyers EN - SmartScreen Help Expand">
+              <summary>Windows security note: SmartScreen prompt on ShemaSetup.exe</summary>
+              <p>
+                <code>ShemaSetup.exe</code> is served from GitHub Releases and is not code-signed yet, so Windows/Edge may show a SmartScreen warning ("not commonly downloaded"). Click <strong>"More info" &rarr; "Run anyway"</strong> — or wait for code signing if your firm's IT policy requires signed installers.
+              </p>
+            </details>
+          </div>
+
+          <aside class="fee-card">
+            <div class="fee-kicker">One annual plan · Unlimited minutes</div>
+            <h3>14-day free trial</h3>
+            <div class="fee-amount">$29/year</div>
+            <p class="fee-sub">Web checkout via Polar (or Google Play) · cancel anytime</p>
+            <ul class="fee-bullets">
+              <li>Covers your PC, Android phone, and office/home</li>
+              <li>No per-minute fees and no monthly minute caps</li>
+              <li>Zero Shema cloud server receiving your data</li>
+            </ul>
+            <div class="fee-actions">
+              <a class="btn btn-brass"
+                 href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-lawyers-en%26utm_medium%3Dlanding%26utm_campaign%3DEXP-002"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-play-lawyers-en"
+                 data-shema-event-title="LP Lawyers EN - Google Play CTA Pricing">
+                Get Android App (Google Play)
+              </a>
+              <a class="btn btn-outline-light"
+                 href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-win-lawyers-en"
+                 data-shema-event-title="LP Lawyers EN - Windows Installer CTA Pricing">
+                Download Windows (ShemaSetup.exe)
+              </a>
+              <a class="fee-polar"
+                 href="https://buy.polar.sh/polar_cl_uxXzW8eGWDl9Az6Sh6j3xcp30zE90IzPYTlM51Ec69a"
+                 target="_blank" rel="noopener noreferrer"
+                 data-shema-event="cta-polar-lawyers-en"
+                 data-shema-event-title="LP Lawyers EN - Polar Checkout">
+                Annual web checkout ($29/year via Polar) &rarr;
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band band-paper">
+      <div class="container">
+        <div class="band-header">
+          <div class="clause-code">Section 06 · FAQ</div>
+          <div>
+            <h2>Key questions before installing in your practice</h2>
+          </div>
+        </div>
+
+        <div class="faq-ledger">
+          <details class="faq-row" open data-shema-event="cta-faq-lawyers-en" data-shema-event-title="LP Lawyers EN - FAQ Cloud">
+            <summary>Are recordings or transcripts ever sent to cloud servers or external AI APIs?</summary>
+            <p>
+              No. Shema has no cloud server that receives your data. Audio moves directly from your Android phone to your Windows PC over Wi-Fi (or optional Tailscale), and both transcription (Whisper / ivrit.ai) and summaries run locally on your computer.
+            </p>
+          </details>
+
+          <details class="faq-row" data-shema-event="cta-faq-lawyers-en" data-shema-event-title="LP Lawyers EN - FAQ Court">
+            <summary>Does Shema replace a certified court reporter or guarantee bar compliance?</summary>
+            <p>
+              No. Shema is an internal meeting-summary and note-taking aid only — not a formal court transcript and carrying no regulatory or legal-compliance certifications. Consent under state law and bar rules, privilege assessment, device encryption, and accuracy review always remain the attorney's responsibility.
+            </p>
+          </details>
+
+          <details class="faq-row" data-shema-event="cta-faq-lawyers-en" data-shema-event-title="LP Lawyers EN - FAQ Verify">
+            <summary>How can I verify that an extracted quote or action item matches what was actually said?</summary>
+            <p>
+              On the Day page and meeting summaries, each promise or task displays the quote alongside a "listen" button that jumps straight to that exact moment in the local audio file. You can also select a specific segment for a summary + audio clip of only that part, or share a single line.
+            </p>
+          </details>
+
+          <details class="faq-row" data-shema-event="cta-faq-lawyers-en" data-shema-event-title="LP Lawyers EN - FAQ Hardware">
+            <summary>What hardware and setup steps are required?</summary>
+            <p>
+              Shema requires both an Android phone and a recent Windows PC (a GPU helps local processing). Because ShemaSetup.exe is not code-signed yet, Windows/Edge may show SmartScreen ("More info" &rarr; "Run anyway"). Speaker names can sometimes be wrong or missing.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>Shema (Shema Pro)</strong> · Built by one independent developer in Israel (Agmon).<br>
+        Tell the people you talk with that Shema is on - it is your recording, keep it fair.
+      </div>
+      <div class="footer-links">
+        <a href="https://shema.agmonp.com/en.html" target="_blank" rel="noopener noreferrer">Main Site</a>
+        <a href="https://shema.agmonp.com/privacy-en.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="./" lang="he" dir="rtl">עברית</a>
+        <a href="https://github.com/agmonp/shema/issues" target="_blank" rel="noopener noreferrer"
+           data-shema-event="cta-github-lawyers-en"
+           data-shema-event-title="LP Lawyers EN - GitHub Support">Support &amp; Feedback (GitHub)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GoatCounter analytics (cookieless, Option A hosted; plan.json W1-02). -->
+  <script data-goatcounter="https://shema.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script>
+  (function () {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-shema-event]');
+      if (!el) return;
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({
+          path: el.getAttribute('data-shema-event'),
+          title: el.getAttribute('data-shema-event-title') || el.textContent.trim().slice(0, 120),
+          event: true
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

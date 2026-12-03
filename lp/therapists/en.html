@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shema for Therapists &amp; Counselors — Local Session Summaries on Your PC, Zero Cloud</title>
+  <meta name="description" content="Personal voice note and conversation summary tool running on your Android phone and Windows PC — local Whisper transcription, zero cloud server, consent first.">
+  <link rel="icon" href="assets/shema-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --paper-soft: #F3EDE3;
+      --card: #FFFFFF;
+      --ink: #23201C;
+      --ink-muted: #5C564D;
+      --sage: #2E5346;
+      --sage-deep: #213D33;
+      --sage-tint: #E7F0EC;
+      --terracotta: #B86B4B;
+      --terracotta-tint: #F8ECE6;
+      --line: #E3DACD;
+      --line-strong: #CFC3B2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 12px 32px rgba(35, 32, 28, 0.06);
+      --shadow-screen: 0 18px 40px rgba(24, 22, 19, 0.14);
+      --serif: "Newsreader", Georgia, serif;
+      --sans: "Inter", "Segoe UI", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--sage); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .container-narrow { width: 100%; max-width: 740px; margin: 0 auto; padding: 0 24px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; flex-shrink: 0; }
+    .brand-name { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; line-height: 1; }
+    .brand-tag {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--line-strong);
+      padding-left: 11px;
+    }
+    .top-nav { display: flex; align-items: center; gap: 18px; font-size: 0.9rem; }
+    .top-nav a { color: var(--ink-muted); text-decoration: none; font-weight: 500; }
+    .top-nav a:hover { color: var(--sage); }
+    .lang-toggle {
+      border: 1px solid var(--line-strong);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      color: var(--ink) !important;
+      background: var(--card);
+    }
+    .top-cta {
+      background: var(--sage);
+      color: #FFFFFF !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .top-cta:hover { background: var(--sage-deep); }
+
+    .hero { padding: 48px 0 44px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--sage-tint);
+      color: var(--sage);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); flex-shrink: 0; }
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink);
+      margin: 0;
+      text-wrap: balance;
+    }
+    .hero h1 { font-size: clamp(1.95rem, 3.9vw, 2.95rem); letter-spacing: -0.02em; max-width: 820px; margin: 0 auto 18px; }
+    .hero-sub { font-size: clamp(1rem, 1.65vw, 1.13rem); color: var(--ink-muted); max-width: 710px; margin: 0 auto 26px; line-height: 1.75; }
+
+    .cta-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-family: var(--sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--sage); color: #FFFFFF; box-shadow: 0 8px 20px rgba(46, 83, 70, 0.22); }
+    .btn-primary:hover { background: var(--sage-deep); }
+    .btn-secondary { background: var(--card); color: var(--sage); border: 1.5px solid var(--sage); }
+    .btn-secondary:hover { background: var(--sage-tint); }
+    .btn-subtle { background: transparent; color: var(--terracotta); border: 1px solid rgba(184, 107, 75, 0.45); padding: 10px 18px; font-size: 0.9rem; }
+    .btn-subtle:hover { background: var(--terracotta-tint); }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 36px;
+    }
+
+    .hero-frame {
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      text-align: left;
+    }
+    .hero-frame img { border-radius: 14px; width: 100%; box-shadow: var(--shadow-screen); }
+    .frame-caption {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 6px 2px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+    .frame-caption strong { color: var(--ink); font-weight: 600; }
+
+    section { padding: 62px 0; }
+    .section-border { border-top: 1px solid var(--line); }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .section-kicker { display: inline-block; font-size: 0.84rem; font-weight: 600; color: var(--terracotta); margin-bottom: 10px; letter-spacing: 0.03em; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(1.65rem, 3.1vw, 2.3rem); margin-bottom: 12px; }
+    .section-head p { margin: 0; color: var(--ink-muted); }
+
+    .consent-banner {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 5px solid var(--terracotta);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-soft);
+    }
+    .consent-quote { font-family: var(--serif); font-size: clamp(1.22rem, 2.1vw, 1.48rem); color: var(--sage-deep); margin: 0 0 12px; line-height: 1.45; font-style: italic; }
+    .consent-note { margin: 0; font-size: 0.94rem; color: var(--ink-muted); }
+
+    .modes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .mode-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 26px 24px; box-shadow: var(--shadow-soft); }
+    .mode-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--sage-tint);
+      color: var(--sage);
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+    .mode-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .mode-card p { margin: 0; font-size: 0.94rem; color: var(--ink-muted); }
+
+    .showcase-list { display: flex; flex-direction: column; gap: 42px; }
+    .showcase-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 32px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+    .showcase-item.reverse { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .showcase-text h3 { font-size: 1.45rem; margin-bottom: 12px; }
+    .showcase-text p { margin: 0 0 14px; color: var(--ink-muted); }
+    .showcase-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .showcase-bullets li { position: relative; padding-left: 20px; font-size: 0.94rem; color: var(--ink); }
+    .showcase-bullets li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+    .showcase-media { background: var(--paper-soft); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+    .showcase-media img { border-radius: 10px; width: 100%; }
+    .showcase-media.phone-media { display: flex; justify-content: center; padding: 18px; }
+    .showcase-media.phone-media img { max-width: 270px; border-radius: 18px; box-shadow: var(--shadow-screen); }
+
+    .boundaries-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .boundary-card { border-radius: var(--radius-lg); padding: 28px 26px; border: 1px solid var(--line); }
+    .boundary-yes { background: #F4F9F6; border-color: #C7DDD3; }
+    .boundary-no { background: #FDF7F4; border-color: #E7CFC3; }
+    .boundary-card h3 { font-size: 1.3rem; margin-bottom: 14px; }
+    .boundary-yes h3 { color: var(--sage-deep); }
+    .boundary-no h3 { color: #8A462C; }
+    .boundary-card ul { margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 10px; font-size: 0.94rem; color: var(--ink); }
+
+    .setup-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .step-box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px 20px; }
+    .step-label { font-size: 0.8rem; font-weight: 700; color: var(--sage); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .step-box h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .step-box p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+    .smartscreen-box { background: var(--paper-soft); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 20px 24px; }
+    .smartscreen-box summary { cursor: pointer; font-weight: 600; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .smartscreen-box summary::-webkit-details-marker { display: none; }
+    .smartscreen-box summary::after { content: "+"; font-size: 1.25rem; color: var(--terracotta); }
+    .smartscreen-box[open] summary::after { content: "−"; }
+    .smartscreen-body { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.94rem; color: var(--ink-muted); }
+
+    .pricing-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 36px 32px; box-shadow: var(--shadow-soft); text-align: center; }
+    .price-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 10px 16px; margin: 18px 0 12px; }
+    .price-main { font-family: var(--serif); font-size: 2.5rem; font-weight: 700; color: var(--sage); }
+    .price-alt { font-size: 0.98rem; color: var(--ink-muted); }
+    .price-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 20px; margin: 16px 0 26px; font-size: 0.92rem; color: var(--ink-muted); }
+
+    .faq-list { display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 20px 22px; }
+    .faq-item[open] { border-color: var(--sage); }
+    .faq-item summary { cursor: pointer; font-family: var(--serif); font-size: 1.18rem; font-weight: 700; color: var(--ink); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; font-family: var(--sans); font-size: 1.3rem; color: var(--sage); flex-shrink: 0; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink-muted); font-size: 0.95rem; }
+
+    footer { border-top: 1px solid var(--line); background: var(--paper-soft); padding: 38px 0 46px; font-size: 0.88rem; color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 820px) {
+      .brand-tag, .top-nav a:not(.top-cta):not(.lang-toggle) { display: none; }
+      .modes-grid, .boundaries-grid, .setup-steps, .showcase-item, .showcase-item.reverse { grid-template-columns: 1fr; }
+      .showcase-item.reverse .showcase-text { order: 1; }
+      .showcase-item.reverse .showcase-media { order: 2; }
+    }
+    @media (max-width: 520px) {
+      .container, .container-narrow { padding: 0 16px; }
+      .hero { padding: 36px 0 30px; }
+      section { padding: 44px 0; }
+      .cta-group { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .hero-frame { padding: 12px; border-radius: 16px; }
+      .showcase-item, .consent-banner, .pricing-card { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/shema-icon.svg" alt="Shema app icon" width="34" height="34">
+        <span class="brand-name">Shema</span>
+        <span class="brand-tag">Local voice notes · Zero cloud</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#boundaries">Boundaries</a>
+        <a href="#faq">FAQ</a>
+        <a class="lang-toggle" href="./" lang="he" dir="rtl">עברית</a>
+        <a class="top-cta" href="#download">14-day trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>For private-practice therapists &amp; counselors · Local on your PC</span>
+        </div>
+        <h1>Session &amp; post-session summaries that stay on your own Windows PC — with zero cloud</h1>
+        <p class="hero-sub">
+          Record a solo post-session voice recap right after a client leaves — or record a consenting session or supervision talk — on your Android phone, then transcribe and summarize locally on your Windows PC. A personal note tool, not a clinical EHR system, with no Shema cloud server.
+        </p>
+
+        <div class="cta-group" id="download">
+          <a class="btn btn-primary"
+             href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-therapists-en%26utm_medium%3Dlanding%26utm_campaign%3DEXP-001"
+             target="_blank" rel="noopener noreferrer"
+             data-shema-event="cta-play-therapists-en"
+             data-shema-event-title="LP Therapists EN - Google Play CTA Hero">
+            Download for Android (Google Play)
+          </a>
+          <a class="btn btn-secondary"
+             href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+             target="_blank" rel="noopener noreferrer"
+             data-shema-event="cta-win-therapists-en"
+             data-shema-event-title="LP Therapists EN - Windows Installer CTA Hero">
+            Download for Windows (ShemaSetup.exe)
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>Requires Android phone + recent Windows PC</span>
+          <span>·</span>
+          <span>14-day free trial, then $29/year</span>
+          <span>·</span>
+          <span>No minute limits</span>
+        </div>
+
+        <figure class="hero-frame">
+          <img src="assets/pc-conversation-en.png" alt="Real Shema Windows screenshot showing one conversation transcript, speaker names, and local summary" width="1440" height="900">
+          <figcaption class="frame-caption">
+            <strong>Real screenshot from Shema (Windows)</strong>
+            <span>Local Whisper transcription, speaker names, and local summary — nothing uploaded to a Shema cloud server</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-border">
+      <div class="container-narrow">
+        <div class="consent-banner">
+          <p class="consent-quote">
+            "Tell the people you talk with that Shema is on - it is your recording, keep it fair."
+          </p>
+          <p class="consent-note">
+            Client comfort and trust always come before efficiency. Recording laws in the US vary by state (one-party vs. all-party consent), and clinical ethics codes require explicit informed consent before recording any client or supervision session. Always follow your state law and professional board guidelines — or use Shema solely for your own post-session voice recaps once the room is empty.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section-border">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Three calm, respectful workflows</span>
+          <h2>Stay present with clients without drowning in evening notes</h2>
+          <p>No third-party cloud bots joining your calls, and no opaque upstream AI vendors handling sensitive audio.</p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card">
+            <div class="mode-num">1</div>
+            <h3>3-minute solo post-session voice recap</h3>
+            <p>
+              Prefer never to record with a client in the room? Speak your impressions aloud for three minutes after the session ends. Your Android phone syncs directly to your Windows PC over home Wi-Fi for local transcription and summary.
+            </p>
+          </article>
+          <article class="mode-card">
+            <div class="mode-num">2</div>
+            <h3>Consenting sessions or peer supervision</h3>
+            <p>
+              When explicit informed consent is in place (or during consenting supervision), use "Record a meeting" intentionally for that conversation — and keep passive recording turned off whenever someone prefers not to be recorded.
+            </p>
+          </article>
+          <article class="mode-card">
+            <div class="mode-num">3</div>
+            <h3>Quick recall before next week's session</h3>
+            <p>
+              Instead of digging through scattered notebooks on Sunday night, search your local notes with "Ask Shema", verify the exact quote, and click "listen" to hear the original audio clip stored on your PC.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-border">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Inside the app — real screenshots</span>
+          <h2>Designed locally so your audio never hits a Shema cloud server</h2>
+          <p>Whisper runs locally for English (and ivrit.ai models for Hebrew), paired with a local summary model on your Windows PC.</p>
+        </div>
+
+        <div class="showcase-list">
+          <div class="showcase-item">
+            <div class="showcase-text">
+              <h3>Your Day page — clear wrap-up without late-night typing</h3>
+              <p>
+                Review your day on one clean timeline with a daily summary and extracted action items or follow-ups, each linked straight to the quote and a "listen" playback button.
+              </p>
+              <ul class="showcase-bullets">
+                <li>Phone and PC pair once with a QR code on your home Wi-Fi (or optional Tailscale).</li>
+                <li>Away from home, your Android phone queues audio and sends it only when you return.</li>
+                <li>Built-in "Remind me" follow-ups for reading, resources, or referrals you mentioned.</li>
+              </ul>
+            </div>
+            <div class="showcase-media">
+              <img src="assets/pc-day-en.png" alt="Real Shema Windows screenshot showing the Today page summary, timeline, and to-do items" width="1440" height="900" loading="lazy">
+            </div>
+          </div>
+
+          <div class="showcase-item reverse">
+            <div class="showcase-media">
+              <img src="assets/pc-search-en.png" alt="Real Shema Windows screenshot showing Search and Ask Shema across local conversations" width="1440" height="900" loading="lazy">
+            </div>
+            <div class="showcase-text">
+              <h3>Ask Shema — search your own local notes by date</h3>
+              <p>
+                Ask plain questions across your past recaps or consenting consultations without sending a single word to an external cloud AI platform.
+              </p>
+              <ul class="showcase-bullets">
+                <li>Filter by date range and verify every answer against the original transcript.</li>
+                <li>Teach a voice once so later lines carry speaker names (Shema prefers no name over a wrong name).</li>
+                <li>Every note remains a personal draft for you to review and edit.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="showcase-item">
+            <div class="showcase-text">
+              <h3>Summarize just one focused segment on your phone</h3>
+              <p>
+                Need a recap of one specific moment from a supervision talk or solo reflection? Pick the start and end lines on Android and get a summary plus audio clip of only that part.
+              </p>
+              <ul class="showcase-bullets">
+                <li>Fine-tune boundaries by 5-second increments right on your Android phone.</li>
+                <li>Speech detection drops silence, TV, and background noise automatically.</li>
+                <li>Keep full control over what you save or delete locally on your computer.</li>
+              </ul>
+            </div>
+            <div class="showcase-media phone-media">
+              <img src="assets/phone-segment-summary-en.png" alt="Real Shema Android screenshot showing a summary of a selected conversation segment" width="540" height="1200" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundaries" class="section-border">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Full transparency before you install</span>
+          <h2>What Shema is — and what Shema is not</h2>
+          <p>Built by one independent developer in Israel (Agmon). Honest boundaries matter more than hype.</p>
+        </div>
+
+        <div class="boundaries-grid">
+          <div class="boundary-card boundary-yes">
+            <h3>What Shema gives you</h3>
+            <ul>
+              <li>A personal local voice-note and conversation summary tool for Android + Windows.</li>
+              <li>Zero Shema cloud server: transcription (Whisper for English, ivrit.ai for Hebrew) and summaries run on your own Windows PC.</li>
+              <li>"Record a meeting", Day page summaries, "Ask Shema" local search, and segment-only clips.</li>
+              <li>One flat $29/year subscription covering your home, PC, and phone — no per-minute fees and no minute limits.</li>
+            </ul>
+          </div>
+
+          <div class="boundary-card boundary-no">
+            <h3>Honest boundaries &amp; real limits</h3>
+            <ul>
+              <li><strong>Not a clinical EHR / record system:</strong> Shema is a personal note-drafting tool only, with no regulatory certifications or compliance guarantees.</li>
+              <li><strong>Ethics &amp; device security stay yours:</strong> Obtaining informed consent under your state law and board ethics, securing your Windows PC (disk encryption/password), and managing retention/deletion remain your responsibility.</li>
+              <li><strong>Hardware requirement:</strong> Works on an Android phone and a recent Windows PC only (both required; a GPU helps).</li>
+              <li><strong>Young product (v1.0.x):</strong> Speaker names can sometimes be wrong or missing; always review drafts yourself.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-border">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Quick local setup</span>
+          <h2>Three simple steps on your own hardware</h2>
+        </div>
+
+        <div class="setup-steps">
+          <div class="step-box">
+            <div class="step-label">Step 01</div>
+            <h3>Install on Windows</h3>
+            <p>Download and run <code>ShemaSetup.exe</code> on a recent Windows PC. Transcription and summary models run right on your computer.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-label">Step 02</div>
+            <h3>Install on Android &amp; scan QR</h3>
+            <p>Install "Shema Pro" from Google Play and pair it to your PC with one QR code over your home Wi-Fi.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-label">Step 03</div>
+            <h3>Record on your terms</h3>
+            <p>Away from home Wi-Fi, your Android phone queues recordings locally and syncs once you return (or via optional Tailscale).</p>
+          </div>
+        </div>
+
+        <details class="smartscreen-box" data-shema-event="cta-smartscreen-therapists-en" data-shema-event-title="LP Therapists EN - SmartScreen Help Expand">
+          <summary>Windows install note: Why does Windows SmartScreen appear on ShemaSetup.exe?</summary>
+          <div class="smartscreen-body">
+            <code>ShemaSetup.exe</code> is built by an independent developer and is not code-signed yet, so Windows or Edge may display "not commonly downloaded / Windows protected your PC". To continue, click <strong>"More info" &rarr; "Run anyway"</strong> — or wait for code signing in an upcoming release.
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section-border">
+      <div class="container-narrow">
+        <div class="pricing-card">
+          <span class="section-kicker">Simple, predictable pricing</span>
+          <h2>Start with a 14-day free trial</h2>
+          <div class="price-row">
+            <span class="price-main">$29/year</span>
+            <span class="price-alt">after your 14-day free trial · cancel anytime</span>
+          </div>
+          <div class="price-points">
+            <span>Covers your home, PC &amp; Android phone</span>
+            <span>·</span>
+            <span>No per-minute fees</span>
+            <span>·</span>
+            <span>No minute limits</span>
+          </div>
+
+          <div class="cta-group">
+            <a class="btn btn-primary"
+               href="https://play.google.com/store/apps/details?id=app.shema.listener&amp;referrer=utm_source%3Dlp-therapists-en%26utm_medium%3Dlanding%26utm_campaign%3DEXP-001"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-play-therapists-en"
+               data-shema-event-title="LP Therapists EN - Google Play CTA Bottom">
+              Get Android App (Google Play)
+            </a>
+            <a class="btn btn-secondary"
+               href="https://github.com/agmonp/shema/releases/latest/download/ShemaSetup.exe"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-win-therapists-en"
+               data-shema-event-title="LP Therapists EN - Windows Installer CTA Bottom">
+              Download Windows (ShemaSetup.exe)
+            </a>
+          </div>
+          <div>
+            <a class="btn btn-subtle"
+               href="https://buy.polar.sh/polar_cl_uxXzW8eGWDl9Az6Sh6j3xcp30zE90IzPYTlM51Ec69a"
+               target="_blank" rel="noopener noreferrer"
+               data-shema-event="cta-polar-therapists-en"
+               data-shema-event-title="LP Therapists EN - Polar Checkout">
+              Prefer annual web checkout ($29/year via Polar)?
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section-border">
+      <div class="container-narrow">
+        <div class="section-head">
+          <span class="section-kicker">Questions from private practice</span>
+          <h2>Straight answers, no fine print</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open data-shema-event="cta-faq-therapists-en" data-shema-event-title="LP Therapists EN - FAQ Cloud">
+            <summary>Does any audio or text get uploaded to a cloud server?</summary>
+            <p>
+              No. Shema has no cloud server that receives your data. Recordings move directly from your Android phone to your Windows PC over home Wi-Fi (or optional Tailscale), and both transcription (Whisper / ivrit.ai) and summaries run locally on your PC.
+            </p>
+          </details>
+
+          <details class="faq-item" data-shema-event="cta-faq-therapists-en" data-shema-event-title="LP Therapists EN - FAQ Clinical">
+            <summary>Is Shema a clinical EHR or certified for healthcare compliance?</summary>
+            <p>
+              No. Shema is a personal voice note and summary tool only — not a clinical record system and carrying no regulatory certifications. Its privacy benefit is architectural (no Shema cloud server), while client informed consent, Windows disk encryption, and clinical record-keeping remain under your control.
+            </p>
+          </details>
+
+          <details class="faq-item" data-shema-event="cta-faq-therapists-en" data-shema-event-title="LP Therapists EN - FAQ Consent">
+            <summary>How do clinicians use Shema without changing the feel of the room?</summary>
+            <p>
+              Tell the people you talk with that Shema is on - it is your recording, keep it fair. Many clinicians use Shema strictly for 3-minute solo voice recaps after the client leaves, or use manual "Record a meeting" only with explicit informed consent and in accordance with their state's recording law.
+            </p>
+          </details>
+
+          <details class="faq-item" data-shema-event="cta-faq-therapists-en" data-shema-event-title="LP Therapists EN - FAQ Requirements">
+            <summary>What hardware is required, and what limits should I know upfront?</summary>
+            <p>
+              Shema works with an Android phone and a recent Windows PC only (both are required; a GPU helps local processing). The Windows installer is not code-signed yet, so Windows SmartScreen may ask you to click "More info" &rarr; "Run anyway". Speaker names can sometimes be wrong or missing, and Shema prefers no name over a wrong name.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>Shema (Shema Pro)</strong> · Built by one independent developer in Israel (Agmon).<br>
+        Tell the people you talk with that Shema is on - it is your recording, keep it fair.
+      </div>
+      <div class="footer-links">
+        <a href="https://shema.agmonp.com/en.html" target="_blank" rel="noopener noreferrer">Main Site</a>
+        <a href="https://shema.agmonp.com/privacy-en.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+        <a href="./" lang="he" dir="rtl">עברית</a>
+        <a href="https://github.com/agmonp/shema/issues" target="_blank" rel="noopener noreferrer"
+           data-shema-event="cta-github-therapists-en"
+           data-shema-event-title="LP Therapists EN - GitHub Support">Support &amp; Feedback (GitHub)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GoatCounter analytics (cookieless, Option A hosted; plan.json W1-02). -->
+  <script data-goatcounter="https://shema.goatcounter.com/count"
+          async src="https://gc.zgo.at/count.js"></script>
+  <script>
+  (function () {
+    document.addEventListener('click', function (e) {
+      var el = e.target.closest('[data-shema-event]');
+      if (!el) return;
+      if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+        window.goatcounter.count({
+          path: el.getAttribute('data-shema-event'),
+          title: el.getAttribute('data-shema-event-title') || el.textContent.trim().slice(0, 120),
+          event: true
+        });
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
