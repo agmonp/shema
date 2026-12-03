@@ -5,7 +5,7 @@ import Lenis from 'lenis'
 import Navbar from './components/Navbar'
 import InstallTip from './components/InstallTip'
 import Showcase from './components/Showcase'
-import { Hero, Clarity, Business, Personal, Features, Footer } from './components/Sections'
+import { Hero, Clarity, Business, Personal, Features, Faq, Footer } from './components/Sections'
 import { store } from './store'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -107,6 +107,7 @@ export default function App() {
         <Showcase />
         <Personal />
         <Features />
+        <Faq />
       </main>
       <div className="relative z-10"><Footer /></div>
       <InstallTip />

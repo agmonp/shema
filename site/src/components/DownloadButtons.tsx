@@ -59,6 +59,7 @@ export default function DownloadButtons({ size = 'lg', className = '' }: Props) 
       href={DESKTOP_DOWNLOAD_URL}
       target="_blank"
       rel="noopener noreferrer"
+      data-shema-event="cta-win-main"
       onClick={() => setTimeout(() => window.dispatchEvent(new Event(PC_DOWNLOAD_EVENT)), 250)}
       className={`${base} ${box} border-white bg-[#FFFFFF] text-[#09090B] shadow-[0_8px_24px_-10px_rgba(255,255,255,.35)] hover:shadow-[0_14px_34px_-10px_rgba(255,255,255,.5)]`}
     >
@@ -75,6 +76,7 @@ export default function DownloadButtons({ size = 'lg', className = '' }: Props) 
       href={GOOGLE_PLAY_URL}
       target="_blank"
       rel="noopener noreferrer"
+      data-shema-event="cta-play-main"
       className={`${base} ${box} border-white/[.28] bg-[#000000] text-white shadow-[0_8px_24px_-12px_rgba(0,0,0,.9)] hover:border-white/50 hover:bg-[#121215]`}
     >
       <PlayIcon className={icon} />

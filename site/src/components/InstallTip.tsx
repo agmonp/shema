@@ -95,6 +95,7 @@ export default function InstallTip() {
             href={GOOGLE_PLAY_URL}
             target="_blank"
             rel="noopener noreferrer"
+            data-shema-event="cta-play-main"
             className="hairline mt-3 inline-flex items-center gap-2.5 rounded-full px-5 py-2.5 text-[14px] text-bone transition hover:border-gold/60"
           >
             <PlayIcon className="h-4 w-4 text-gold" /> {L('הורדה ב-Google Play', 'Get it on Google Play')}

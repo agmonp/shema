@@ -39,5 +39,23 @@
   <p style="padding:24px;font-family:Arial">This site needs JavaScript. <a href="en-classic.html" style="color:#D4AF7A">See the simple version of the page</a>.</p>
 </noscript>
 <script type="module" src="/src/main.tsx"></script>
+<!-- GoatCounter analytics (cookieless, Option A hosted). Click events: any element with data-shema-event. -->
+<script data-goatcounter="https://shema.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-shema-event]');
+    if (!el) return;
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      window.goatcounter.count({
+        path: el.getAttribute('data-shema-event'),
+        title: el.getAttribute('data-shema-event-title') || el.textContent.trim().slice(0, 120),
+        event: true
+      });
+    }
+  });
+})();
+</script>
 </body>
 </html>

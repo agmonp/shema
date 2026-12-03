@@ -330,15 +330,15 @@ export function Features() {
             </div>
             {EN ? (
               <div className="mt-6 flex flex-wrap gap-3 md:mt-0 md:shrink-0">
-                <a href={WEB_BUY_URL} target="_blank" rel="noopener noreferrer" className="w-fit rounded-full bg-gold px-6 py-3 text-[15px] font-medium text-obsidian transition hover:bg-gold-soft">
+                <a href={WEB_BUY_URL} target="_blank" rel="noopener noreferrer" data-shema-event="cta-polar-main" className="w-fit rounded-full bg-gold px-6 py-3 text-[15px] font-medium text-obsidian transition hover:bg-gold-soft">
                   Subscribe on the website
                 </a>
-                <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" className="w-fit rounded-full border border-gold/50 px-6 py-3 text-[15px] text-gold transition hover:bg-gold hover:text-obsidian">
+                <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" data-shema-event="cta-play-main" className="w-fit rounded-full border border-gold/50 px-6 py-3 text-[15px] text-gold transition hover:bg-gold hover:text-obsidian">
                   Or on Google Play
                 </a>
               </div>
             ) : (
-              <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" className="mt-6 w-fit rounded-full border border-gold/50 px-6 py-3 text-[15px] text-gold transition hover:bg-gold hover:text-obsidian md:mt-0">
+              <a href={GOOGLE_PLAY_URL} target="_blank" rel="noopener noreferrer" data-shema-event="cta-play-main" className="mt-6 w-fit rounded-full border border-gold/50 px-6 py-3 text-[15px] text-gold transition hover:bg-gold hover:text-obsidian md:mt-0">
                 להתחיל ניסיון חינם
               </a>
             )}
@@ -353,7 +353,150 @@ export function Features() {
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-[17px] text-mute">{L('שלושה צעדים: מתקינים במחשב, מתקינים בטלפון, וסורקים QR.', 'Three steps: install on the PC, install on the phone, and scan a QR code.')}</p>
             <DownloadButtons className="mt-10 justify-center" />
+            <RequirementsNote />
           </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/** Always-visible, honest requirements + SmartScreen help under the final download buttons. */
+function RequirementsNote() {
+  const arrow = L('←', '→')
+  return (
+    <div data-dense className="hairline mx-auto mt-8 max-w-xl rounded-[20px] bg-obsidian/70 px-5 py-4 text-start text-[13.5px] leading-relaxed text-mute">
+      <p>
+        <span className="text-bone/85">{L('אנדרואיד ו-Windows בלבד.', 'Android + Windows only.')}</span>{' '}
+        {L('צריך גם טלפון אנדרואיד וגם מחשב Windows עדכני (כרטיס מסך עוזר).', 'You need both an Android phone and a recent Windows PC (a GPU helps).')}
+      </p>
+      <p className="mt-2">
+        {L('קובץ ההתקנה עוד לא חתום, אז Windows עשוי להציג אזהרת SmartScreen. כך ממשיכים: ', "The installer isn't code-signed yet, so Windows may show a SmartScreen warning. To continue: ")}
+        <span className="rounded-md bg-white/[.06] px-1.5 py-0.5 text-bone">{L('מידע נוסף', 'More info')}</span>
+        {` ${arrow} `}
+        <span className="rounded-md bg-white/[.06] px-1.5 py-0.5 text-bone">{L('הפעל בכל זאת', 'Run anyway')}</span>
+        {L('. או מחכים לגרסה החתומה.', '. Or wait for the signed version.')}
+      </p>
+      <p className="mt-2">
+        {L(
+          'ספרו לאנשים שאתם מדברים איתם ששמע פועל - זו ההקלטה שלכם, תשמרו על הוגנות.',
+          'Tell the people you talk with that Shema is on - it is your recording, keep it fair.',
+        )}
+      </p>
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------- 6. Objections FAQ (only what FACTS.md says)
+const FAQ: { id: string; q: string; a: string }[] = L(
+  [
+    {
+      id: 'platforms',
+      q: 'למה רק אנדרואיד ו-Windows?',
+      a: 'שמע בנוי משני חלקים: הטלפון מקליט, והמחשב בבית מתמלל ומסכם, כדי שלא יהיה צורך בענן. היום זה אנדרואיד ו-Windows בלבד, וצריך את שניהם.',
+    },
+    {
+      id: 'smartscreen',
+      q: 'מה זו האזהרה של Windows בהתקנה?',
+      a: 'קובץ ההתקנה (ShemaSetup.exe) עוד לא חתום דיגיטלית, ולכן Windows או Edge עשויים להציג אזהרת SmartScreen. כדי להמשיך: "מידע נוסף" ← "הפעל בכל זאת". אפשר גם לחכות לגרסה החתומה.',
+    },
+    {
+      id: 'privacy',
+      q: 'לאן הולכות ההקלטות? ואיך מוחקים?',
+      a: 'ההקלטות, התמלילים, חתימות הקול והסיכומים נשמרים רק במחשב שלכם, וכל מודלי ה-AI רצים אצלכם. לשמע אין שרת ענן שמקבל את המידע שלכם. מוחקים הקלטות במכשירים שלכם, בלחיצה.',
+    },
+    {
+      id: 'consent',
+      q: 'ומה עם האנשים שאני מדבר איתם?',
+      a: 'ספרו לאנשים שאתם מדברים איתם ששמע פועל - זו ההקלטה שלכם, תשמרו על הוגנות. אפשר גם לסמן "פרטי לשעה", אזורים פרטיים, ולא להקליט אדם מסוים.',
+    },
+    {
+      id: 'away',
+      q: 'מה קורה מחוץ לבית, או כשהמחשב כבוי?',
+      a: 'הטלפון שומר את ההקלטות בתור ומעביר אותן כשחוזרים לרשת הביתית. אפשר גם לסנכרן דרך Tailscale, לבחירתכם.',
+    },
+    {
+      id: 'hardware',
+      q: 'איזה מחשב צריך? וכמה זה מהיר?',
+      a: 'מחשב Windows עדכני. כרטיס מסך עוזר. המהירות תלויה במחשב, אז לא נבטיח זמן קבוע. ההתקנה מורידה את מודלי התמלול (כמה GB).',
+    },
+    {
+      id: 'names',
+      q: 'שמע תמיד יודע מי דיבר?',
+      a: 'מלמדים את שמע קול פעם אחת, והוא משייך שמות לשורות בשיחות הבאות. שמות יכולים להיות שגויים או חסרים: שמע מעדיף להשאיר שורה בלי שם מאשר לתת שם לא נכון.',
+    },
+    {
+      id: 'price',
+      q: 'כמה זה עולה? ואיך מבטלים?',
+      a: '14 ימי ניסיון חינם, ואחר כך $29 לשנה באתר (Polar), או ₪99.90 לשנה ב-Google Play בישראל. מנוי אחד מכסה את הבית, המחשב והטלפון. בלי תשלום לפי דקה. ביטול בכל רגע.',
+    },
+  ],
+  [
+    {
+      id: 'platforms',
+      q: 'Why Android + Windows only?',
+      a: 'Shema has two parts: the phone records, and your home PC transcribes and summarizes, so no cloud is needed. Today it is Android + Windows only, and you need both.',
+    },
+    {
+      id: 'smartscreen',
+      q: 'What is the Windows warning during setup?',
+      a: 'The installer (ShemaSetup.exe) is not code-signed yet, so Windows or Edge may show a SmartScreen warning. To continue: "More info" → "Run anyway". Or wait for the signed version.',
+    },
+    {
+      id: 'privacy',
+      q: 'Where do my recordings go? How do I delete them?',
+      a: 'Recordings, transcripts, voice prints and summaries are stored only on your PC, and every AI model runs on your machine. Shema has no cloud server that receives your data. You delete recordings on your own devices, in one click.',
+    },
+    {
+      id: 'consent',
+      q: 'What about the people I talk with?',
+      a: 'Tell the people you talk with that Shema is on - it is your recording, keep it fair. You can also turn on "Private for an hour", set private places, or choose not to record a certain person.',
+    },
+    {
+      id: 'away',
+      q: 'What happens away from home, or when the PC is off?',
+      a: 'The phone queues recordings and sends them when you are back on your home Wi-Fi. You can also sync through Tailscale, if you choose to.',
+    },
+    {
+      id: 'hardware',
+      q: 'What PC do I need? How fast is it?',
+      a: 'A recent Windows PC. A GPU helps. Speed depends on your machine, so we do not promise a fixed time. Setup downloads the transcription models (a few GB).',
+    },
+    {
+      id: 'names',
+      q: 'Does Shema always know who spoke?',
+      a: 'Teach Shema a voice once, and it puts names on lines in later conversations. Names can be wrong or missing: Shema prefers no name over a wrong name.',
+    },
+    {
+      id: 'price',
+      q: 'What does it cost? How do I cancel?',
+      a: '14-day free trial, then $29 a year on the website (Polar), or ₪99.90 a year on Google Play in Israel. One subscription covers the home, the PC and the phone. No per-minute fees. Cancel anytime.',
+    },
+  ],
+)
+
+export function Faq() {
+  return (
+    <section id="faq" className="relative px-4 pb-28 pt-10 md:px-8 md:pb-40">
+      <div className="mx-auto max-w-3xl">
+        <div data-reveal>
+          <Tag>{L('שאלות נפוצות', 'FAQ')}</Tag>
+          <H2 a={L('שאלות כנות.', 'Honest questions.')} b={L('תשובות ישירות.', 'Straight answers.')} />
+        </div>
+        <div data-reveal data-dense className="surface mt-12 rounded-[28px] px-6 md:px-9">
+          {FAQ.map((f, i) => (
+            <details key={f.id} className={`group py-5 ${i ? 'border-t border-white/[.06]' : ''}`}>
+              <summary
+                data-shema-event="cta-faq-main"
+                data-shema-event-title={`FAQ ${f.id}`}
+                className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-[17px] font-medium tracking-tight text-bone marker:hidden [&::-webkit-details-marker]:hidden"
+              >
+                {f.q}
+                <span className="hairline grid h-7 w-7 shrink-0 place-items-center rounded-full text-[15px] text-gold transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-mute">{f.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
@@ -367,8 +510,8 @@ export function Footer() {
         <p>© 2026 {L('שמע', 'Shema')} · <a href={SITE_URL} className="hover:text-bone" dir="ltr">shema.agmonp.com</a></p>
         <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
           <a href={PRIVACY_URL} className="hover:text-bone">{L('מדיניות פרטיות', 'Privacy policy')}</a>
-          <a href={CLASSIC_URL} className="hover:text-bone">{L('שאלות נפוצות ופרטים', 'FAQ and details')}</a>
-          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="hover:text-bone">{L('יצירת קשר ותמיכה', 'Contact and support')}</a>
+          <a href={CLASSIC_URL} data-shema-event="cta-faq-main" className="hover:text-bone">{L('שאלות נפוצות ופרטים', 'FAQ and details')}</a>
+          <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" data-shema-event="cta-github-main" className="hover:text-bone">{L('יצירת קשר ותמיכה', 'Contact and support')}</a>
           <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-bone">{L('קוד מקור', 'Source code')}</a>
         </nav>
       </div>
