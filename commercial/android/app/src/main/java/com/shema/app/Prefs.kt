@@ -102,6 +102,53 @@ object Prefs {
     fun isDisclosureAccepted(c: Context) = p(c).getBoolean("disclosure_accepted", false)
     fun setDisclosureAccepted(c: Context, v: Boolean) = p(c).edit().putBoolean("disclosure_accepted", v).apply()
 
+    // ---- local-only attribution (2026-12-03). Kept on this phone only: never sent anywhere. The user sees it only in
+    //      "Copy support & feedback info", which copies text to the clipboard and sends nothing by itself.
+    /** the raw Google Play install referrer, e.g. "utm_source=lp-therapists&utm_medium=landing&utm_campaign=EXP-001" */
+    fun installReferrer(c: Context) = p(c).getString("install_referrer", "")!!
+    fun utmSource(c: Context) = p(c).getString("utm_source", "")!!
+    fun utmMedium(c: Context) = p(c).getString("utm_medium", "")!!
+    fun utmCampaign(c: Context) = p(c).getString("utm_campaign", "")!!
+    /** stores the raw referrer and whatever utm_* values parse cleanly out of it */
+    fun setInstallReferrer(c: Context, raw: String) {
+        val u = parseReferrerUtm(raw)
+        p(c).edit().putString("install_referrer", raw.take(512))
+            .putString("utm_source", u["utm_source"] ?: "").putString("utm_medium", u["utm_medium"] ?: "")
+            .putString("utm_campaign", u["utm_campaign"] ?: "").apply()
+    }
+    /** asked Google Play once (whatever the answer): never ask again */
+    fun referrerChecked(c: Context) = p(c).getBoolean("referrer_checked", false)
+    fun setReferrerChecked(c: Context) = p(c).edit().putBoolean("referrer_checked", true).apply()
+    /** "How did you hear about Shema?": one of HEARD_FROM's codes, "skipped", or "" (not asked yet) */
+    fun heardFrom(c: Context) = p(c).getString("heard_from", "")!!
+    fun setHeardFrom(c: Context, v: String) = p(c).edit().putString("heard_from", v).apply()
+    /** the answers (code -> Hebrew label; Lang translates the label). The PC uses the same codes. */
+    val HEARD_FROM = linkedMapOf(
+        "linkedin" to "LinkedIn", "facebook" to "קבוצת פייסבוק", "reddit_hn" to "Reddit / HN", "ivrit_ai" to "ivrit.ai",
+        "friend" to "חבר / קולגה", "play_search" to "Google Play / חיפוש", "other" to "אחר")
+
+    /** utm_source / utm_medium / utm_campaign out of a Play install referrer. Accepts the plain form
+     *  ("utm_source=a&utm_campaign=b") and the URL-encoded one ("utm_source%3Da%26utm_campaign%3Db"); values are
+     *  URL-decoded, trimmed, limited to 64 characters of letters, digits, '.', '_', '-' and spaces; anything else is dropped. */
+    fun parseReferrerUtm(raw: String?): Map<String, String> {
+        if (raw.isNullOrBlank()) return emptyMap()
+        var s = raw.trim()
+        if (!s.contains('=') && s.contains("%3D", ignoreCase = true)) s = dec(s) ?: return emptyMap()
+        val out = LinkedHashMap<String, String>()
+        for (part in s.split('&')) {
+            val i = part.indexOf('=')
+            if (i <= 0) continue
+            val k = (dec(part.substring(0, i)) ?: continue).trim().lowercase()
+            if (k != "utm_source" && k != "utm_medium" && k != "utm_campaign") continue
+            val v = (dec(part.substring(i + 1)) ?: continue).trim()
+            if (v.isEmpty() || v.length > 64 || !Regex("^[\\p{L}\\p{N}._\\- ]+$").matches(v)) continue
+            if (k !in out) out[k] = v
+        }
+        return out
+    }
+    private fun dec(s: String): String? =
+        try { java.net.URLDecoder.decode(s, "UTF-8") } catch (e: Exception) { null }
+
     /** shema://pair?server=http://<LAN-IP>:8770&remote=http://<tailscale-ip>:8770&token=<token> -> (server, remote, token) */
     fun parsePair(s: String?): Triple<String, String, String>? {
         if (s.isNullOrBlank()) return null

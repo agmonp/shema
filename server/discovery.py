@@ -17,6 +17,8 @@ import time
 
 AWAKE_S = 600                    # stay awake this long after the last phone request / transcription step
 _last = 0.0
+_listening = False               # the responder holds its UDP socket (for the connect-a-phone readiness check)
+_probe_ports = set()             # local ports of this PC's own probes: answered, but they do not keep the PC awake
 _ES_CONTINUOUS = 0x80000000
 _ES_SYSTEM_REQUIRED = 0x00000001
 
@@ -37,6 +39,7 @@ def answer(data: bytes, token: str, port: int):
 
 
 def _responder(port, get_token, log):
+    global _listening
     s = None
     while True:
         try:
@@ -44,13 +47,16 @@ def _responder(port, get_token, log):
                 s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
                 s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
                 s.bind(("0.0.0.0", port))
+                _listening = True
                 log(f"discovery: listening on udp :{port}")
             data, addr = s.recvfrom(256)
             r = answer(data, get_token(), port)
             if r:
                 s.sendto(r, addr)
-                touch()
+                if addr[1] not in _probe_ports:
+                    touch()
         except Exception as exc:  # noqa: BLE001
+            _listening = False
             log(f"discovery error {exc!r}")
             try:
                 s and s.close()
@@ -58,6 +64,35 @@ def _responder(port, get_token, log):
                 pass
             s = None
             time.sleep(30)
+
+
+def running():
+    return _listening
+
+
+def probe(ip, port, token, timeout=0.5):
+    """Ask this PC's own responder the phone's question on its LAN address: True when the right answer comes back.
+    The datagram goes to this machine's own address, so nothing leaves the PC."""
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    me = None
+    try:
+        s.settimeout(timeout)
+        s.bind(("", 0))
+        me = s.getsockname()[1]
+        _probe_ports.add(me)
+        want = f"SHEMA! {pair_id(token)} {port}".encode("ascii")
+        s.sendto(f"SHEMA? {pair_id(token)}".encode("ascii"), (ip, port))
+        end = time.time() + timeout
+        while time.time() < end:
+            data, _ = s.recvfrom(256)
+            if data.strip() == want:
+                return True
+        return False
+    except OSError:
+        return False
+    finally:
+        _probe_ports.discard(me)
+        s.close()
 
 
 def touch():

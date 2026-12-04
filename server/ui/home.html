@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>שמע</title>
-<script src="/home/i18n.js?v=20261129b"></script>
+<script src="/home/i18n.js?v=20261203a"></script>
 <script>/* the look (Settings → General): light by default, "dark" = soft dark, "auto" = follow the system */
 (function(){ var t = "light"; try { t = localStorage.getItem("shema.theme") || "light"; } catch (e) {}
   if (t === "auto") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
@@ -89,6 +89,14 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 .meter i{display:block;height:100%;background:var(--accent)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin:8px 0}
 .kv span:nth-child(odd){color:var(--faint)}
+/* connect a phone: readiness checks (2026-12-03) */
+.ready{margin-top:14px;border:1px solid var(--line2);border-radius:12px;padding:10px 14px;transition:border-color .3s,box-shadow .3s}
+.ready h4{margin:0 0 6px;font-size:14px}
+.ready.hint{border-color:var(--accent);box-shadow:0 0 0 3px rgba(227,154,80,.18)}
+.rrow{display:flex;align-items:baseline;gap:8px;font-size:14px;margin:3px 0;color:var(--ink)}
+.rrow i{font-style:normal;font-weight:700;width:1.1em;text-align:center}
+.rrow.good i{color:var(--sage)} .rrow.bad i{color:var(--rose)} .rrow.wait i{color:var(--faint)}
+.heard{flex-wrap:wrap;gap:6px} .heard .btn{border:1px solid var(--line2);border-radius:999px;padding:4px 12px} .heard .btn.on{border-color:var(--accent);color:var(--accent-tx);font-weight:700}
 .utt.media{opacity:.75}
 .utt.media .body{color:var(--faint);font-style:italic}
 .utt.media .who{color:var(--faint)!important}
@@ -2274,7 +2282,9 @@ async function showPair(){
       <div class="kv" style="margin-top:12px"><span>כתובת בבית</span><code>${esc(P.server)}</code>
         <span>כתובת מבחוץ</span>${P.remote ? `<code>${esc(P.remote)}</code>` : '<span>אין (Tailscale לא מותקן: הקלטה תגיע רק כשהטלפון בבית)</span>'}
         <span>קוד גישה</span><code>${esc(P.token)}</code></div>
-      <div class="legend">הטלפון והמחשב צריכים להיות באותה רשת Wi-Fi בבית. הקוד הוא הסיסמה של המחשב שלך: אל תשתף את ה-QR.</div>`;
+      <div class="legend">הטלפון והמחשב צריכים להיות באותה רשת Wi-Fi בבית. הקוד הוא הסיסמה של המחשב שלך: אל תשתף את ה-QR.</div>
+      <div class="ready" id="ready"><h4>בדיקת מוכנות לחיבור</h4><div id="readyrows" class="legend">בודק…</div>
+        <div class="row" id="readybtns"><button class="ok" id="fwfix" hidden>תקן חומת אש (חלון אישור Windows)</button><button class="btn" id="recheck">בדוק שוב</button></div></div>`;
   } catch (e) {
     body = e.message !== "remote" ? `<div class="legend">לא הצלחנו להציג את ה-QR (${esc(e.message)}). סגרו ופתחו שוב את החלון. אם זה חוזר, הריצו שוב את ההתקנה (ShemaSetup.exe).</div>` :
       `<div class="legend">את ה-QR אפשר לראות רק במחשב שבו "שמע" מותקן (הוא מכיל את קוד הגישה). פתח שם את <code>http://localhost:8770/home</code>.</div>`;
@@ -2283,11 +2293,49 @@ async function showPair(){
     <div class="legend" id="pairwait">ממתין לטלפון… ברגע שהוא מתחבר, ה-QR נסגר לבד.</div></div>`;
   document.body.appendChild(sh);
   sh.querySelector("#copyplay")?.addEventListener("click", () => copyText(PLAY_URL, "הקישור ל-Google Play הועתק."));
+  // readiness: network, port, discovery, firewall (all checked on this PC; the fix runs only on a click, with Windows' prompt)
+  let rcTimer = null;
+  const readyCheck = async (C) => {
+    if (!sh.isConnected || !$("#readyrows")) return;
+    try { C = C || await J("/home/api/pair_check"); } catch { $("#readyrows").textContent = "לא הצלחנו לבדוק."; return; }
+    const fw = C.firewall || {}, row = (ok, he, extra = "") =>
+      `<div class="rrow ${ok === true ? "good" : ok === false ? "bad" : "wait"}"><i>${ok === true ? "✓" : ok === false ? "✗" : "…"}</i><span>${he}</span>${extra}</div>`;
+    const fwText = {ok: "חומת האש של Windows מאפשרת לטלפון להתחבר", missing: "חסר כלל בחומת האש של Windows",
+      blocked: "חומת האש של Windows חוסמת את שמע", unknown: "לא הצלחנו לבדוק את חומת האש", checking: "בודק את חומת האש…"}[fw.status] || fw.status;
+    $("#readyrows").innerHTML =
+      (C.lan_ok ? row(true, "כתובת ברשת הביתית", ` <code>${esc(C.lan_ip)}</code> <span class="legend" style="margin:0">(${esc(C.subnet_hint)})</span>`)
+                : row(false, "המחשב לא מחובר לרשת ביתית (Wi-Fi או כבל)")) +
+      row(C.port_reachable, "השרת מקבל חיבורים בפורט", ` <code>${C.port}</code>`) +
+      row(C.udp_discovery, "הטלפון יכול למצוא את המחשב ברשת (UDP)") +
+      row(fw.status === "ok" ? true : fw.status === "checking" ? null : false, fwText) +
+      (C.tailscale_ip ? row(true, "Tailscale (מחוץ לבית)", ` <code>${esc(C.tailscale_ip)}</code>`) : "") +
+      `<div class="legend" style="margin:6px 0 0">הטלפון והמחשב חייבים להיות באותה רשת Wi-Fi ביתית, לא ברשת אורחים.</div>`;
+    $("#fwfix").hidden = !["missing", "blocked", "unknown"].includes(fw.status);
+    clearTimeout(rcTimer);
+    if (fw.status === "checking" || fw.stale) rcTimer = setTimeout(() => readyCheck(), 2500);
+  };
+  if ($("#ready")) {
+    readyCheck();
+    $("#recheck").onclick = () => { $("#readyrows").textContent = "בודק…"; readyCheck(); };
+    $("#fwfix").onclick = async () => {
+      const b = $("#fwfix"); b.disabled = true; b.textContent = "מחכה לאישור בחלון של Windows…";
+      const r = await POST("/home/api/pair_fix_firewall", {}).catch(() => null);
+      b.disabled = false; b.textContent = "תקן חומת אש (חלון אישור Windows)";
+      if (!r) return toast("לא הצליח");
+      toast(r.cancelled ? "האישור בחלון של Windows בוטל. שום דבר לא השתנה." : r.ok ? "חומת האש תוקנה." : (r.error || "חומת האש עדיין לא תקינה."));
+      readyCheck(r.check);
+    };
+  }
   // the QR stays only until a phone really connects: a phone that was not online when the window opened sends a heartbeat
   const before = Object.fromEntries(PHONES.map(p => [p.code, p.online]));
   let tries = 0;
   const poll = setInterval(async () => {
-    if (!sh.isConnected) return clearInterval(poll);
+    if (!sh.isConnected) { clearTimeout(rcTimer); return clearInterval(poll); }
+    if (tries === 10 && $("#ready")) {                   // ~20 s and no phone yet: show what to check, with a fresh check
+      $("#ready").classList.add("hint");
+      $("#pairwait").textContent = "עוד לא התחבר טלפון. בדקו את הסעיפים למטה: אותה רשת Wi-Fi, ושחומת האש מאפשרת.";
+      readyCheck();
+    }
     if (++tries > 300) { clearInterval(poll); $("#pairwait").textContent = "עוד לא התחבר טלפון. ודא שהטלפון והמחשב באותה רשת Wi-Fi, וסרוק שוב."; return; }
     const s = await J("/home/api/status").catch(() => null);
     const p = s && (s.phones || []).find(x => x.online && x.seconds_ago < 15 && !before[x.code]);
@@ -2299,13 +2347,37 @@ async function showPair(){
     source(s);
     setTimeout(() => sh.remove(), 4000);
   }, 2000);
-  const close = () => { clearInterval(poll); sh.remove(); };
+  const close = () => { clearInterval(poll); clearTimeout(rcTimer); sh.remove(); };
   sh.querySelector(".x").onclick = close;
   sh.onclick = e => { if (e.target === sh) close(); };
 }
+// ---------------------------------------------------------------- support & feedback (copied by the user, never sent)
+const HEARD = {linkedin: "LinkedIn", facebook: "קבוצת פייסבוק", reddit_hn: "Reddit / HN", ivrit_ai: "ivrit.ai",
+  friend: "חבר / קולגה", play_search: "Google Play / חיפוש", other: "אחר"};
+function supportCard(I){
+  const opts = Object.entries(HEARD).map(([k, v]) => `<button class="btn${I.heard_from === k ? " on" : ""}" data-heard="${k}">${v}</button>`).join("");
+  return `<div class="card" id="supcard"><h2>תמיכה ומשוב</h2>
+    <div class="row"><button class="ok" id="supcopy">העתק פרטי תמיכה ומשוב</button></div>
+    <div class="legend">מעתיק רק גרסה, מערכת הפעלה ומצב החיבור. בלי שיחות, שמות או כתובות. שום דבר לא נשלח לבד.</div>
+    <div id="heardbox">
+      <div style="margin-top:10px">איך שמעתם על שמע? <span class="legend" style="margin:0">(לא חובה, נשמר רק במחשב הזה)</span></div>
+      <div class="row heard">${opts}${I.heard_from ? "" : '<button class="btn" data-heard="skipped">דלג</button>'}</div></div></div>`;
+}
+function wireSupport(I){
+  $("#supcopy").onclick = async () => { const r = await J("/home/api/support_info"); copyText(r.text, "הועתק. אפשר להדביק בהודעת תמיכה או משוב. שום דבר לא נשלח לבד."); };
+  document.querySelectorAll("[data-heard]").forEach(b => b.onclick = async () => {
+    const r = await POST("/home/api/heard_from", {heard_from: b.dataset.heard});
+    if (!r.ok) return toast(r.error || "לא נשמר");
+    if (b.dataset.heard === "skipped") { $("#heardbox").remove(); return; }
+    document.querySelectorAll("[data-heard]").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelector('[data-heard="skipped"]')?.remove();
+    toast("תודה! נשמר רק במחשב הזה.");
+  });
+}
 // ---------------------------------------------------------------- system: health, storage, models
 async function showSystem(){
-  const [H, S, A] = await Promise.all([J("/home/api/health"), J("/home/api/storage"), J("/home/api/asr")]);
+  const [H, S, A, I] = await Promise.all([J("/home/api/health"), J("/home/api/storage"), J("/home/api/asr"),
+    J("/home/api/support_info").catch(() => null)]);
   const pol = {archive: "ארכיון קטן (Opus ‏12kbps)", keep: "נשמר הכל", teach: "נמחק אחרי ניתוח, חוץ ממה שמחכה ללימוד", none: "נמחק מיד", days: "נשמר 14 יום"}[S.policy] || S.policy;
   $("#main").innerHTML = `
     <div class="card"><h2>תקינות</h2>
@@ -2328,7 +2400,9 @@ async function showSystem(){
         <span>סט זהב</span><span>${A.gold_items} משפטים ${A.gold_items < 20 ? "· מומלץ לפחות 20 (כפתור ⭐ ליד משפט בשיחה)" : ""}</span>
         <span>בדיקה כל 3 חודשים</span><span>${A.enabled ? "פעילה" : "כבויה"} ${A.enabled ? "" : '<button class="ok" id="asron">הפעל מחדש</button>'}</span></div>
       ${A.note ? `<div class="legend" style="color:var(--accent-tx)">${esc(A.note)}</div>` : ""}
-      <div class="legend">מודל חדש מאומץ רק אם הוא טוב ב-10% או יותר על הסט הזהב שלך, בלי הרעה באף סוג הקלטה. <a href="#asr" style="color:var(--accent-tx)">איכות התמלול ←</a></div></div>`;
+      <div class="legend">מודל חדש מאומץ רק אם הוא טוב ב-10% או יותר על הסט הזהב שלך, בלי הרעה באף סוג הקלטה. <a href="#asr" style="color:var(--accent-tx)">איכות התמלול ←</a></div></div>
+    ${I ? supportCard(I) : ""}`;
+  if (I) wireSupport(I);
   const on = $("#asron");
   if (on) on.onclick = async () => { await POST("/home/api/asr_check", {enabled: true}); showSystem(); };
 }

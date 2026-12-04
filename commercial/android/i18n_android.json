@@ -534,5 +534,7 @@
 ["• המחשב דלוק ולא במצב שינה (הגדרות ← מערכת ← חשמל ← שינה: אף פעם, כשמחובר לחשמל).", "• The PC is on and not asleep (Settings > System > Power > Sleep: Never, when plugged in)."],
 ["• הטלפון והמחשב באותה רשת Wi-Fi בבית.", "• The phone and the PC are on the same Wi-Fi at home."],
 ["• בטלפון: הגדרות ← אפליקציות ← שמע ← סוללה ← ללא הגבלה.", "• On the phone: Settings > Apps > Shema > Battery > Unrestricted."],
-["• אם כתוב שהמחשב חוסם את החיבור: עדכן את שמע במחשב ואשר את החלון הכחול של Windows.", "• If it says the PC is blocking the connection: update Shema on the PC and allow the blue Windows window."]
+["• אם כתוב שהמחשב חוסם את החיבור: עדכן את שמע במחשב ואשר את החלון הכחול של Windows.", "• If it says the PC is blocking the connection: update Shema on the PC and allow the blue Windows window."],
+["תודה! נשמר רק בטלפון שלך.", "Thanks! Saved on your phone only."],
+["איך שמעתם על שמע? (לא חובה)", "How did you hear about Shema? (optional)"]
 ]

@@ -74,6 +74,8 @@ dependencies {
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation("com.android.billingclient:billing-ktx:8.0.0")
     implementation("com.google.android.play:review:2.0.2")
+    // which landing page led to the install (local only: Play answers on the phone, nothing is sent; InstallAttribution.kt)
+    implementation("com.android.installreferrer:installreferrer:2.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
 
